@@ -54,7 +54,7 @@ class ChimeraRoue extends AudioWorkletProcessor {
       if (this.dead) return;
       const m = e.data, x = this.x, h = this.h;
       try {
-        if (m.type === "body") x.engine_set_body(h, m.female, m.child);
+        if (m.type === "body") { x.engine_set_body(h, m.female, m.child); this.body = { female: m.female, child: m.child }; }
         else if (m.type === "schedule") {
           const n = writeGestures(x.memory.buffer, x.engine_records(h), m.gestures, MAX_GESTURES);
           x.engine_schedule(h, n, m.lead ?? 0.01, 0);
@@ -62,18 +62,18 @@ class ChimeraRoue extends AudioWorkletProcessor {
       } catch (err) { this.fail(err); }
     };
     this.blocks = 0;
-    this.lastArtic = null;
+    this.body = { female: 0, child: 0 };
     this.port.postMessage({ type: "ready" });
   }
-  // la position des articulateurs (langue, mâchoire, lèvres…) pour la coupe animée, ~47 fois par seconde quand elle bouge
-  postArtic() {
-    const x = this.x, p = x.engine_telemetry(this.h);
-    const n = new Float64Array(x.memory.buffer, p, 16)[11];
-    const a = Array.from(new Float64Array(x.memory.buffer, p + 16 * 8, n));
-    const last = this.lastArtic;
-    if (last && a.every((v, i) => Math.abs(v - last[i]) < 1e-4)) return;
-    this.lastArtic = a;
-    this.port.postMessage({ type: "artic", artic: a });
+  // l'état de la voix pour la tête 3D et la coupe (articulateurs, airway, pressions, flux…), ~60 fois par seconde
+  // (le bloc « télémétrie » de CHIMERA, voir src/worklet/telemetry.ts)
+  postTelemetry() {
+    const x = this.x, h = this.h, mem = x.memory.buffer, p = x.engine_telemetry(h);
+    const head = new Float64Array(mem, p, 16);
+    const len = 16 + head[11] + 3 * (head[12] + head[13]) + 2 * head[14];
+    const block = new Float64Array(mem, p, len).slice();
+    const labels = new Uint8Array(mem, x.engine_tele_labels(h), 100).slice();
+    this.port.postMessage({ type: "tele", block, labels, body: this.body }, [block.buffer, labels.buffer]);
   }
   fail(err) {
     if (this.dead) return;
@@ -90,7 +90,7 @@ class ChimeraRoue extends AudioWorkletProcessor {
       ch0.set(new Float32Array(this.x.memory.buffer, p, ch0.length));
     } catch (err) { ch0.fill(0); this.fail(err); }
     for (let c = 1; c < out.length; c++) out[c].set(ch0);
-    if (++this.blocks % 8 === 0) { try { this.postArtic(); } catch (err) { this.fail(err); } }
+    if (++this.blocks % 6 === 0) { try { this.postTelemetry(); } catch (err) { this.fail(err); } }
     return true;
   }
 }

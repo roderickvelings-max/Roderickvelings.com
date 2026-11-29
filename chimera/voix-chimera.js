@@ -8,12 +8,14 @@
  * window.ChimeraVoice.sing(ipa, midi, opts) → bool  chante ; false si le moteur est indisponible
  *   opts : {female: 0..1, dur: secondes, onFail: () => …}  (onFail : le moteur n'a pas pu chanter)
  * window.ChimeraVoice.attachCutaway(svg)            dessine dans ce <svg> la coupe du conduit vocal,
- *   animée par la position réelle des articulateurs du moteur (comme la vue « Play » de CHIMERA)
+ *   animée par la position réelle des articulateurs du moteur (secours sans WebGL)
+ * window.ChimeraVoice.attachHead(div, female) → Promise<tête>  la tête 3D filaire de CHIMERA dans ce <div>
+ *   (tete-3d.js : le rendu de l'appli CHIMERA, avec three.js) ; tête.view('side' | 'home'), tête.setBody(0 | 1)
  */
 (function () {
   const BASE = new URL('.', document.currentScript.src).href;
   const VIBRATO = 35; // cents, la valeur par défaut de CHIMERA
-  let mod = null, x = null, loading = null, failed = false;
+  let mod = null, bytes = null, x = null, loading = null, failed = false;
   let ctx = null, node = null, nodeReady = null;
   let cat = null, exhale = null, body = null, nextTag = 1, sounding = null, offTimer = null;
   const tails = [];
@@ -36,7 +38,8 @@
       if (!window.AudioWorkletNode || !window.WebAssembly) throw new Error('navigateur trop ancien');
       const res = await fetch(BASE + 'chimera.wasm');
       if (!res.ok) throw new Error('moteur absent (HTTP ' + res.status + ')');
-      mod = await WebAssembly.compile(await res.arrayBuffer());
+      bytes = await res.arrayBuffer();
+      mod = await WebAssembly.compile(bytes);
       x = (await WebAssembly.instantiate(mod, {})).exports;
       cat = call('catalog');
       exhale = cat.exhaleLabel;
@@ -63,7 +66,11 @@
       node = new AudioWorkletNode(ctx, 'chimera-roue', { numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [2], processorOptions: { module: mod } });
       node.port.onmessage = (e) => {
         if (e.data.type === 'error') { failed = true; console.warn(e.data.message); }
-        else if (e.data.type === 'artic') showArtic(e.data.artic);
+        else if (e.data.type === 'tele') {
+          const b = e.data.block;
+          if (cut) showArtic(Array.from(b.subarray(16, 16 + b[11])));
+          if (head) head.telemetry(b, e.data.labels, e.data.body);
+        }
       };
       const gain = ctx.createGain(); gain.gain.value = 0.9;
       const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 4;
@@ -95,6 +102,7 @@
       body = { female, child: 0 };
       send({ type: 'body', female, child: 0 });
       cutBody = female;
+      if (head) head.setBody(female);
     }
     // la respiration de fin de la note d'avant ne doit pas rouvrir les plis sur cette attaque
     for (const t of tails.splice(0)) send({ type: 'release', tag: t + 1 });
@@ -162,5 +170,21 @@
     return preload().then(() => draw(pending));
   }
 
-  window.ChimeraVoice = { preload, sing, attachCutaway, get failed() { return failed; }, get loaded() { return !!x; } };
+  /* ---------- la tête 3D ---------- */
+  let head = null, headLoading = null;
+  function loadScript(src) {
+    return new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => ko(new Error(src)); document.head.appendChild(s); });
+  }
+  function attachHead(div, female) {
+    if (headLoading) return headLoading;
+    headLoading = (async () => {
+      await preload();
+      if (!window.ChimeraHead) await loadScript(BASE + 'tete-3d.js');
+      head = await window.ChimeraHead.createHead(div, bytes.slice(0), female ? 1 : 0);
+      return head;
+    })();
+    return headLoading;
+  }
+
+  window.ChimeraVoice = { preload, sing, attachCutaway, attachHead, get failed() { return failed; }, get loaded() { return !!x; } };
 })();

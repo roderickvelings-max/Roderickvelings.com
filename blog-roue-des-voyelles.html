@@ -46,7 +46,14 @@ svg{display:block;max-width:100%}
 .sector.on + .sym{fill:#fff}
 .word{font-size:10.5px;fill:var(--muted);pointer-events:none;text-anchor:middle}
 .sector.on ~ .word{fill:#fff}
-.withcut{display:flex;gap:12px;align-items:flex-start}
+.withcut{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.tete{margin:0;flex:1 0 100%;position:relative;display:flex;flex-direction:column;gap:6px}
+.tete3d{position:relative;width:100%;aspect-ratio:4/3;max-height:420px;background:#000;border-radius:10px;overflow:hidden}
+.tetebtn{position:absolute;bottom:8px;right:8px;z-index:1}
+.tete .tetebtn button{background:rgba(0,0,0,.55);color:#e2f5fc;border-color:#3487c4}
+.tete .tetebtn button[aria-pressed="true"]{background:#3487c4;color:#fff}
+.tete figcaption{font-size:.72rem;color:var(--muted);line-height:1.35}
+.h-t{color:#2fbf60;font-weight:700} .h-j{color:#e5502f;font-weight:700} .h-l{color:#e055b5;font-weight:700} .h-v{font-weight:700}
 .said{flex:1;min-width:0}
 .coupe{margin:0;flex:0 0 40%;max-width:210px;display:flex;flex-direction:column;align-items:center;gap:4px}
 .coupe svg{width:100%;height:auto}
@@ -171,6 +178,10 @@ figcaption{font-size:.86rem;color:var(--muted);margin-top:6px;max-width:65ch}
       <svg id="coupe" role="img" aria-label="Coupe du conduit vocal : la langue, les lèvres et la mâchoire bougent avec la voyelle chantée"></svg>
       <figcaption><span class="k-t">langue</span> · <span class="k-l">lèvres</span> · <span class="k-v">voile</span> · <span class="k-j">mâchoire</span> · <span class="k-g">plis vocaux</span></figcaption>
     </figure>
+    <figure class="tete" id="teteFig" hidden>
+      <div class="tete3d" id="tete3d" role="img" aria-label="Tête en 3D : la langue, le voile du palais, l'épiglotte, la mâchoire et les lèvres bougent avec la voyelle chantée"><div class="seg tetebtn" role="group" aria-label="Vue"><button data-v="side" aria-pressed="true">Profil</button><button data-v="home" aria-pressed="false">Trois-quarts</button></div></div>
+      <figcaption><span class="h-t">langue</span> · <span class="h-j">mâchoire</span> · <span class="h-l">lèvres</span> · <span class="h-v">voile du palais</span> · en bleu, le reste de la tête (épiglotte, larynx, airway) · en orange, la pression de l'air</figcaption>
+    </figure>
   </section>
 
   <section class="controls">
@@ -208,7 +219,7 @@ figcaption{font-size:.86rem;color:var(--muted);margin-top:6px;max-width:65ch}
   <section class="panel">
     <p class="note">Notes en notation française : do3 est le do du milieu du piano (262 Hz). Les repères varient un peu selon la voix et le style. Garde la modification aussi discrète que possible.</p>
     <p class="note">Sources : Allan Wright, fondateur de la technique Chanteur Moderne, pour la disposition de la roue et pour les repères de i, é, è et a. Les repères de ou, ô, o ouvert, â et e sont déduits ici par symétrie d'ouverture, ils ne viennent pas de cette source. Quatre façons de chanter. Voix de tête : la voyelle reste pure jusqu'à ce que la note atteigne sa première résonance (le repère d'Allan Wright), puis on l'ouvre. Mix de poitrine : dans le passage (l'octave sous ce repère, quand le deuxième harmonique dépasse la résonance), on ferme d'un cran pour que le son « tourne » au lieu de crier (Kenneth Bozeman), puis on rouvre au-dessus du repère. Mix de tête : même principe, mais on ne ferme que les voyelles ouvertes, puisque le son est déjà plus léger. Belt : on ouvre dès le passage pour garder la couleur de poitrine. Les sons sont synthétisés : ils illustrent la couleur, pas une vraie voix.</p>
-    <p class="note">Voix CHIMERA : la voyelle est chantée par un conduit vocal simulé (poumons, plis vocaux, gorge, bouche, nez), et non par des enregistrements. Moteur libre de Jameson Hodge (<a href="https://github.com/jamesondh/chimera-vocal-synth" rel="noopener">CHIMERA</a>, licence MIT). Il prend une voix d'homme ou de femme selon « Ma voix », mais chante de la même façon dans les quatre modes : seule la voyelle change. La coupe à côté de la réponse montre la langue, les lèvres, le voile du palais et la mâchoire telles que le moteur les place pendant qu'il chante. Le premier son peut mettre quelques secondes à venir, le temps de charger le moteur. « Son simple » reprend l'ancien son de synthé, plus léger.</p>
+    <p class="note">Voix CHIMERA : la voyelle est chantée par un conduit vocal simulé (poumons, plis vocaux, gorge, bouche, nez), et non par des enregistrements. Moteur libre de Jameson Hodge (<a href="https://github.com/jamesondh/chimera-vocal-synth" rel="noopener">CHIMERA</a>, licence MIT). Il prend une voix d'homme ou de femme selon « Ma voix », mais chante de la même façon dans les quatre modes : seule la voyelle change. La tête en 3D sous la réponse est celle de l'appli CHIMERA : la langue, la mâchoire, les lèvres, le voile du palais et l'épiglotte y bougent comme le moteur les place pendant qu'il chante. Sur ordinateur, on peut la tourner à la souris ; sur téléphone, avec les boutons Profil et Trois-quarts. Le premier son peut mettre quelques secondes à venir, le temps de charger le moteur. « Son simple » reprend l'ancien son de synthé, plus léger.</p>
     <p class="note">Deux sortes de passages se superposent. Le 1er et le 2e passage (bandeau du haut) sont ceux de la voix, selon sa catégorie : repères habituels d'après Richard Miller, à ajuster à ta voix. Le passage de la voyelle (en bleu sur les touches) dépend de la voyelle : il commence quand le 2e harmonique de la note atteint sa première résonance, et se termine quand la note elle-même (1er harmonique) l'atteint. Chez l'homme, c'est souvent là que tombe le 2e passage ; chez la femme, le passage des voyelles se trouve plutôt dans le médium. Les résonances des voyelles varient un peu d'une voix à l'autre, un peu plus hautes en moyenne chez les femmes.</p>
   </section>
   <section id="comprendre" class="learn" aria-labelledby="c-title">
@@ -595,11 +606,26 @@ const sndBtns = [...document.querySelectorAll('#snd button')];
 const coupeFig = document.getElementById('coupeFig');
 const femaleVoice = () => FEMALE.has(document.getElementById('voice').value);
 function setSnd(x){ snd = x; sndBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.snd === x)); showCoupe(); }
+const teteFig = document.getElementById('teteFig');
+let tete = null, sans3d = !window.WebGLRenderingContext;
 function showCoupe(){
   const on = snd === 'chimera' && window.ChimeraVoice && !ChimeraVoice.failed;
-  if (!on){ coupeFig.hidden = true; return; }
+  if (!on){ coupeFig.hidden = true; teteFig.hidden = true; return; }
+  if (!sans3d){
+    // la tête 3D de CHIMERA ; sans WebGL, la coupe 2D prend le relais
+    teteFig.hidden = false; coupeFig.hidden = true;
+    ChimeraVoice.attachHead(document.getElementById('tete3d'), femaleVoice())
+      .then(t => { tete = t; t.setBody(femaleVoice() ? 1 : 0); })
+      .catch(e => { console.warn('tête 3D indisponible :', e); sans3d = true; showCoupe(); });
+    return;
+  }
+  teteFig.hidden = true;
   ChimeraVoice.attachCutaway(document.getElementById('coupe'), femaleVoice()).then(() => { if (snd === 'chimera') coupeFig.hidden = false; }).catch(() => { coupeFig.hidden = true; });
 }
+document.querySelectorAll('.tetebtn button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tetebtn button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  if (tete) tete.view(b.dataset.v);
+}));
 sndBtns.forEach(b => b.addEventListener('click', () => setSnd(b.dataset.snd)));
 function chimeraOff(){ setSnd('synthe'); const b = sndBtns[0]; b.disabled = true; b.title = 'Moteur indisponible sur cet appareil'; }
 const FEMALE = new Set(['alto', 'mezzo', 'soprano']);
