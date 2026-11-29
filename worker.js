@@ -82,7 +82,7 @@ export default {
     }
     if (url.pathname === "/rouevoyelles" || url.pathname === "/rouevoyelles.html") return Response.redirect(url.origin + "/blog-roue-des-voyelles", 301);
     if (!isBlog(url.pathname)) return env.ASSETS.fetch(request);
-    const token = await sha256(PASS_HASH + ":acces-blog");
+    const token = await sha256(PASS_HASH + ":acces-blog-v2");  // changer le suffixe redemande le mot de passe à tout le monde
     if (request.method === "POST") {
       const form = await request.formData();
       const pass = String(form.get("motdepasse") || "").trim().toLowerCase();
