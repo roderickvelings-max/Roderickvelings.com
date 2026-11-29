@@ -7,7 +7,12 @@ async function sha256(text) {
   return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+// Pages du blog libres, sans mot de passe : la liste des articles (visible par les moteurs de recherche)
+// et le carnet d'histoire du jazz, partageable. Les articles restent protégés.
+const BLOG_PUBLIC = new Set(["/blog", "/blog/", "/blog.html", "/blog-histoire-du-jazz", "/blog-histoire-du-jazz/", "/blog-histoire-du-jazz.html"]);
+
 function isBlog(path) {
+  if (BLOG_PUBLIC.has(path)) return false;
   return path === "/blog" || path === "/blog/" || path === "/blog.html" || path.startsWith("/blog-");
 }
 
