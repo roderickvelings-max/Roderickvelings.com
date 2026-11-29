@@ -494,6 +494,61 @@ figure.fig svg { max-width: 520px; margin-inline: auto; }
 }
 .notebook .ask { font-family: var(--f-hand); color: #1c2e52; font-size: 1.25rem; line-height: 36px; margin: 0; }
 
+.don2{display:grid;grid-template-columns:180px minmax(0,1fr) auto;align-items:center;gap:26px;background:#1b1460;border:1.5px solid #d8b46a;padding:22px 28px;max-width:860px;margin:0 auto;text-align:left;color:#fff}
+.don2 .cafe{width:100%;height:auto;display:block}
+.don2 b{display:block;font:300 clamp(26px,3.6vw,34px)/1.1 Oswald,"Arial Narrow",sans-serif;color:#fff}
+.don2 p{margin:8px 0 16px;color:#d9d6ef;max-width:38ch;font-size:17px;line-height:1.5}
+.don2 .go{display:inline-block;padding:12px 22px;background:#d8b46a;color:#111;font:400 15px Oswald,"Arial Narrow",sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-radius:2px}
+.don2 .go:hover{background:#f0d79a}
+.don2 .qr{text-align:center;font:400 11px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#b9b4dc}
+.don2 .qr img{display:block;width:118px;height:118px;background:#fff;padding:6px;border-radius:6px;margin-bottom:6px}
+.don2 .steam path{animation:steam 3.6s ease-in-out infinite;transform-box:fill-box}
+.don2 .steam .s2{animation-delay:-1.2s}.don2 .steam .s3{animation-delay:-2.4s}
+@keyframes steam{0%,100%{transform:translateY(0);opacity:.9}50%{transform:translateY(-5px);opacity:.35}}
+@media(max-width:760px){.don2{grid-template-columns:1fr;text-align:center;gap:6px;padding:20px}.don2 .cafe{max-width:190px;margin:0 auto}.don2 p{margin-left:auto;margin-right:auto}.don2 .qr{display:none}}
+@media(prefers-reduced-motion:reduce){.don2 .steam path{animation:none}}
+
+.foot-cafe{display:inline-flex;align-items:center;gap:6px}
+.foot-cafe svg{flex:none}
+.don2 p{color:#d9d6ef !important}.don2 b{color:#fff !important}.don2 .go{color:#111 !important}
+footer .wrap.foot-home { display: grid; grid-template-columns: auto auto minmax(0,1fr); gap: 10px 40px; align-items: start; }
+footer .wrap.foot-home > :not(.tip-card) { grid-column: 1; margin: 0; }
+footer .wrap.foot-home > :first-child { margin-bottom: 6px; }
+.tip-card { grid-column: 2; grid-row: 1 / span 6; align-self: center; width: 136px; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 8px; background: #1b1460; border: 1px solid #d8b46a; text-align: center; color: #fff !important; transition: transform .25s ease; }
+.tip-card:hover { transform: translateY(-3px); }
+.tip-card .tirelire { width: 100%; height: auto; }
+.tip-card b { font-family: Oswald, "Arial Narrow", sans-serif; font-weight: 300; font-size: 15px; line-height: 1.1; color: #fff; }
+.tip-card span { font-size: 11px; color: #d8b46a; }
+.tip-card .vinyl { animation: spin 9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 640px) { footer .wrap.foot-home { grid-template-columns: minmax(0,1fr) auto; gap: 10px 16px; } .tip-card { width: 116px; } }
+@media (prefers-reduced-motion: reduce) { .tip-card .vinyl { animation: none; } .tip-card { transition: none; } }
+.foot-home .foot-cafe { display: none; }
+/* Bibliothèque du blog : rangées horizontales ou sommaire */
+.lib-switch { display: flex; justify-content: center; gap: 6px; margin: 0 auto 26px; }
+.lib-switch button { all: unset; cursor: pointer; padding: 8px 18px; border: 1px solid #c9cbd8; font: 400 13px Oswald, "Arial Narrow", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #2b2e40; background: #fff; }
+.lib-switch button[aria-pressed="true"] { background: #1b1460; color: #fff; border-color: #1b1460; }
+.lib-switch button:focus-visible, .shelf-nav button:focus-visible { outline: 2px solid #d8b46a; outline-offset: 2px; }
+.lib[data-view="rows"] .lib-toc, .lib[data-view="toc"] .lib-rows { display: none; }
+.shelf { margin-bottom: 34px; }
+.shelf-h { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 12px; }
+.shelf-h h2 { font-family: Oswald, "Arial Narrow", sans-serif; font-weight: 300; font-size: clamp(22px, 3vw, 28px); line-height: 1.1; margin: 0; text-align: left; }
+.shelf-nav { display: flex; gap: 6px; }
+.shelf-nav button { all: unset; cursor: pointer; width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid #c9cbd8; background: #fff; color: #1b1460; font-size: 20px; }
+.shelf-rail { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 40px) / 3); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; scrollbar-width: thin; overscroll-behavior-x: contain; }
+.shelf-rail > .card { scroll-snap-align: start; text-align: left; }
+.lib-toc { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px; align-items: start; }
+.lib-toc .toc-col .toc-h { font-family: Oswald, "Arial Narrow", sans-serif; font-weight: 400; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: #8a6318; margin: 0 0 8px; text-align: left; }
+.toc-box { display: block; background: #fff; border: 1px solid #d3d6e2; border-left: 3px solid #1b1460; padding: 10px 12px; margin-bottom: 8px; color: #15132b; text-decoration: none; font-weight: 700; font-size: 15px; line-height: 1.3; text-align: left; transition: border-color .2s ease; }
+.toc-box small { display: block; font-weight: 400; font-size: 12px; color: #6a6e85; margin-bottom: 2px; }
+.toc-box:hover { border-left-color: #d8b46a; }
+@media (max-width: 900px) { .shelf-rail { grid-auto-columns: calc((100% - 20px) / 2); } }
+@media (max-width: 600px) { .shelf-rail { grid-auto-columns: 82%; gap: 14px; } .shelf-nav { display: none; } }
+
+/* Puces en petits scarabées (le scarabée du logo du blog) */
+.list-check li { padding-left: 34px; }
+.list-check li::before, .jazz .list-check li::before, .jazz main > section.sec:nth-of-type(even):not(.dates-sec) .list-check li::before, .jazz .post .list-check li::before { content: ""; width: 24px; height: 13px; top: .38em; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-31 -24 49 26%22%3E%3Cdefs%3E%3ClinearGradient id=%22b%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%235fd9a8%22/%3E%3Cstop offset=%22.45%22 stop-color=%22%231c8f63%22/%3E%3Cstop offset=%221%22 stop-color=%22%230a4231%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill=%22none%22 stroke=%22%230b3a29%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M-11 -5 L-16 -2 L-17 0%22/%3E%3Cpath d=%22M-2 -4 L-4 -1 L-6 0%22/%3E%3Cpath d=%22M8 -5 L12 -2 L14 0%22/%3E%3Cpath d=%22M-21 -8 Q-26 -14 -24 -18%22/%3E%3Cpath d=%22M-21 -8 Q-28 -11 -29 -15%22/%3E%3C/g%3E%3Cellipse cx=%22-19%22 cy=%22-7%22 rx=%224.2%22 ry=%223.6%22 fill=%22%230f5a3e%22/%3E%3Cpath d=%22M-17 -4 C-17 -13 -8 -15 -7 -4 Z%22 fill=%22url(%23b)%22/%3E%3Cpath d=%22M-8 -4 C-8 -22 16 -22 16 -4 Z%22 fill=%22url(%23b)%22/%3E%3Cpath d=%22M-8 -4 L16 -4%22 stroke=%22%230b3a29%22 stroke-width=%221%22/%3E%3Cpath d=%22M-3 -14 Q4 -19 11 -13%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.55%22 stroke-width=%221.6%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%22-20.5%22 cy=%22-7.6%22 r=%22.9%22 fill=%22%23ecd9a6%22/%3E%3C/svg%3E") no-repeat center / contain; }
+
 /* Chœur : le chef chante, les quatre pupitres le rejoignent tour à tour, puis tout le bassin pulse (18s) */
 .pupitre { transform-origin: 200px 200px; opacity: 0; }
 .chef-onde { transform-box: fill-box; transform-origin: 50% 50%; animation: chefOnde 4s ease-out infinite; }
@@ -976,3 +1031,10 @@ body:has(.jazz) { background: #050505; }
 .jazz .vid-sec .wrap > .eyebrow { margin-left: auto; margin-right: auto; max-width: none; }
 .jazz main > section.sec .soc-tt .btn { border-color: #d8b46a !important; color: #d8b46a !important; }
 .jazz main > section.sec .soc-tt .btn:hover { background: #d8b46a !important; color: #111 !important; }
+/* Les trois portes portent les boutons d'action (fusion avec le haut de page) */
+.jz-door { display: flex; flex-direction: column; }
+.jz-door p { flex: 1; }
+.jz-door .go { align-self: flex-start; display: inline-block; padding: 12px 20px; border: 1px solid var(--gold); transition: background .2s ease, color .2s ease; }
+.jz-door .go.primary { background: var(--gold); color: #111; }
+.jz-door:hover .go { background: var(--gold); color: #111; }
+@media (max-width: 560px) { .jz-door .go { align-self: stretch; text-align: center; } }

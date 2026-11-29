@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'arcade des modes · Roderick Vélings</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Un jeu pour apprendre à reconnaître, entendre et utiliser les sept modes en improvisation jazz.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Oswald:wght@200;300;400;500&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: complice, joueur, mais rigoureux
+   IDEA: une borne d'arcade de jazz club : écran indigo, filets d'or
+   PICTURE: la borne elle-même, jouable, au centre de l'article
+   COLOUR and TYPE: noir, indigo #1b1460, or #d8b46a, gris clair ; Oswald, Fraunces pour les chiffres, Karla
+   LAYOUT: une colonne de lecture, la borne en pleine largeur */
+:root{--bg:#050505;--ink:#f2f2f2;--mut:#b5b5b5;--ind:#1b1460;--ind2:#251b80;--gold:#d8b46a;--gold2:#f0d79a;--lt:#eceef5;--dark:#0b0b0b;--ok:#7fd1a3;--bad:#ef8a7a;
+  --display:"Oswald","Arial Narrow",sans-serif;--num:"Fraunces",Georgia,serif;--body:"Karla","Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
+a{color:var(--gold)}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{padding:18px 0 0}.top a{font:400 14px var(--display);letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+header.hero{text-align:center;padding:36px 0 30px}
+.eb{font:400 14px var(--display);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+h1{font:200 clamp(42px,8vw,76px)/1 var(--display);margin:0 0 18px;text-wrap:balance}
+h2{font:300 clamp(28px,4.4vw,40px)/1.1 var(--display);margin:0 0 14px;color:#fff;text-wrap:balance}
+h3{font:400 20px/1.2 var(--display);margin:0 0 8px;color:#fff}
+.lede{font-size:19px;color:#d8d8d8;max-width:60ch;margin:0 auto}
+section.txt{padding:44px 0}
+section.lt{background:var(--lt);color:#15132b}
+section.lt h2,section.lt h3{color:#15132b}section.lt p,section.lt li{color:#2b2e40}section.lt .eb{color:#8a6318}
+p{margin:0 0 14px}
+.key{border-left:2px solid var(--gold);padding:4px 0 4px 18px;font:300 22px/1.35 var(--display);color:#fff;margin:22px 0}
+section.lt .key{color:#15132b;border-color:#9c7020}
+
+/* Échelle de lumière */
+.ladder{display:grid;gap:6px;margin:22px 0 10px}
+.rung{display:grid;grid-template-columns:118px repeat(7,minmax(0,1fr));gap:4px;align-items:center}
+.rung .nm{font:400 15px var(--display);letter-spacing:.04em;color:#15132b}
+.rung .nm small{display:block;font:400 12px var(--body);color:#565b70;letter-spacing:0}
+.deg{text-align:center;padding:8px 0;font:500 15px var(--display);background:#fff;border:1px solid #d3d6e2;color:#2b2e40}
+.deg.col{background:var(--ind);border-color:var(--ind);color:var(--gold)}
+.lx{display:flex;justify-content:space-between;font:400 12px var(--display);letter-spacing:.14em;text-transform:uppercase;color:#8a6318;margin-top:6px}
+
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:16px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid #d3d6e2;vertical-align:top}
+th{font:400 13px var(--display);letter-spacing:.14em;text-transform:uppercase;color:#8a6318}
+td b{font-family:var(--display);font-weight:400;font-size:18px;color:#15132b}
+
+/* Borne */
+.cab{background:var(--ind);padding:26px 0 34px}
+.cab .wrap{max-width:980px}
+.screen{background:#0b0b0b;border:1.5px solid var(--gold);padding:18px;position:relative}
+.menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.menu button{all:unset;cursor:pointer;padding:12px 10px;text-align:center;border:1px solid rgba(216,180,106,.4);background:#14104a;color:#fff;font:400 15px var(--display);letter-spacing:.06em}
+.menu button small{display:block;font:400 12px var(--body);color:#b9b4dc;letter-spacing:0;margin-top:2px}
+.menu button[aria-pressed="true"]{background:var(--gold);color:#111;border-color:var(--gold)}
+.menu button[aria-pressed="true"] small{color:#3b3320}
+.menu button:focus-visible,.btn:focus-visible,.opt:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.hud{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;justify-content:space-between;border-bottom:1px solid rgba(216,180,106,.3);padding-bottom:10px;margin-bottom:14px;font:400 14px var(--display);letter-spacing:.12em;text-transform:uppercase;color:#b9b4dc}
+.hud b{font:600 26px var(--num);color:var(--gold);letter-spacing:0;margin-left:6px}
+.hud .lives{color:var(--gold);font-size:20px;letter-spacing:.1em}
+.stage{min-height:330px;display:flex;flex-direction:column;gap:14px}
+.prompt{text-align:center;font:300 clamp(22px,3.4vw,30px)/1.25 var(--display);color:#fff;margin:4px 0}
+.prompt .g{color:var(--gold)}
+.sub{text-align:center;color:var(--mut);font-size:15px;margin:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.opt{all:unset;cursor:pointer;text-align:center;padding:13px 6px;border:1px solid rgba(216,180,106,.5);color:#fff;font:400 16px var(--display);letter-spacing:.05em;background:#121212;transition:background .15s,transform .1s}
+.opt:hover{background:#1d1a52}
+.opt .k{display:block;font:400 11px var(--body);color:#8f8aa8;letter-spacing:0}
+.opt.ok{background:#1f5a3c;border-color:var(--ok)}.opt.no{background:#5a221c;border-color:var(--bad)}
+.opt:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.btn{all:unset;cursor:pointer;padding:11px 20px;border:1px solid var(--gold);color:var(--gold);font:400 14px var(--display);letter-spacing:.12em;text-transform:uppercase}
+.btn.p{background:var(--gold);color:#111}
+.btn:hover{background:var(--gold);color:#111}
+.fb{min-height:52px;text-align:center;font-size:16px;color:#d8d8d8;margin:0}
+.fb b{font-family:var(--display);font-weight:400;letter-spacing:.04em}
+.fb .y{color:var(--ok)}.fb .n{color:var(--bad)}
+.timer{height:6px;background:#222;overflow:hidden}.timer i{display:block;height:100%;background:var(--gold);width:100%}
+.big{font:600 clamp(60px,10vw,96px)/1 var(--num);color:var(--gold);text-align:center}
+.over{text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;flex:1}
+.over .big{font-size:72px}
+
+/* Piano */
+.piano{overflow-x:auto;padding-bottom:4px}
+.piano svg{display:block;margin:0 auto;touch-action:manipulation}
+.wk{fill:#f6f4ee;stroke:#111;stroke-width:1;cursor:pointer}
+.bk{fill:#111;stroke:#111;cursor:pointer}
+.wk.sc{fill:#cfc6f2}.bk.sc{fill:#4a3fb0}
+.wk.root,.bk.root{fill:#8f86d8}
+.wk.cl,.bk.cl{fill:var(--gold)}
+.wk.hit,.bk.hit{fill:var(--ok)}.wk.miss,.bk.miss{fill:var(--bad)}
+.pl{font:500 11px var(--body);fill:#333;pointer-events:none;text-anchor:middle}
+.pl.w{fill:#ddd}
+
+/* Pluie d'accords */
+.rain{position:relative;height:300px;border:1px solid rgba(216,180,106,.25);background:linear-gradient(180deg,#0b0b0b 0%,#120f3c 100%);overflow:hidden}
+.rain .floor{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--bad);opacity:.6}
+.tile{position:absolute;top:0;padding:8px 14px;background:#0b0b0b;border:1.5px solid var(--gold);font:500 22px var(--display);color:#fff;white-space:nowrap;letter-spacing:.02em;will-change:transform}
+.tile.t0{box-shadow:0 0 0 2px rgba(216,180,106,.35);background:#1b1460}
+.tile.boom{animation:boom .35s ease-out forwards}
+@keyframes boom{to{opacity:0;transform:var(--tf) scale(1.4)}}
+.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* Studio */
+.studio{display:grid;gap:12px}
+.sel{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.sel label{font:400 13px var(--display);letter-spacing:.12em;text-transform:uppercase;color:#b9b4dc;display:flex;align-items:center;gap:8px}
+select{font:16px var(--body);background:#121212;color:#fff;border:1px solid var(--gold);padding:8px 10px}
+.scaleline{text-align:center;font:400 20px var(--display);letter-spacing:.06em;color:#fff}
+.scaleline .c{color:var(--gold)}
+
+.note{font-size:14px;color:#8f8aa8;text-align:center;margin:12px 0 0}
+section.lt ol li,section.lt ul li{margin-bottom:8px}
+.src{font-size:14px;color:#9a9a9a}
+.src li{margin-bottom:6px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.tabs button{all:unset;cursor:pointer;padding:6px 14px;border:1px solid rgba(216,180,106,.45);font:400 13px var(--display);letter-spacing:.1em;text-transform:uppercase;color:#d8d8d8}
+.tabs button[aria-pressed="true"]{background:var(--gold);color:#111;border-color:var(--gold)}
+.seq{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;min-height:34px}
+.seq span{min-width:40px;padding:5px 8px;text-align:center;border:1px solid rgba(216,180,106,.4);font:400 15px var(--display);color:#fff}
+.seq span.y{background:#1f5a3c;border-color:var(--ok)}.seq span.n{background:#5a221c;border-color:var(--bad)}
+.hgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:14px 0}
+.hgrid div{background:#fff;border:1px solid #d3d6e2;padding:8px 4px;text-align:center;font:400 14px var(--display);color:#15132b}
+.hgrid div b{display:block;font:600 22px var(--num);color:#1b1460}
+.hgrid div small{display:block;font:400 12px var(--body);color:#565b70}
+.voices{display:grid;gap:10px}
+.vgrid{display:grid;gap:6px;grid-template-columns:62px repeat(var(--n),minmax(0,1fr));align-items:center}
+.vgrid .h{font:400 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:#b9b4dc}
+.vgrid .ch{text-align:center;font:500 18px var(--display);color:var(--gold)}
+.vgrid .sn{text-align:center;padding:8px 2px;border:1px solid rgba(216,180,106,.5);font:400 16px var(--display);color:#fff;background:#14104a}
+.step{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid #333;padding:2px 0;background:#121212}
+.step.err{border-color:var(--bad);background:#2a1210}.step.good{border-color:var(--ok)}.step.warn{border-color:#e3b35b}
+.step button{all:unset;cursor:pointer;width:100%;text-align:center;color:var(--gold);font-size:14px;line-height:1.3;padding:2px 0}
+.step button:focus-visible{outline:2px solid var(--gold2)}
+.step span{font:400 16px var(--display);color:#fff;min-height:22px}
+.contour{background:#0b0b0b;border:1px solid #222}
+.contour .sl{stroke:var(--gold)}.contour .al{stroke:#8fa7ff}.contour .tl{stroke:#c9a7ff}
+.issues{margin:0;padding-left:18px;font-size:15px;color:#d8d8d8}
+.issues li{margin-bottom:4px}.issues .e{color:var(--bad)}.issues .w{color:#e3b35b}.issues .o{color:var(--ok)}
+@media(max-width:700px){.vgrid .h{font-size:10px;letter-spacing:.02em}.menu{grid-template-columns:repeat(2,minmax(0,1fr))}.vgrid{grid-template-columns:44px repeat(var(--n),minmax(0,1fr));gap:4px}.vgrid .sn,.step span{font-size:14px}.hgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.rung{grid-template-columns:86px repeat(7,minmax(0,1fr))}.deg{font-size:13px;padding:6px 0}.rung .nm{font-size:13px}}
+@media(max-width:700px){.rain{height:230px}.rain+.opts{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.rain+.opts .opt{padding:10px 2px;font-size:14px}.piano.fit svg{width:100%;height:auto}}
+@media(prefers-reduced-motion:reduce){.tile.boom,.shake{animation:none}}
+.don2{display:grid;grid-template-columns:180px minmax(0,1fr) auto;align-items:center;gap:26px;background:#1b1460;border:1.5px solid #d8b46a;padding:22px 28px;max-width:860px;margin:0 auto;text-align:left;color:#fff}
+.don2 .cafe{width:100%;height:auto;display:block}
+.don2 b{display:block;font:300 clamp(26px,3.6vw,34px)/1.1 Oswald,"Arial Narrow",sans-serif;color:#fff}
+.don2 p{margin:8px 0 16px;color:#d9d6ef;max-width:38ch;font-size:17px;line-height:1.5}
+.don2 .go{display:inline-block;padding:12px 22px;background:#d8b46a;color:#111;font:400 15px Oswald,"Arial Narrow",sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-radius:2px}
+.don2 .go:hover{background:#f0d79a}
+.don2 .qr{text-align:center;font:400 11px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#b9b4dc}
+.don2 .qr img{display:block;width:118px;height:118px;background:#fff;padding:6px;border-radius:6px;margin-bottom:6px}
+.don2 .steam path{animation:steam 3.6s ease-in-out infinite;transform-box:fill-box}
+.don2 .steam .s2{animation-delay:-1.2s}.don2 .steam .s3{animation-delay:-2.4s}
+@keyframes steam{0%,100%{transform:translateY(0);opacity:.9}50%{transform:translateY(-5px);opacity:.35}}
+@media(max-width:760px){.don2{grid-template-columns:1fr;text-align:center;gap:6px;padding:20px}.don2 .cafe{max-width:190px;margin:0 auto}.don2 p{margin-left:auto;margin-right:auto}.don2 .qr{display:none}}
+@media(prefers-reduced-motion:reduce){.don2 .steam path{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap top"><a href="/blog">← Le blog</a></div>
+
+<header class="hero wrap">
+  <p class="eb">Jeu · Improvisation jazz</p>
+  <h1>L'arcade des modes</h1>
+  <p class="lede">Dorien, lydien, mixolydien… Les noms font peur, mais un mode, c'est juste une couleur. Lis les explications, puis entraîne ton oreille, ta voix et ton écriture avec sept jeux : modes, mélodies, tensions, harmonisation et secondes voix.</p>
+</header>
+
+<section class="txt lt">
+  <div class="wrap">
+    <p class="eb">Les modes en deux minutes</p>
+    <h2>Sept couleurs, une seule note qui change</h2>
+    <p>Prends la gamme de do majeur et commence-la sur une autre note : de ré à ré, tu obtiens le <b>dorien</b> ; de sol à sol, le <b>mixolydien</b>. Ce sont les mêmes notes, mais le centre a changé, et toute l'émotion avec lui.</p>
+    <p>Le plus parlant, c'est de les ranger du plus lumineux au plus sombre. À chaque marche, <b>une seule note descend d'un demi-ton</b>. La case en bleu, c'est la <b>note-couleur</b> : celle qui donne au mode son caractère.</p>
+    <div class="ladder" id="ladder" aria-label="Les sept modes du plus lumineux au plus sombre"></div>
+    <div class="lx"><span>☀ plus lumineux</span><span>plus sombre ☾</span></div>
+    <p class="key">Retenir un mode, c'est retenir sa note-couleur. Le reste, ton oreille le connaît déjà.</p>
+  </div>
+</section>
+
+<section class="txt lt" style="padding-top:0">
+  <div class="wrap">
+    <p class="eb">En impro</p>
+    <h2>Un accord, un mode</h2>
+    <p>En jazz, on ne choisit pas un mode au hasard : c'est l'accord qui le suggère. Voici les réflexes de base.</p>
+    <table>
+      <thead><tr><th>Accord</th><th>Mode</th><th>Pourquoi</th></tr></thead>
+      <tbody id="chordtable"></tbody>
+    </table>
+    <p>Sur un II-V-I en do (Dm7, G7, Cmaj7), tu joues donc ré dorien, sol mixolydien, puis do ionien. Ce sont les mêmes sept notes : ce qui change, c'est la note sur laquelle tu te poses.</p>
+  </div>
+</section>
+
+<section class="txt lt" style="padding-top:0">
+  <div class="wrap">
+    <p class="eb">Harmoniser une gamme</p>
+    <h2>Sept degrés, sept accords, sept modes</h2>
+    <p>Empile des tierces sur chaque note de la gamme majeure, en restant dans la gamme : tu obtiens sept accords, toujours dans le même ordre. Et chacun a son mode, le même qu'en haut de cette page : le IIe degré est dorien, le Ve mixolydien…</p>
+    <div class="hgrid" id="hgrid"></div>
+    <p>Le trio de base du jazz, c'est <b>II-V-I</b> : Dm7, G7, Cmaj7 en do. Sur le Ve degré, l'accord de 7e (G7) contient le triton si-fa, qui veut se résoudre : c'est le moteur de presque tous les standards.</p>
+  </div>
+</section>
+
+<section class="txt lt" style="padding-top:0">
+  <div class="wrap">
+    <p class="eb">Arranger</p>
+    <h2>Écrire une seconde voix</h2>
+    <p>Une belle seconde voix n'est pas une mélodie de plus : c'est une ligne simple qui fait sonner l'accord sous la mélodie. Quelques règles d'or, que l'atelier de la borne vérifie pour toi :</p>
+    <ol>
+      <li><b>Reste dans l'accord</b> sur les temps forts : la tierce et la septième font entendre l'harmonie.</li>
+      <li><b>Bouge peu.</b> Garde les notes communes et avance par degrés conjoints ; évite les sauts de plus d'une quinte.</li>
+      <li><b>Tierces et sixtes</b> parallèles sonnent toujours bien ; <b>quintes et octaves parallèles</b>, jamais : les deux voix se fondent en une seule.</li>
+      <li><b>Pense mouvement contraire</b> : quand la mélodie monte, la seconde voix peut descendre.</li>
+      <li><b>Respecte les tessitures</b> (alto : sol3 à ré5, ténor : do3 à sol4) et ne laisse pas plus d'une octave entre deux voix voisines.</li>
+      <li><b>À trois voix (SAT)</b>, vérifie que la tierce de l'accord est présente : sans elle, on ne sait plus si c'est majeur ou mineur.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="cab" id="arcade">
+  <div class="wrap">
+    <p class="eb" style="text-align:center">Insère une pièce</p>
+    <h2 style="text-align:center;margin-bottom:18px">La borne</h2>
+    <div class="screen">
+      <div class="menu" role="group" aria-label="Choisir un jeu">
+        <button type="button" data-g="ear" aria-pressed="true">Couleurs<small>reconnais le mode à l'oreille</small></button>
+        <button type="button" data-g="melo" aria-pressed="false">Mélodies<small>mode, écho, tensions</small></button>
+        <button type="button" data-g="color" aria-pressed="false">Note-couleur<small>trouve-la sur le clavier</small></button>
+        <button type="button" data-g="rain" aria-pressed="false">Pluie d'accords<small>un accord, un mode, vite !</small></button>
+        <button type="button" data-g="harmo" aria-pressed="false">Harmonisation<small>un degré, un accord</small></button>
+        <button type="button" data-g="voix" aria-pressed="false">Seconde voix<small>écris l'alto et le ténor</small></button>
+        <button type="button" data-g="studio" aria-pressed="false">Studio libre<small>chante et improvise</small></button>
+      </div>
+      <div class="hud" id="hud">
+        <span>Score<b id="score">0</b></span><span>Combo<b id="combo">×1</b></span><span>Niveau<b id="level">1</b></span><span class="lives" id="lives" aria-label="Vies">♪ ♪ ♪</span><span>Record<b id="best">0</b></span>
+      </div>
+      <div class="stage" id="stage"></div>
+    </div>
+    <p class="note" style="color:#b9b4dc">Mets le son. Raccourcis : touches 1 à 7 pour répondre, espace pour réécouter.</p>
+  </div>
+</section>
+
+<section class="txt lt">
+  <div class="wrap">
+    <p class="eb">Pour vraiment progresser</p>
+    <h2>Du jeu à l'impro</h2>
+    <ol>
+      <li><b>Chante avant de jouer.</b> Dans le studio libre, mets le bourdon et chante la gamme lentement. Arrête-toi longtemps sur la note-couleur : c'est elle que ton oreille doit apprendre à reconnaître.</li>
+      <li><b>Une note-couleur par phrase.</b> Improvise de courtes phrases sur le bourdon, et fais passer chaque phrase par la note-couleur. Sans elle, ton dorien redevient un simple mineur.</li>
+      <li><b>Pose-toi sur les bonnes notes.</b> Sur chaque accord, finis tes phrases sur la tierce ou la septième de l'accord : c'est ce qui fait entendre l'harmonie, même a cappella.</li>
+      <li><b>Change de tonalité.</b> Un mode n'est appris que quand tu le trouves sur n'importe quelle note. Le jeu tire les fondamentales au hasard pour ça.</li>
+      <li><b>Enchaîne.</b> Quand la pluie d'accords devient facile, prends une grille que tu chantes (un standard, un II-V-I) et nomme le mode de chaque accord avant de l'improviser.</li>
+    </ol>
+    <p class="key">Les modes sont une carte, pas le paysage : ils te disent quelles notes sonnent, ta musicalité décide quoi en faire.</p>
+    <p>Les grands improvisateurs ne pensent pas en gammes en permanence : ils pensent en mélodies, en notes cibles, en phrases qu'ils ont entendues et chantées des centaines de fois. Les modes sont un excellent échafaudage pour y arriver.</p>
+    <ul class="src">
+      <li>Mark Levine, <i>The Jazz Theory Book</i>, Sher Music, 1995 (chapitres sur les modes et la relation accord-gamme).</li>
+      <li>Jamey Aebersold, <i>How to Play Jazz and Improvise</i>, vol. 1, Jamey Aebersold Jazz.</li>
+      <li>Jerry Coker, <i>Improvising Jazz</i>, Simon &amp; Schuster, 1964.</li>
+    </ul>
+  </div>
+</section>
+<section style="padding:34px 20px 10px"><aside class="don2" aria-label="Soutenir Roderick"><svg class="cafe" viewBox="132 22 164 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Croquis d'une tasse de café fumante, le petit scarabée du blog posé sur la soucoupe">
+  <defs>
+    <filter id="cafeSk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="1.3"/></filter>
+    <linearGradient id="cafeBeetle" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fd9a8"/><stop offset="0.45" stop-color="#1c8f63"/><stop offset="1" stop-color="#0a4231"/></linearGradient>
+      </defs>
+  <g filter="url(#cafeSk)" fill="none" stroke="#f3ead6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- soucoupe -->
+    <ellipse cx="215" cy="164" rx="64" ry="11"/>
+    <path d="M153 166 C162 176 268 176 277 166" stroke-width="1" opacity=".6"/>
+    <ellipse cx="215" cy="161" rx="30" ry="4.5" stroke-width=".9" opacity=".5"/>
+    <!-- tasse -->
+    <path d="M169 92 C170 124 182 152 204 158 C210 159.5 220 159.5 226 158 C248 152 260 124 261 92" fill="#f3ead6" fill-opacity=".07"/>
+    <path d="M175 104 C178 128 188 148 202 154" stroke-width=".8" opacity=".45"/>
+    <ellipse cx="215" cy="92" rx="46" ry="9.5"/>
+    <ellipse cx="215" cy="93" rx="39" ry="6" fill="#5b3a22" stroke-width=".9"/>
+    <path d="M196 92.5 C206 90 222 90.5 232 93" stroke="#c9a27a" stroke-width=".9" opacity=".8"/>
+    <path d="M259 104 C284 100 285 132 251 136" stroke-width="1.8"/>
+    <path d="M257 110 C274 108 274 128 249 129"/>
+    <!-- vapeur -->
+    <g class="steam" stroke-width="1.1" opacity=".75">
+      <path class="s1" d="M204 80 C196 70 212 62 204 50 C198 41 208 35 205 28"/>
+      <path class="s2" d="M224 78 C218 68 232 60 225 48 C220 40 229 34 227 28"/>
+    </g>
+  </g>
+  <!-- le petit scarabée du blog, posé sur la soucoupe -->
+  <g class="cafe-scarab" transform="translate(171 162) scale(1.1)">
+    <g fill="none" stroke="#0b3a29" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-11 -5 L-16 -2 L-17 0"/><path d="M-2 -4 L-4 -1 L-6 0"/><path d="M8 -5 L12 -2 L14 0"/>
+      <path d="M-21 -8 Q-26 -14 -24 -18"/><path d="M-21 -8 Q-28 -11 -29 -15"/>
+    </g>
+    <ellipse cx="-19" cy="-7" rx="4.2" ry="3.6" fill="#0f5a3e"/>
+    <path d="M-17 -4 C-17 -13, -8 -15, -7 -4 Z" fill="url(#cafeBeetle)"/>
+    <path d="M-8 -4 C-8 -22, 16 -22, 16 -4 Z" fill="url(#cafeBeetle)"/>
+    <path d="M-8 -4 L16 -4" stroke="#0b3a29" stroke-width="1"/>
+    <path d="M-3 -14 Q4 -19 11 -13" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M4 -17.5 L5 -4.5" stroke="#0b3a29" stroke-opacity=".5" stroke-width=".8"/>
+    <circle cx="-20.5" cy="-7.6" r=".9" fill="#ecd9a6"/>
+  </g>
+</svg><div><b>L'arcade t'aide à progresser ?</b><p>Offre-moi un café ou soutiens ma carrière avec un petit don sur PayPal.</p><a class="go" href="https://www.paypal.com/qrcodes/p2pqrc/3L9KYES9728DU" target="_blank" rel="noopener">Offrir un café</a></div><div class="qr"><img src="img/paypal-qr.png" alt="QR code PayPal de Roderick Vélings" width="118" height="118" loading="lazy">Scanne-moi</div></aside></section>
+<p class="note" style="padding:24px 0 40px"><a href="/blog">← Retour au blog</a></p>
+
+<script>
+{
+/* ---------- Théorie ---------- */
+const MODES=[
+ {id:'ionien',name:'Ionien',alias:'majeur',iv:[0,2,4,5,7,9,11],col:3,colName:'la 4te juste',mood:'lumineux et stable'},
+ {id:'dorien',name:'Dorien',alias:'',iv:[0,2,3,5,7,9,10],col:5,colName:'la 6te majeure',mood:'mineur mais clair, groovy'},
+ {id:'phrygien',name:'Phrygien',alias:'',iv:[0,1,3,5,7,8,10],col:1,colName:'la 2de mineure',mood:'sombre, aux couleurs espagnoles'},
+ {id:'lydien',name:'Lydien',alias:'',iv:[0,2,4,6,7,9,11],col:3,colName:'la 4te augmentée',mood:'flottant, rêveur'},
+ {id:'mixolydien',name:'Mixolydien',alias:'',iv:[0,2,4,5,7,9,10],col:6,colName:'la 7e mineure',mood:'majeur avec une touche de blues'},
+ {id:'eolien',name:'Éolien',alias:'mineur naturel',iv:[0,2,3,5,7,8,10],col:5,colName:'la 6te mineure',mood:'mineur, mélancolique'},
+ {id:'locrien',name:'Locrien',alias:'',iv:[0,1,3,5,6,8,10],col:4,colName:'la 5te diminuée',mood:'instable, tendu'}
+];
+const M=Object.fromEntries(MODES.map(m=>[m.id,m]));
+const BRIGHT=['lydien','ionien','mixolydien','dorien','eolien','phrygien','locrien'];
+const DEGL=['1','2','3','4','5','6','7'];
+const LET=['C','D','E','F','G','A','B'], LETPC=[0,2,4,5,7,9,11], FR={C:'do',D:'ré',E:'mi',F:'fa',G:'sol',A:'la',B:'si'};
+const ROOTS=[['C',0],['D',-1],['D',0],['E',-1],['E',0],['F',0],['F',1],['G',0],['A',-1],['A',0],['B',-1],['B',0]];
+const acc=a=>a===0?'':a>0?'♯'.repeat(a):'♭'.repeat(-a);
+const pcOf=(l,a)=>(LETPC[LET.indexOf(l)]+a+12)%12;
+function spell(root,mode){const li=LET.indexOf(root[0]),pc0=pcOf(root[0],root[1]);return mode.iv.map((iv,i)=>{const L=LET[(li+i)%7];let a=((pc0+iv)-LETPC[LET.indexOf(L)])%12;if(a>6)a-=12;if(a<-6)a+=12;return [L,a];});}
+const ok1=sc=>sc.every(([,a])=>Math.abs(a)<2);
+const nm=([l,a])=>l+acc(a), fr=([l,a])=>FR[l]+acc(a);
+function pickRoot(mode){for(let k=0;k<40;k++){const r=ROOTS[Math.random()*12|0];if(!mode||ok1(spell(r,mode)))return r;}return ['C',0];}
+const degLabel=(mode,i)=>{const base=[0,2,4,5,7,9,11][i],d=mode.iv[i]-base;return (d<0?'♭':d>0?'♯':'')+DEGL[i];};
+
+/* Accords → modes */
+const CH=[
+ {s:'maj7',t:[0,4,7,11],ok:['ionien','lydien'],best:'ionien',why:"Accord majeur 7 : ionien. Le lydien marche aussi, plus moderne."},
+ {s:'maj7♯11',t:[0,4,7,11,18],ok:['lydien'],best:'lydien',why:"Le ♯11, c'est la 4te augmentée : lydien."},
+ {s:'7',t:[0,4,7,10],ok:['mixolydien'],best:'mixolydien',why:"Accord de dominante : mixolydien, avec sa 7e mineure."},
+ {s:'13',t:[0,4,10,21],ok:['mixolydien'],best:'mixolydien',why:"Dominante avec la 13e (6te majeure) : mixolydien."},
+ {s:'7sus4',t:[0,5,7,10],ok:['mixolydien'],best:'mixolydien',why:"Dominante suspendue : mixolydien, la 4te devient une note d'appui."},
+ {s:'m7',t:[0,3,7,10],ok:['dorien','eolien','phrygien'],best:'dorien',why:"Sur un m7, le réflexe jazz est le dorien (accord de IIe degré)."},
+ {s:'m6',t:[0,3,7,9],ok:['dorien'],best:'dorien',why:"Mineur avec 6te majeure : dorien."},
+ {s:'m13',t:[0,3,10,21],ok:['dorien'],best:'dorien',why:"La 13e majeure sur un mineur, c'est la couleur du dorien."},
+ {s:'m7♭6',t:[0,3,8,10],ok:['eolien'],best:'eolien',why:"Mineur avec 6te mineure : éolien, le mineur naturel."},
+ {s:'sus4(♭9)',t:[0,5,10,13],ok:['phrygien'],best:'phrygien',why:"La ♭9, c'est la 2de mineure : phrygien."},
+ {s:'m7♭5',t:[0,3,6,10],ok:['locrien'],best:'locrien',why:"Demi-diminué : locrien, avec sa 5te diminuée."}
+];
+
+/* ---------- Son ---------- */
+let AC=null,master=null,droneNodes=null;
+function audio(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();master=AC.createGain();master.gain.value=.55;const comp=AC.createDynamicsCompressor();master.connect(comp);comp.connect(AC.destination);}if(AC.state==='suspended')AC.resume();return AC;}
+const hz=m=>440*Math.pow(2,(m-69)/12);
+function tone(m,t,d=.5,v=.32){const a=audio();if(!a)return;const t0=a.currentTime+t;const g=a.createGain(),f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=2600;
+ const o1=a.createOscillator(),o2=a.createOscillator();o1.type='triangle';o2.type='sine';o1.frequency.value=hz(m);o2.frequency.value=hz(m)*2;const g2=a.createGain();g2.gain.value=.18;
+ o1.connect(f);o2.connect(g2);g2.connect(f);f.connect(g);g.connect(master);
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.012);g.gain.exponentialRampToValueAtTime(v*.35,t0+d*.5);g.gain.exponentialRampToValueAtTime(.0008,t0+d+.35);
+ o1.start(t0);o2.start(t0);o1.stop(t0+d+.4);o2.stop(t0+d+.4);}
+function droneOn(m){droneOff();const a=audio();if(!a)return;const g=a.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(.16,a.currentTime+.4);g.connect(master);
+ const os=[m-12,m-5].map((n,i)=>{const o=a.createOscillator();o.type=i?'sine':'triangle';o.frequency.value=hz(n);const gg=a.createGain();gg.gain.value=i?.5:.8;o.connect(gg);gg.connect(g);o.start();return o;});droneNodes={g,os};}
+function droneOff(){if(!droneNodes||!AC)return;const {g,os}=droneNodes;g.gain.cancelScheduledValues(AC.currentTime);g.gain.setTargetAtTime(0,AC.currentTime,.08);os.forEach(o=>o.stop(AC.currentTime+.4));droneNodes=null;}
+function playScale(rm,mode,step=.26,both=true){const n=[...mode.iv,12].map(i=>rm+i);const seq=both?n.concat(n.slice(0,-1).reverse()):n;seq.forEach((x,i)=>tone(x,.05+i*step,step*1.3,x%12===(rm+mode.iv[mode.col])%12?.36:.28));return seq.length*step;}
+function chord(rm,ints,t=0){ints.forEach(i=>tone(rm+i,t,1.1,.18));}
+function lick(rm,mode,t=.15){[0,2,mode.col,4,7].forEach((d,i)=>{const iv=d===7?12:mode.iv[d];tone(rm+12+iv,t+i*.12,.25,.24);});}
+
+/* ---------- Échelle de lumière et tableau ---------- */
+document.getElementById('ladder').innerHTML=BRIGHT.map(id=>{const m=M[id];return `<div class="rung"><div class="nm">${m.name}${m.alias?`<small>${m.alias}</small>`:''}</div>${m.iv.map((_,i)=>`<div class="deg${i===m.col?' col':''}">${degLabel(m,i)}</div>`).join('')}</div>`;}).join('');
+const TAB=[['maj7 · 6','Ionien','Le majeur classique. Évite d\'appuyer sur la 4te.'],['maj7♯11','Lydien','La 4te augmentée fait flotter l\'accord.'],['7 · 13 · 7sus4','Mixolydien','L\'accord de dominante, la 7e mineure.'],['m7 · m6 · m13','Dorien','Le mineur jazz par excellence (le IIe degré).'],['m7♭6','Éolien','Le mineur naturel, plus mélancolique.'],['sus4(♭9)','Phrygien','La ♭9, couleur sombre et hispanisante.'],['m7♭5 (ø)','Locrien','L\'accord demi-diminué, souvent IIe degré en mineur.']];
+document.getElementById('chordtable').innerHTML=TAB.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+/* ---------- Borne : état commun ---------- */
+const $=id=>document.getElementById(id), stage=$('stage');
+let game='ear',S=null,timers=[];
+const clearT=()=>{timers.forEach(t=>{clearTimeout(t);clearInterval(t);cancelAnimationFrame(t);});timers=[];};
+const store={get(k){try{return +localStorage.getItem('arcade-'+k)||0}catch(e){return 0}},set(k,v){try{localStorage.setItem('arcade-'+k,v)}catch(e){}}};
+function hud(){$('score').textContent=S.score;$('combo').textContent='×'+S.mult;$('level').textContent=S.level;$('lives').textContent=S.lives>0?'♪ '.repeat(S.lives).trim():'—';$('best').textContent=store.get(game);$('hud').style.visibility=game==='studio'?'hidden':'visible';}
+function newState(){return {score:0,combo:0,mult:1,level:1,lives:3,right:0,lock:false};}
+function gain(base){S.combo++;S.mult=Math.min(8,1+Math.floor(S.combo/3));S.score+=base*S.mult;S.right++;}
+function miss(){S.combo=0;S.mult=1;S.lives--;}
+function gameOver(){clearT();droneOff();const b=store.get(game),rec=S.score>b;if(rec)store.set(game,S.score);hud();
+ stage.innerHTML=`<div class="over"><p class="eb">Partie terminée</p><div class="big">${S.score}</div><p class="sub">${rec?'Nouveau record !':'Record : '+b}</p><button class="btn p" id="again">Rejouer</button></div>`;
+ $('again').onclick=()=>start(game);}
+function titleScreen(t,d,go){stage.innerHTML=`<div class="over"><p class="prompt">${t}</p><p class="sub" style="max-width:52ch">${d}</p><button class="btn p" id="go">Jouer</button></div>`;$('go').onclick=go;}
+
+function piano(el,lo,hi,{marks={},label=true,onkey}={}){const W=34,H=118,BW=22,BH=74;const whites=[];for(let m=lo;m<=hi;m++)if([0,2,4,5,7,9,11].includes(m%12))whites.push(m);
+ let s=`<svg viewBox="0 0 ${whites.length*W+2} ${H+2}" width="${whites.length*W+2}" height="${H+2}">`;
+ whites.forEach((m,i)=>{s+=`<rect class="wk ${marks[m]||''}" data-m="${m}" x="${i*W+1}" y="1" width="${W}" height="${H}"/>`;if(label)s+=`<text class="pl" x="${i*W+1+W/2}" y="${H-8}">${FR[LET[LETPC.indexOf(m%12)]]}</text>`;});
+ whites.forEach((m,i)=>{if([0,2,5,7,9].includes(m%12)&&m+1<=hi)s+=`<rect class="bk ${marks[m+1]||''}" data-m="${m+1}" x="${i*W+1+W-BW/2}" y="1" width="${BW}" height="${BH}"/>`;});
+ el.innerHTML=s+'</svg>';if(onkey)el.querySelectorAll('[data-m]').forEach(k=>k.addEventListener('pointerdown',e=>{e.preventDefault();onkey(+k.dataset.m,k);}));}
+
+/* ---------- Jeu 1 : Couleurs (oreille) ---------- */
+const EARSET=[['ionien','eolien'],['ionien','eolien','dorien','mixolydien'],['ionien','eolien','dorien','mixolydien','lydien','phrygien'],BRIGHT.slice()];
+function earRound(){const set=EARSET[Math.min(S.level-1,3)];const mode=M[set[Math.random()*set.length|0]];const root=pickRoot(mode);const rm=48+pcOf(root[0],root[1])+(pcOf(root[0],root[1])<5?12:0);S.q={mode,root,rm,t0:performance.now()};
+ stage.innerHTML=`<p class="prompt">Quel mode sur <span class="g">${nm(root)}</span> <span style="font-size:.7em;color:#b5b5b5">(${fr(root)})</span> ?</p><p class="sub">Écoute la gamme sur le bourdon, puis choisis.</p>
+ <div class="opts">${set.map((id,i)=>`<button class="opt" data-id="${id}">${M[id].name}<span class="k">${i+1}</span></button>`).join('')}</div>
+ <div class="row"><button class="btn" id="re">Réécouter</button></div><p class="fb" id="fb" aria-live="polite"></p>`;
+ const play=()=>{droneOn(rm);playScale(rm+12,mode);};play();$('re').onclick=play;
+ stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>earAnswer(b.dataset.id,b));}
+function earAnswer(id,b){if(S.lock)return;S.lock=true;const {mode}=S.q,good=id===mode.id;const fast=Math.max(0,Math.round((12000-(performance.now()-S.q.t0))/120));
+ stage.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.id===mode.id)x.classList.add('ok');});
+ if(good){gain(100+fast);$('fb').innerHTML=`<b class="y">Oui, ${mode.name} !</b> ${mode.mood}. Sa note-couleur : ${mode.colName}.`;}
+ else{b.classList.add('no');miss();$('fb').innerHTML=`<b class="n">C'était le ${mode.name}.</b> Écoute ${mode.colName} : c'est elle qui le trahit.`;tone(S.q.rm+12+mode.iv[mode.col],.1,1,.4);}
+ if(S.right&&S.right%5===0&&good){S.level=Math.min(4,S.level+1);}
+ hud();timers.push(setTimeout(()=>{droneOff();S.lock=false;S.lives<=0?gameOver():earRound();},good?1700:2600));}
+
+/* ---------- Jeu 2 : Note-couleur ---------- */
+function colorRound(){const pool=S.level<2?['dorien','lydien','mixolydien','eolien']:BRIGHT;const mode=M[pool[Math.random()*pool.length|0]];const root=pickRoot(mode);const pc=pcOf(root[0],root[1]);const rm=60+pc;const target=(pc+mode.iv[mode.col])%12;
+ const lim=Math.max(3.5,9-S.level*1.1);S.q={mode,root,rm,target,lim};
+ stage.innerHTML=`<p class="prompt"><span class="g">${mode.name}</span> sur <span class="g">${nm(root)}</span> <span style="font-size:.7em;color:#b5b5b5">(${fr(root)})</span></p><p class="sub">Touche la note-couleur du mode. La fondamentale est en violet.</p>
+ <div class="timer"><i id="bar"></i></div><div class="piano fit" id="kb"></div><p class="fb" id="fb" aria-live="polite"></p>`;
+ const marks={};marks[rm]='root';if(rm+12<=84)marks[rm+12]='root';
+ piano($('kb'),60,83,{marks,onkey:(m,k)=>colorAnswer(m,k)});droneOn(rm-12);tone(rm,.05,.8,.3);
+ const t0=performance.now();const bar=$('bar');const tick=()=>{if(S.lock)return;const r=1-(performance.now()-t0)/(lim*1000);bar.style.width=Math.max(0,r*100)+'%';if(r<=0){colorAnswer(null);return;}timers.push(requestAnimationFrame(tick));};timers.push(requestAnimationFrame(tick));}
+function colorAnswer(m,k){if(S.lock)return;S.lock=true;const {mode,root,rm,target}=S.q;const good=m!==null&&m%12===target;
+ const sc=spell(root,mode),cn=sc[mode.col];
+ $('kb').querySelectorAll('[data-m]').forEach(x=>{const xm=+x.dataset.m;if(xm%12===target)x.classList.add('cl');else if(mode.iv.some(i=>(rm+i)%12===xm%12))x.classList.add('sc');});
+ if(good){gain(150);k.classList.add('hit');$('fb').innerHTML=`<b class="y">Exact : ${nm(cn)} (${fr(cn)}).</b> ${mode.colName} du ${mode.name}. Écoute la gamme…`;playScale(rm,mode,.18,false);}
+ else{miss();if(k)k.classList.add('miss');$('fb').innerHTML=`<b class="n">${m===null?'Trop tard !':'Raté.'}</b> La note-couleur était ${nm(cn)} (${fr(cn)}) : ${mode.colName}.`;tone(rm+mode.iv[mode.col],.1,1,.4);}
+ if(good&&S.right%5===0)S.level++;
+ hud();timers.push(setTimeout(()=>{droneOff();S.lock=false;S.lives<=0?gameOver():colorRound();},good?2300:2600));}
+
+/* ---------- Jeu 3 : Pluie d'accords ---------- */
+function rainStart(){stage.innerHTML=`<div class="rain" id="rain"><div class="floor"></div></div><div class="opts">${BRIGHT.map((id,i)=>`<button class="opt" data-id="${id}">${M[id].name}<span class="k">${i+1}</span></button>`).join('')}</div><p class="fb" id="fb" aria-live="polite">Nomme le mode de l'accord le plus bas, avant qu'il ne touche le sol.</p>`;
+ S.tiles=[];S.speed=34;S.every=3400;S.last=0;S.prev=performance.now();
+ stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>rainAnswer(b.dataset.id,b));
+ const loop=t=>{const dt=(t-S.prev)/1000;S.prev=t;const R=$('rain');if(!R)return;const H=R.clientHeight;
+  if(t-S.last>S.every||!S.tiles.length){spawn(R);S.last=t;}
+  S.tiles.forEach(o=>{o.y+=S.speed*dt;o.el.style.transform=`translate(${o.x}px,${o.y}px)`;});
+  const low=S.tiles.slice().sort((a,b)=>b.y-a.y)[0];S.tiles.forEach(o=>o.el.classList.toggle('t0',o===low));
+  const fell=S.tiles.find(o=>o.y+44>H);if(fell){remove(fell,false);miss();R.classList.add('shake');setTimeout(()=>R.classList.remove('shake'),300);$('fb').innerHTML=`<b class="n">Raté : ${fell.label}</b> → ${M[fell.c.best].name}. ${fell.c.why}`;hud();if(S.lives<=0){gameOver();return;}}
+  timers.push(requestAnimationFrame(loop));};
+ timers.push(requestAnimationFrame(loop));}
+function spawn(R){const c=CH[Math.random()*CH.length|0];const root=ROOTS[Math.random()*12|0];const label=nm(root)+c.s;const el=document.createElement('div');el.className='tile';el.textContent=label;R.appendChild(el);
+ const w=el.offsetWidth||110,x=Math.random()*Math.max(10,R.clientWidth-w-10)+5;const o={el,x,y:-44,c,root,label};el.style.transform=`translate(${x}px,-44px)`;S.tiles.push(o);}
+function remove(o,boom){S.tiles=S.tiles.filter(t=>t!==o);if(boom){o.el.style.setProperty('--tf',`translate(${o.x}px,${o.y}px)`);o.el.classList.add('boom');setTimeout(()=>o.el.remove(),400);}else o.el.remove();}
+function rainAnswer(id,b){if(!S.tiles.length)return;const o=S.tiles.slice().sort((a,b)=>b.y-a.y)[0];const c=o.c,rm=48+pcOf(o.root[0],o.root[1]);
+ if(c.ok.includes(id)){const best=id===c.best;gain(best?120:60);remove(o,true);chord(rm,c.t);lick(rm,M[id]);b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),250);
+  $('fb').innerHTML=best?`<b class="y">${o.label} → ${M[id].name}.</b> ${c.why}`:`<b class="y">Ça marche</b>, mais le réflexe jazz sur ${o.label}, c'est ${M[c.best].name}. ${c.why}`;
+  if(S.right%6===0){S.level++;S.speed*=1.16;S.every=Math.max(1300,S.every*.86);}}
+ else{miss();b.classList.add('no');setTimeout(()=>b.classList.remove('no'),300);$('fb').innerHTML=`<b class="n">Non : ${o.label}</b> → ${M[c.best].name}. ${c.why}`;remove(o,false);if(S.lives<=0){hud();gameOver();return;}}
+ hud();}
+
+/* ---------- Jeu 4 : Studio libre ---------- */
+function studio(){stage.innerHTML=`<div class="studio"><div class="sel"><label>Mode <select id="smode">${BRIGHT.map(id=>`<option value="${id}">${M[id].name}</option>`).join('')}</select></label><label>Sur <select id="sroot">${ROOTS.map((r,i)=>`<option value="${i}">${nm(r)} (${fr(r)})</option>`).join('')}</select></label></div>
+ <p class="scaleline" id="sline"></p><p class="sub" id="smood"></p><div class="piano" id="skb"></div>
+ <div class="row"><button class="btn p" id="sdrone">Bourdon</button><button class="btn" id="splay">Jouer la gamme</button><button class="btn" id="slick">Phrase-exemple</button></div>
+ <p class="sub">Mets le bourdon, chante la gamme, puis improvise en revenant souvent à la note dorée.</p></div>`;
+ let on=false;const cur=()=>{const mode=M[$('smode').value],root=ROOTS[+$('sroot').value],pc=pcOf(root[0],root[1]),rm=(pc<5?60:48)+pc;return {mode,root,rm};};
+ const draw=()=>{const {mode,root,rm}=cur();const sc=spell(root,mode);$('sline').innerHTML=sc.map((n,i)=>i===mode.col?`<span class="c">${nm(n)}</span>`:nm(n)).join(' · ');$('smood').textContent=`${mode.name}${mode.alias?' ('+mode.alias+')':''} : ${mode.mood}. Note-couleur : ${mode.colName}, ${nm(sc[mode.col])} (${fr(sc[mode.col])}).`;
+  const marks={};for(let m=48;m<=83;m++){const d=(m-rm%12+120)%12,i=mode.iv.indexOf(d);if(i>=0)marks[m]=i===mode.col?'cl':i===0?'root':'sc';}
+  piano($('skb'),48,83,{marks,onkey:(m,k)=>{tone(m,0,.7,.32);k.classList.add('hit');setTimeout(()=>k.classList.remove('hit'),180);}});if(on)droneOn(rm);};
+ $('smode').onchange=draw;$('sroot').onchange=draw;
+ $('sdrone').onclick=()=>{on=!on;$('sdrone').textContent=on?'Arrêter le bourdon':'Bourdon';on?droneOn(cur().rm):droneOff();};
+ $('splay').onclick=()=>{const {mode,rm}=cur();playScale(rm,mode);};
+ $('slick').onclick=()=>{const {mode,rm}=cur();lick(rm-12,mode,0);};
+ draw();}
+
+
+/* ---------- Gamme harmonisée ---------- */
+const DEG=[['I','maj7',[0,4,7,11]],['II','m7',[0,3,7,10]],['III','m7',[0,3,7,10]],['IV','maj7',[0,4,7,11]],['V','7',[0,4,7,10]],['VI','m7',[0,3,7,10]],['VII','m7♭5',[0,3,6,10]]];
+const DEGMODE=['ionien','dorien','phrygien','lydien','mixolydien','eolien','locrien'];
+{const k=['C',0],sc=spell(k,M.ionien);document.getElementById('hgrid').innerHTML=DEG.map((d,i)=>`<div><b>${d[0]}</b>${nm(sc[i])}${d[1]}<small>${M[DEGMODE[i]].name}</small></div>`).join('');}
+const KEYS=[['C',0],['F',0],['G',0],['D',0],['B',-1],['E',-1],['A',0],['A',-1]];
+function keyNames(key){const sc=spell(key,M.ionien),o={};sc.forEach(n=>o[pcOf(n[0],n[1])]=n);return o;}
+function pcName(pc,key){const kn=keyNames(key);if(kn[pc])return kn[pc];const flat=[['F',0],['B',-1],['E',-1],['A',-1],['C',0]].some(k=>k[0]===key[0]&&k[1]===key[1]);const T=flat?[['C',0],['D',-1],['D',0],['E',-1],['E',0],['F',0],['G',-1],['G',0],['A',-1],['A',0],['B',-1],['B',0]]:[['C',0],['C',1],['D',0],['D',1],['E',0],['F',0],['F',1],['G',0],['G',1],['A',0],['A',1],['B',0]];return T[pc];}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+
+function harmoRound(){const key=KEYS[Math.random()*KEYS.length|0],sc=spell(key,M.ionien),kpc=pcOf(key[0],key[1]);const type=S.level<2?0:Math.random()*3|0;let q,opts,ans,play;
+ if(type===0){const i=Math.random()*7|0,r=sc[i];ans=nm(r)+DEG[i][1];const others=shuffle(['maj7','m7','7','m7♭5'].filter(x=>x!==DEG[i][1])).slice(0,3).map(x=>nm(r)+x);opts=shuffle([ans,...others]);q=`En <span class="g">${nm(key)}</span> majeur, quel accord sur le degré <span class="g">${DEG[i][0]}</span> ?`;play=()=>chord(48+(kpc+[0,2,4,5,7,9,11][i])%12,DEG[i][2]);}
+ else if(type===1){const i=Math.random()*7|0,r=sc[i];ans=DEG[i][0];opts=shuffle([ans,...shuffle(DEG.map(d=>d[0]).filter(x=>x!==ans)).slice(0,3)]);q=`En <span class="g">${nm(key)}</span> majeur, quel degré est <span class="g">${nm(r)}${DEG[i][1]}</span> ?`;play=()=>chord(48+(kpc+[0,2,4,5,7,9,11][i])%12,DEG[i][2]);}
+ else{ans=nm(key);const pool=shuffle(KEYS.filter(k=>nm(k)!==ans)).slice(0,3).map(nm);opts=shuffle([ans,...pool]);q=`<span class="g">${nm(sc[1])}m7 – ${nm(sc[4])}7 – ${nm(sc[0])}maj7</span> : dans quelle tonalité ?`;play=()=>{chord(48+(kpc+2)%12,DEG[1][2],0);chord(48+(kpc+7)%12,DEG[4][2],.9);chord(48+kpc,DEG[0][2],1.8);};}
+ S.q={ans,play};stage.innerHTML=`<p class="prompt">${q}</p><div class="opts">${opts.map((o,i)=>`<button class="opt" data-v="${o}">${o}<span class="k">${i+1}</span></button>`).join('')}</div><p class="fb" id="fb" aria-live="polite"></p>`;
+ stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(S.lock)return;S.lock=true;const good=b.dataset.v===S.q.ans;stage.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.v===S.q.ans)x.classList.add('ok');});
+  if(good){gain(120);$('fb').innerHTML=`<b class="y">Oui : ${S.q.ans}.</b> Écoute.`;}else{b.classList.add('no');miss();$('fb').innerHTML=`<b class="n">C'était ${S.q.ans}.</b> Rappel : I maj7, II m7, III m7, IV maj7, V 7, VI m7, VII m7♭5.`;}
+  S.q.play();if(good&&S.right%5===0)S.level++;hud();timers.push(setTimeout(()=>{S.lock=false;S.lives<=0?gameOver():harmoRound();},good?2000:3200));});}
+
+/* ---------- Mélodies : mode, écho, tensions ---------- */
+let MELO='mode';
+function melody(mode,len){let d=Math.random()<.5?0:4,out=[d];for(let i=1;i<len-1;i++){let st=[-2,-1,-1,1,1,2,3,-3][Math.random()*8|0];d=Math.max(-2,Math.min(9,d+st));out.push(d);}out.push(Math.random()<.5?0:7);
+ if(!out.some(x=>((x%7)+7)%7===mode.col))out[1+(Math.random()*(len-2)|0)]=mode.col+(Math.random()<.5?0:7);return out;}
+const dm=(rm,mode,d)=>rm+Math.floor(d/7)*12+mode.iv[((d%7)+7)%7];
+function playMel(ms,step=.32){ms.forEach((m,i)=>tone(m,.1+i*step,step*1.25,.3));return ms.length*step+.2;}
+function meloShell(inner){stage.innerHTML=`<div class="tabs" role="group" aria-label="Défi">${[['mode','Devine le mode'],['echo','Écho'],['tens','Tensions']].map(([k,t])=>`<button data-t="${k}" aria-pressed="${k===MELO}">${t}</button>`).join('')}</div>${inner}`;
+ stage.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{MELO=b.dataset.t;clearT();droneOff();S=newState();hud();meloRound();});}
+function meloRound(){clearT();droneOff();MELO==='mode'?meloMode():MELO==='echo'?meloEcho():meloTens();}
+function next(good,fn,d1=1800,d2=2800){hud();timers.push(setTimeout(()=>{droneOff();S.lock=false;S.lives<=0?gameOver():fn();},good?d1:d2));}
+function meloMode(){const set=EARSET[Math.min(S.level,3)];const mode=M[set[Math.random()*set.length|0]],root=pickRoot(mode),pc=pcOf(root[0],root[1]),rm=(pc<5?60:48)+pc;const mel=melody(mode,6+Math.min(4,S.level)).map(d=>dm(rm,mode,d));S.q={mode,rm,mel};
+ meloShell(`<p class="prompt">Une mélodie sur <span class="g">${nm(root)}</span> : quel mode ?</p><p class="sub">Plus difficile que la gamme : écoute où la mélodie se pose et quelle note colore.</p><div class="opts">${set.map((id,i)=>`<button class="opt" data-id="${id}">${M[id].name}<span class="k">${i+1}</span></button>`).join('')}</div><div class="row"><button class="btn" id="re">Réécouter</button></div><p class="fb" id="fb" aria-live="polite"></p>`);
+ const play=()=>{droneOn(rm);playMel(mel);};play();$('re').onclick=play;
+ stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(S.lock)return;S.lock=true;const good=b.dataset.id===mode.id;stage.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.id===mode.id)x.classList.add('ok');});
+  if(good){gain(150);$('fb').innerHTML=`<b class="y">Bravo, ${mode.name} !</b> La mélodie passait par ${mode.colName}.`;}else{b.classList.add('no');miss();$('fb').innerHTML=`<b class="n">C'était le ${mode.name}.</b> Guette ${mode.colName}.`;}
+  if(good&&S.right%4===0)S.level++;next(good,meloMode,1900,3000);});}
+function meloEcho(){const mode=M[BRIGHT[Math.random()*7|0]],root=pickRoot(mode),pc=pcOf(root[0],root[1]),rm=60+pc;const n=Math.min(9,3+S.level-1);
+ let ds=melody(mode,n).map(d=>Math.max(0,Math.min(8,d)));const mel=ds.map(d=>dm(rm,mode,d)).map(m=>m>83?m-12:m);S.q={mel,pos:0,mode,rm};
+ meloShell(`<p class="prompt">Écoute, puis rejoue les <span class="g">${n} notes</span></p><p class="sub">${mode.name} sur ${nm(root)} (${fr(root)}). La première note est la fondamentale ou la quinte. Chante-la aussi, ça aide !</p><div class="seq" id="seq">${mel.map(()=>'<span>·</span>').join('')}</div><div class="piano fit" id="kb"></div><div class="row"><button class="btn" id="re">Réécouter</button></div><p class="fb" id="fb" aria-live="polite"></p>`);
+ const marks={};marks[rm]='root';if(rm+12<=83)marks[rm+12]='root';piano($('kb'),60,83,{marks,onkey:(m,k)=>echoKey(m,k)});
+ const play=()=>{droneOn(rm-12);playMel(mel,.42);};play();$('re').onclick=play;}
+function echoKey(m,k){if(S.lock)return;tone(m,0,.5,.32);const q=S.q,want=q.mel[q.pos],cell=$('seq').children[q.pos];
+ if(m%12===want%12){cell.textContent=nm(pcName(m%12,['C',0]));cell.classList.add('y');k.classList.add('hit');setTimeout(()=>k.classList.remove('hit'),200);q.pos++;
+  if(q.pos===q.mel.length){S.lock=true;gain(60*q.mel.length);$('fb').innerHTML='<b class="y">Parfait !</b> La suivante sera plus longue.';if(S.right%2===0)S.level++;next(true,meloEcho,1600);}}
+ else{S.lock=true;miss();cell.classList.add('n');k.classList.add('miss');$('fb').innerHTML=`<b class="n">Pas tout à fait.</b> Réécoute la mélodie.`;playMel(q.mel,.42);next(false,meloEcho,1600,3000+q.mel.length*420);}}
+const TENS={maj7:{t:[0,4,7,11],o:[['3',4],['5',7],['7',11],['9',14],['♯11',18],['13',21]]},m7:{t:[0,3,7,10],o:[['3',3],['5',7],['7',10],['9',14],['11',17],['13',21]]},'7':{t:[0,4,7,10],o:[['3',4],['7',10],['9',14],['♭9',13],['♯9',15],['♯11',18],['13',21],['♭13',20]]}};
+function meloTens(){const types=S.level<2?['maj7','m7']:['maj7','m7','7'];const ty=types[Math.random()*types.length|0],T=TENS[ty];const root=ROOTS[Math.random()*12|0],rm=48+pcOf(root[0],root[1]);
+ const pool=S.level<2?T.o.filter(x=>!['♭9','♯9','♭13'].includes(x[0])):T.o;const pick=pool[Math.random()*pool.length|0];S.q={ty,root,rm,pick,T};
+ meloShell(`<p class="prompt">Sur <span class="g">${nm(root)}${ty}</span>, quelle est la note du dessus ?</p><p class="sub">L'accord joue, puis une note en haut : note de l'accord ou tension ?</p><div class="opts">${pool.map((o,i)=>`<button class="opt" data-v="${o[0]}">${o[0]}<span class="k">${i+1}</span></button>`).join('')}</div><div class="row"><button class="btn" id="re">Réécouter</button></div><p class="fb" id="fb" aria-live="polite"></p>`);
+ const play=()=>{chord(rm,T.t,0);tone(rm+12+pick[1],.9,1.2,.36);chord(rm,T.t,.9);};play();$('re').onclick=play;
+ stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(S.lock)return;S.lock=true;const good=b.dataset.v===pick[0];stage.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.v===pick[0])x.classList.add('ok');});
+  const isT=!['3','5','7'].includes(pick[0]);if(good){gain(isT?160:100);$('fb').innerHTML=`<b class="y">Oui : ${pick[0]}.</b> ${isT?'Une tension : elle colore l\'accord sans le changer.':'Une note de l\'accord.'}`;}else{b.classList.add('no');miss();$('fb').innerHTML=`<b class="n">C'était ${pick[0]}.</b> Chante l'accord de bas en haut, puis compare.`;}
+  if(good&&S.right%5===0)S.level++;next(good,meloTens,1900,3000);});}
+
+/* ---------- Seconde voix : SA / SAT ---------- */
+const EX=[ // degré de l'accord (0 = I) et soprano en do (midi)
+ {d:[0,3,4,0],s:[72,72,71,72]},
+ {d:[0,5,3,4,0],s:[67,69,72,71,72]},
+ {d:[0,1,4,0],s:[76,77,74,72]},
+ {d:[5,1,4,0],s:[72,74,71,72]},
+ {d:[0,3,0,4,0],s:[72,72,76,74,72]},
+ {d:[0,5,1,4,0],s:[76,76,74,74,72]},
+ {d:[2,5,1,4,0],s:[71,72,74,71,72]}];
+const TRI=[[0,4,7],[2,5,9],[4,7,11],[5,9,0],[7,11,2,5],[9,0,4],[11,2,5]];
+const RNG={A:[55,74],T:[48,67]};
+let VMODE='SA';
+function vtones(k,i){return TRI[i].map(p=>(p+k)%12);}
+function vcheck(X,full){const n=X.S.length,iss=[],cell=X.S.map(()=>({A:'',T:''}));const voices=VMODE==='SAT'?['A','T']:['A'];
+ const add=(i,v,lvl,msg)=>{iss.push([lvl,`Accord ${i+1} (${X.names[i]}) : ${msg}`]);if(v){if(lvl==='e'||cell[i][v]!=='e')cell[i][v]=lvl;}};
+ for(let i=0;i<n;i++){const ct=X.ct[i];for(const v of voices){const m=X[v][i];if(m==null){if(full)add(i,v,'e',`${v==='A'?'alto':'ténor'} manquant`);continue;}
+   if(!ct.includes(m%12))add(i,v,'e',`${nm(pcName(m%12,X.key))} n'est pas dans l'accord (${v==='A'?'alto':'ténor'})`);
+   if(m<RNG[v][0]||m>RNG[v][1])add(i,v,'w',`${v==='A'?'alto':'ténor'} hors tessiture`);}
+  const S_=X.S[i],A=X.A[i],T=X.T[i];
+  if(A!=null){if(A>=S_)add(i,'A','e','l\'alto passe au-dessus de la mélodie');else if(S_-A>12)add(i,'A','w','plus d\'une octave entre soprano et alto');}
+  if(VMODE==='SAT'&&T!=null&&A!=null){if(T>=A)add(i,'T','e','le ténor passe au-dessus de l\'alto');else if(A-T>12)add(i,'T','w','plus d\'une octave entre alto et ténor');}
+  if(VMODE==='SAT'&&A!=null&&T!=null){const third=X.ct[i][1],root=X.ct[i][0];if(![S_,A,T].some(m=>m%12===third))add(i,null,'w','la tierce de l\'accord manque');if(![S_,A,T].some(m=>m%12===root))add(i,null,'w','la fondamentale de l\'accord manque');}
+  if(i>0){const pairs=[['S','A']];if(VMODE==='SAT')pairs.push(['A','T'],['S','T']);
+   for(const [u,v] of pairs){const a0=X[u][i-1],a1=X[u][i],b0=X[v][i-1],b1=X[v][i];if([a0,a1,b0,b1].some(x=>x==null))continue;const i0=((a0-b0)%12+12)%12,i1=((a1-b1)%12+12)%12;
+    if(a0!==a1&&b0!==b1&&i0===i1&&(i0===7||i0===0))add(i,v==='S'?u:v,'e',`${i0===7?'quintes':'octaves'} parallèles (${u}-${v})`);}
+   for(const v of voices){const a=X[v][i-1],b=X[v][i];if(a!=null&&b!=null&&Math.abs(a-b)>7)add(i,v,'w',`saut de plus d'une quinte (${v==='A'?'alto':'ténor'})`);}}}
+ return {iss,cell};}
+function vsolve(X){const n=X.S.length,voices=VMODE==='SAT'?['A','T']:['A'];const cand=[];
+ for(let i=0;i<n;i++){const ct=X.ct[i],As=[],Ts=[];for(let m=RNG.A[0];m<=RNG.A[1];m++)if(ct.includes(m%12)&&m<X.S[i]&&X.S[i]-m<=12)As.push(m);
+  if(VMODE==='SA')cand.push(As.map(a=>({A:a,T:null})));else{const c=[];for(const a of As)for(let t=RNG.T[0];t<=RNG.T[1];t++)if(ct.includes(t%12)&&t<a&&a-t<=12)c.push({A:a,T:t});cand.push(c);}}
+ const pen=(i,p,q)=>{let c=0;const pairs=[[X.S[i-1],X.S[i],p.A,q.A]];if(VMODE==='SAT')pairs.push([p.A,q.A,p.T,q.T],[X.S[i-1],X.S[i],p.T,q.T]);
+  for(const [a0,a1,b0,b1] of pairs){const i0=((a0-b0)%12+12)%12,i1=((a1-b1)%12+12)%12;if(a0!==a1&&b0!==b1&&i0===i1&&(i0===7||i0===0))c+=1000;}
+  for(const v of voices){const d=Math.abs(p[v]-q[v]);c+=d+(d>7?40:0);}return c;};
+ const thirdPen=(i,q)=>VMODE!=='SAT'?0:(![X.S[i],q.A,q.T].some(m=>m%12===X.ct[i][1])?60:0)+(![X.S[i],q.A,q.T].some(m=>m%12===X.ct[i][0])?60:0);
+ let best=cand[0].map(q=>({c:thirdPen(0,q)+Math.abs((q.A)-(X.S[0]-4))*0.3,path:[q]}));
+ for(let i=1;i<n;i++)best=cand[i].map(q=>{let b=null;for(const p of best){const c=p.c+pen(i,p.path[i-1],q)+thirdPen(i,q);if(!b||c<b.c)b={c,path:[...p.path,q]};}return b;});
+ return best.sort((a,b)=>a.c-b.c)[0];}
+function voixRound(){const k=Math.random()*12|0;const key=ROOTS[k];const kp=pcOf(key[0],key[1]);const ex=EX[Math.random()*EX.length|0];
+ let S_=ex.s.map(m=>m+kp);if(Math.max(...S_)>79)S_=S_.map(m=>m-12);
+ const sc=spell(key,M.ionien);const X={key,S:S_,A:S_.map(()=>null),T:S_.map(()=>null),ct:ex.d.map(i=>vtones(kp,i)),names:ex.d.map(i=>nm(sc[i])+(i===4?'7':[1,2,5].includes(i)?'m':i===6?'dim':''))};
+ const sol=vsolve(X);if(!sol||sol.c>=1000){voixRound();return;}X.sol=sol.path;S.q=X;S.done=false;voixDraw();}
+function scaleMidis(X,lo,hi){const kp=pcOf(X.key[0],X.key[1]),ion=M.ionien.iv.map(i=>(i+kp)%12),o=[];for(let m=lo;m<=hi;m++)if(ion.includes(m%12))o.push(m);return o;}
+const noteLab=(m,X)=>m==null?'?':fr(pcName(m%12,X.key))+(Math.floor(m/12)-1);
+function voixDraw(res){const X=S.q,n=X.S.length,cell=res?res.cell:null;
+ const stp=(v,i)=>`<div class="step ${cell?(cell[i][v]==='e'?'err':cell[i][v]==='w'?'warn':'good'):''}"><button data-v="${v}" data-i="${i}" data-d="1" aria-label="Monter">▲</button><span>${noteLab(X[v][i],X)}</span><button data-v="${v}" data-i="${i}" data-d="-1" aria-label="Descendre">▼</button></div>`;
+ const all=[...X.S,...X.A,...X.T].filter(x=>x!=null),lo=Math.min(...all,48),hi=Math.max(...all,79),W=100*n,H=120,y=m=>H-6-(m-lo)/(hi-lo||1)*(H-12),x=i=>50+i*100;
+ const line=(arr,cl)=>{const p=arr.map((m,i)=>m==null?null:`${x(i)},${y(m)}`).filter(Boolean);return p.length?`<polyline class="${cl}" fill="none" stroke-width="3" points="${p.join(' ')}"/>`+arr.map((m,i)=>m==null?'':`<circle cx="${x(i)}" cy="${y(m)}" r="5" class="${cl}" fill="#0b0b0b" stroke-width="2.5"/>`).join(''):'';};
+ stage.innerHTML=`<div class="tabs" role="group" aria-label="Nombre de voix">${['SA','SAT'].map(k=>`<button data-m="${k}" aria-pressed="${k===VMODE}">${k==='SA'?'2 voix (SA)':'3 voix (SAT)'}</button>`).join('')}</div>
+ <p class="prompt">Écris ${VMODE==='SA'?"l'alto":"l'alto et le ténor"} sous la mélodie, en <span class="g">${nm(X.key)}</span> majeur</p>
+ <div class="voices"><div class="vgrid" style="--n:${n}"><span class="h">Accord</span>${X.names.map(t=>`<span class="ch">${t}</span>`).join('')}
+ <span class="h">Soprano</span>${X.S.map(m=>`<span class="sn">${noteLab(m,X)}</span>`).join('')}
+ <span class="h">Alto</span>${X.A.map((_,i)=>stp('A',i)).join('')}
+ ${VMODE==='SAT'?`<span class="h">Ténor</span>${X.T.map((_,i)=>stp('T',i)).join('')}`:''}</div>
+ <svg class="contour" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;max-height:150px">${line(X.S,'sl')}${line(X.A,'al')}${VMODE==='SAT'?line(X.T,'tl'):''}</svg></div>
+ <div class="row"><button class="btn" id="vplay">Écouter</button><button class="btn p" id="vcheck">Vérifier</button><button class="btn" id="vsol">Voir une solution</button><button class="btn" id="vnext">Exercice suivant</button></div>
+ <div id="vres" aria-live="polite">${res?resHTML(res):'<p class="sub">Monte et descends chaque note avec ▲ ▼. Écoute souvent : ton oreille est le meilleur juge.</p>'}</div>`;
+ stage.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{VMODE=b.dataset.m;S=newState();hud();voixRound();});
+ stage.querySelectorAll('.step button').forEach(b=>b.onclick=()=>{const v=b.dataset.v,i=+b.dataset.i,d=+b.dataset.d;const list=scaleMidis(X,RNG[v][0],RNG[v][1]);let m=X[v][i];
+  if(m==null){const ref=v==='A'?X.S[i]-3:(X.A[i]!=null?X.A[i]-4:X.S[i]-10);m=list.reduce((a,c)=>Math.abs(c-ref)<Math.abs(a-ref)?c:a,list[0]);}else{const j=list.indexOf(m)+d;if(j>=0&&j<list.length)m=list[j];}
+  X[v][i]=m;tone(m,0,.5,.3);voixDraw();});
+ $('vplay').onclick=()=>{X.S.forEach((m,i)=>{const t=.1+i*.9;tone(m,t,.8,.24);if(X.A[i]!=null)tone(X.A[i],t,.8,.22);if(VMODE==='SAT'&&X.T[i]!=null)tone(X.T[i],t,.8,.22);});};
+ $('vcheck').onclick=()=>{const r=vcheck(X,true);const errs=r.iss.filter(x=>x[0]==='e').length,warns=r.iss.filter(x=>x[0]==='w').length;
+  if(!S.done&&!errs){S.done=true;gain(warns?300:500);if(S.right%3===0)S.level++;}else if(!S.done&&errs){S.combo=0;S.mult=1;}
+  hud();voixDraw(r);$('vplay').click();};
+ $('vsol').onclick=()=>{X.sol.forEach((q,i)=>{X.A[i]=q.A;if(VMODE==='SAT')X.T[i]=q.T;});S.done=true;voixDraw(vcheck(X,true));$('vres').insertAdjacentHTML('afterbegin','<p class="sub">Voici une solution qui bouge le moins possible, sans quintes ni octaves parallèles. Il y en a souvent d\'autres !</p>');$('vplay').click();};
+ $('vnext').onclick=()=>voixRound();}
+function resHTML(r){const e=r.iss.filter(x=>x[0]==='e'),w=r.iss.filter(x=>x[0]==='w');if(!e.length&&!w.length)return '<ul class="issues"><li class="o"><b>Impeccable !</b> Toutes les règles sont respectées. Écoute le résultat.</li></ul>';
+ return `<ul class="issues">${e.map(x=>`<li class="e">${x[1]}</li>`).join('')}${w.map(x=>`<li class="w">${x[1]}</li>`).join('')}${!e.length?'<li class="o">Pas d\'erreur, juste des points à améliorer.</li>':''}</ul>`;}
+
+/* ---------- Démarrage ---------- */
+const INFO={ear:['Couleurs','Une gamme joue sur un bourdon : reconnais le mode. On commence avec majeur ou mineur, puis de nouveaux modes arrivent tous les 5 bons points.'],
+ color:['Note-couleur','On te donne un mode et une note de départ : touche sa note-couleur sur le clavier avant la fin du temps.'],
+ rain:["Pluie d'accords","Des accords tombent : choisis le mode à jouer dessus avant qu'ils ne touchent le sol. Ça accélère tous les 6 bons points."],
+ melo:['Mélodies','Trois défis : deviner le mode d\'une vraie mélodie, la rejouer en écho (elle s\'allonge à chaque réussite), ou reconnaître les tensions au-dessus d\'un accord.'],
+ harmo:['Harmonisation','La gamme majeure harmonisée : quel accord sur quel degré, quel degré pour quel accord, et dans quelle tonalité se trouve un II-V-I.'],
+ voix:['Seconde voix','Une mélodie et ses accords : écris l\'alto (ou l\'alto et le ténor), puis vérifie les règles d\'écriture et écoute le résultat.']};
+function start(g){clearT();droneOff();game=g;S=newState();hud();
+ document.querySelectorAll('.menu button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g?'true':'false'));
+ if(g==='studio'){studio();return;}
+ titleScreen(INFO[g][0],INFO[g][1],()=>{audio();({ear:earRound,color:colorRound,rain:rainStart,melo:meloRound,harmo:harmoRound,voix:voixRound})[g]();});}
+document.querySelectorAll('.menu button').forEach(b=>b.onclick=()=>start(b.dataset.g));
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key>='1'&&e.key<='7'){const o=stage.querySelectorAll('.opt')[+e.key-1];if(o&&!o.disabled){e.preventDefault();o.click();}}if(e.key===' '&&$('re')){e.preventDefault();$('re').click();}});
+start('ear');
+}
+</script>
+</body>
+</html>

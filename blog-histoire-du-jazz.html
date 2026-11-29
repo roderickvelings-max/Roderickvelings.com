@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Histoire du jazz : carnet d'étude · Roderick Vélings</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Carnet d'étude interactif du cours d'histoire du jazz, chapitre par chapitre.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Oswald:wght@200;300;400;500&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--ink:#f2f2f2;--ind:#1b1460;--gold:#d8b46a;--lt:#eceef5;--dk:#15132b;--line:#d3d6e2;--ok:#7fd1a3;--bad:#ef8a7a;
+ --c-ctx:#e07a5f;--c-lieu:#5fa8d3;--c-mus:#c99a3e;--c-disc:#8b7be8;
+ --display:"Oswald","Arial Narrow",sans-serif;--num:"Fraunces",Georgia,serif;--body:"Karla","Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
+a{color:var(--gold)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+button{font:inherit}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 20px 6px;max-width:1120px;margin:0 auto}
+.top a{font:400 13px var(--display);letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.top h1{font:200 clamp(26px,4vw,36px)/1 var(--display);margin:0}
+.steps{position:sticky;top:0;z-index:5;background:rgba(5,5,5,.95);border-bottom:1px solid #222}
+.steps .in{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 20px;max-width:1120px;margin:0 auto}
+.steps .in::-webkit-scrollbar{display:none}
+.st{all:unset;cursor:pointer;flex:none;display:flex;align-items:center;gap:7px;padding:5px 10px 5px 5px;border:1px solid #2c2c2c;font:400 14px var(--display);letter-spacing:.04em;color:#cfcfcf;white-space:nowrap}
+.st i{font:600 15px/26px var(--num);font-style:normal;width:26px;height:26px;text-align:center;border-radius:50%;background:#1a1a1a;color:var(--gold)}
+.st.done i{background:var(--ok);color:#0b2a1a}
+.st[aria-current="true"]{border-color:var(--gold);color:#fff;background:var(--ind)}
+.st:focus-visible,.btn:focus-visible,.nav:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.bar{height:3px;background:#1a1a1a}.bar span{display:block;height:100%;background:var(--gold);transition:width .3s}
+.chead{background:var(--ind);padding:28px 0 24px}
+.chead .k{font:600 15px var(--num);color:var(--gold)}
+.chead h2{font:200 clamp(32px,6vw,54px)/1.05 var(--display);margin:4px 0 8px;color:#fff}
+.chead p{margin:0;color:#d9d6ef;max-width:60ch;font-size:17px}
+.blk{padding:26px 0 8px}
+.lt{background:var(--lt);color:var(--dk)}
+.rowh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.rowh h3{font:400 15px var(--display);letter-spacing:.16em;text-transform:uppercase;margin:0;color:#8a6318}
+.dk .rowh h3{color:var(--gold)}
+.arr{display:flex;gap:6px}
+.nav{all:unset;cursor:pointer;width:34px;height:34px;display:grid;place-items:center;border:1px solid #c9cbd8;color:var(--ind);font-size:18px;background:#fff}
+.dk .nav{background:#111;border-color:#333;color:var(--gold)}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,300px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 20px 18px;margin:0 -20px;scrollbar-width:thin;overscroll-behavior-x:contain;scroll-padding-inline:20px}
+.rail>*{scroll-snap-align:start}
+.pt{background:#fff;border:1px solid var(--line);padding:16px 16px 14px;border-top:3px solid var(--ind)}
+.pt b{display:block;font:400 19px/1.2 var(--display);color:var(--dk);margin-bottom:6px}
+.pt span{font-size:15px;color:#33364a}
+.tl{grid-auto-columns:minmax(210px,240px);position:relative;background:linear-gradient(var(--line),var(--line)) 0 47px/100% 2px no-repeat}
+.ev{position:relative;padding-top:62px}
+.ev .y{position:absolute;top:0;left:0;font:600 26px/1 var(--num);color:var(--ind)}
+.ev::before{content:"";position:absolute;top:41px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--lt)}
+.ev .bx{background:#fff;border:1px solid var(--line);border-left:3px solid var(--c);padding:10px 12px}
+.ev .t{font-weight:700;color:var(--dk);font-size:15px;line-height:1.3}
+.ev .d{font-size:14px;color:#3d4055;margin-top:4px}
+.ev .d[hidden]{display:none}
+.ev button{all:unset;cursor:pointer;font-size:13px;color:#8a6318;text-decoration:underline;margin-top:4px;display:inline-block}
+.hide .ev .y{color:transparent;text-shadow:0 0 10px rgba(27,20,96,.55);cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#3d4055}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.pp{background:#fff;border:1px solid var(--line);padding:16px}
+.pp b{display:block;font:400 20px var(--display);color:var(--dk)}
+.pp small{display:block;font:400 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:#8a6318;margin-bottom:6px}
+.pp ul{margin:0;padding-left:17px;font-size:14px;color:#33364a}.pp li{margin-bottom:4px}
+.dk{background:#0b0a1f}
+.trk{background:#141233;border:1px solid #2b2760;padding:14px;display:flex;flex-direction:column;gap:6px}
+.trk .ti{font:400 19px/1.2 var(--display);color:#fff}
+.trk .me{font-size:13px;color:#a9a5cc}
+.trk p{margin:0;font-size:14px;color:#dcd9f2;flex:1}
+.trk .ac{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}
+.trk a{font:400 13px var(--display);letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.trk .sn{all:unset;cursor:pointer;font:400 12px var(--display);letter-spacing:.1em;text-transform:uppercase;color:#8f8aa8}
+.trk.done{border-color:#2f6d4a}.trk.done .sn{color:var(--ok)}
+.spot{display:inline-block;margin-bottom:12px;font:400 13px var(--display);letter-spacing:.1em;text-transform:uppercase}
+.test{background:#fff;border:1.5px solid var(--gold);padding:20px;text-align:center;margin-bottom:22px}
+.test .c{font:400 13px var(--display);letter-spacing:.12em;text-transform:uppercase;color:#8a6318}
+.test .q{font:300 clamp(20px,3vw,26px)/1.3 var(--display);color:var(--dk);margin:8px auto 12px;max-width:40ch}
+.test .a{font-size:16px;color:#33364a;max-width:56ch;margin:0 auto 12px}
+.btn{all:unset;cursor:pointer;display:inline-block;padding:10px 18px;border:1px solid var(--ind);color:var(--ind);font:400 14px var(--display);letter-spacing:.12em;text-transform:uppercase;text-align:center}
+.btn.p{background:var(--gold);border-color:var(--gold);color:#111}
+.btn:hover{background:var(--ind);color:#fff;border-color:var(--ind)}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.next{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0 30px;flex-wrap:wrap}
+.mm{grid-auto-columns:minmax(220px,1fr)}
+.br{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);padding:14px}
+.br b.h{display:block;font:400 19px var(--display);color:var(--dk);margin-bottom:8px}
+.leaf{all:unset;cursor:pointer;display:block;font-size:14px;color:#33364a;padding:4px 0 4px 10px;border-left:2px solid var(--line);margin-bottom:4px}
+.leaf strong{color:var(--dk)}
+.mmq .leaf .ans{filter:blur(5px)}.mmq .leaf.shown .ans{filter:none}
+.study{background:#0b0b0b;border:1.5px solid var(--gold);padding:18px;margin:4px 0 30px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
+.tabs button{all:unset;cursor:pointer;padding:7px 14px;border:1px solid rgba(216,180,106,.45);font:400 13px var(--display);letter-spacing:.1em;text-transform:uppercase;color:#d8d8d8}
+.tabs button[aria-pressed="true"]{background:var(--gold);color:#111;border-color:var(--gold)}
+.fc{min-height:200px;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:12px}
+.fc .q{font:300 clamp(20px,3.2vw,28px)/1.25 var(--display);color:#fff}
+.fc .a{font-size:17px;color:#e6e6e6;max-width:56ch;margin:0 auto}
+.stats{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;font:400 12px var(--display);letter-spacing:.1em;text-transform:uppercase;color:#b9b4dc}
+.stats b{font:600 18px var(--num);color:var(--gold);margin-left:4px}
+.study .btn{border-color:var(--gold);color:var(--gold)}.study .btn.p{color:#111}.study .btn:hover{background:var(--gold);color:#111}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:520px;margin:0 auto;width:100%}
+.opts,.order{display:grid;gap:8px;max-width:620px;margin:0 auto;width:100%}
+.opt,.order button{all:unset;cursor:pointer;padding:11px 14px;border:1px solid #333;background:#121212;color:#fff;font-size:15px;text-align:left}
+.opt.ok{background:#1f5a3c;border-color:var(--ok)}.opt.no{background:#5a221c;border-color:var(--bad)}
+.order button.picked{border-color:var(--gold);color:var(--gold)}.order .k{font:600 17px var(--num);color:var(--gold);margin-right:8px}
+.fb{min-height:40px;font-size:15px;color:#d8d8d8;margin:0}.fb .y{color:var(--ok)}.fb .n{color:var(--bad)}
+.foot{padding:10px 0 40px;text-align:center;font-size:13px;color:#8a8a8a}
+@media(max-width:640px){.arr{display:none}.grade{grid-template-columns:1fr}.top h1{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.bar span{transition:none}}
+.don2{display:grid;grid-template-columns:180px minmax(0,1fr) auto;align-items:center;gap:26px;background:#1b1460;border:1.5px solid #d8b46a;padding:22px 28px;max-width:860px;margin:0 auto;text-align:left;color:#fff}
+.don2 .cafe{width:100%;height:auto;display:block}
+.don2 b{display:block;font:300 clamp(26px,3.6vw,34px)/1.1 Oswald,"Arial Narrow",sans-serif;color:#fff}
+.don2 p{margin:8px 0 16px;color:#d9d6ef;max-width:38ch;font-size:17px;line-height:1.5}
+.don2 .go{display:inline-block;padding:12px 22px;background:#d8b46a;color:#111;font:400 15px Oswald,"Arial Narrow",sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-radius:2px}
+.don2 .go:hover{background:#f0d79a}
+.don2 .qr{text-align:center;font:400 11px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#b9b4dc}
+.don2 .qr img{display:block;width:118px;height:118px;background:#fff;padding:6px;border-radius:6px;margin-bottom:6px}
+.don2 .steam path{animation:steam 3.6s ease-in-out infinite;transform-box:fill-box}
+.don2 .steam .s2{animation-delay:-1.2s}.don2 .steam .s3{animation-delay:-2.4s}
+@keyframes steam{0%,100%{transform:translateY(0);opacity:.9}50%{transform:translateY(-5px);opacity:.35}}
+@media(max-width:760px){.don2{grid-template-columns:1fr;text-align:center;gap:6px;padding:20px}.don2 .cafe{max-width:190px;margin:0 auto}.don2 p{margin-left:auto;margin-right:auto}.don2 .qr{display:none}}
+@media(prefers-reduced-motion:reduce){.don2 .steam path{animation:none}}
+</style>
+</head>
+<body>
+<div class="top"><h1>Histoire du jazz · le bop</h1><a href="/blog">← Blog</a></div>
+<nav class="steps" aria-label="Chapitres"><div class="in" id="steps"></div><div class="bar"><span id="bar"></span></div></nav>
+<main id="main"></main>
+<section style="background:#0b0a1f;padding:34px 20px"><aside class="don2" aria-label="Soutenir Roderick"><svg class="cafe" viewBox="132 22 164 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Croquis d'une tasse de café fumante, le petit scarabée du blog posé sur la soucoupe">
+  <defs>
+    <filter id="cafeSk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="1.3"/></filter>
+    <linearGradient id="cafeBeetle" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fd9a8"/><stop offset="0.45" stop-color="#1c8f63"/><stop offset="1" stop-color="#0a4231"/></linearGradient>
+      </defs>
+  <g filter="url(#cafeSk)" fill="none" stroke="#f3ead6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- soucoupe -->
+    <ellipse cx="215" cy="164" rx="64" ry="11"/>
+    <path d="M153 166 C162 176 268 176 277 166" stroke-width="1" opacity=".6"/>
+    <ellipse cx="215" cy="161" rx="30" ry="4.5" stroke-width=".9" opacity=".5"/>
+    <!-- tasse -->
+    <path d="M169 92 C170 124 182 152 204 158 C210 159.5 220 159.5 226 158 C248 152 260 124 261 92" fill="#f3ead6" fill-opacity=".07"/>
+    <path d="M175 104 C178 128 188 148 202 154" stroke-width=".8" opacity=".45"/>
+    <ellipse cx="215" cy="92" rx="46" ry="9.5"/>
+    <ellipse cx="215" cy="93" rx="39" ry="6" fill="#5b3a22" stroke-width=".9"/>
+    <path d="M196 92.5 C206 90 222 90.5 232 93" stroke="#c9a27a" stroke-width=".9" opacity=".8"/>
+    <path d="M259 104 C284 100 285 132 251 136" stroke-width="1.8"/>
+    <path d="M257 110 C274 108 274 128 249 129"/>
+    <!-- vapeur -->
+    <g class="steam" stroke-width="1.1" opacity=".75">
+      <path class="s1" d="M204 80 C196 70 212 62 204 50 C198 41 208 35 205 28"/>
+      <path class="s2" d="M224 78 C218 68 232 60 225 48 C220 40 229 34 227 28"/>
+    </g>
+  </g>
+  <!-- le petit scarabée du blog, posé sur la soucoupe -->
+  <g class="cafe-scarab" transform="translate(171 162) scale(1.1)">
+    <g fill="none" stroke="#0b3a29" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-11 -5 L-16 -2 L-17 0"/><path d="M-2 -4 L-4 -1 L-6 0"/><path d="M8 -5 L12 -2 L14 0"/>
+      <path d="M-21 -8 Q-26 -14 -24 -18"/><path d="M-21 -8 Q-28 -11 -29 -15"/>
+    </g>
+    <ellipse cx="-19" cy="-7" rx="4.2" ry="3.6" fill="#0f5a3e"/>
+    <path d="M-17 -4 C-17 -13, -8 -15, -7 -4 Z" fill="url(#cafeBeetle)"/>
+    <path d="M-8 -4 C-8 -22, 16 -22, 16 -4 Z" fill="url(#cafeBeetle)"/>
+    <path d="M-8 -4 L16 -4" stroke="#0b3a29" stroke-width="1"/>
+    <path d="M-3 -14 Q4 -19 11 -13" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M4 -17.5 L5 -4.5" stroke="#0b3a29" stroke-opacity=".5" stroke-width=".8"/>
+    <circle cx="-20.5" cy="-7.6" r=".9" fill="#ecd9a6"/>
+  </g>
+</svg><div><b>Ce carnet t'aide ?</b><p>Offre-moi un café ou soutiens ma carrière avec un petit don sur PayPal.</p><a class="go" href="https://www.paypal.com/qrcodes/p2pqrc/3L9KYES9728DU" target="_blank" rel="noopener">Offrir un café</a></div><div class="qr"><img src="img/paypal-qr.png" alt="QR code PayPal de Roderick Vélings" width="118" height="118" loading="lazy">Scanne-moi</div></aside></section>
+<p class="foot wrap">D'après le cours d'histoire du jazz du Conservatoire (2026-2027). La suite arrive au fil du cours.</p>
+
+<script>
+{
+/* ======= DONNÉES =======
+   Chaque élément porte l'identifiant de son chapitre (dernier champ).
+   Pour un nouveau cours : ajouter des chapitres à CHAPTERS et remplir les listes. */
+const CAT={ctx:['Contexte','--c-ctx'],lieu:['Lieux','--c-lieu'],mus:['Musiciens','--c-mus'],disc:['Disques','--c-disc']};
+const CHAPTERS=[
+ ['decor','Le décor','Années 1930 – 1945',"Pourquoi une musique nouvelle naît-elle pendant l'âge d'or des big bands, en pleine guerre ?"],
+ ['lieux','Les lieux et les orchestres','1938 – 1949',"Le bop s'invente à Harlem, se montre sur la 52e Rue et se forme dans les grands orchestres."],
+ ['musique','La révolution musicale','Les années 1940',"Ce qui change concrètement : la formation, la batterie, la basse, le piano, l'harmonie, le rythme."],
+ ['birddiz','Bird & Diz','1939 – 1948',"Charlie Parker et Dizzy Gillespie : deux caractères opposés, une même révolution."],
+ ['monk','Thelonious Monk','1917 – 1982',"Le chercheur du Minton's, reconnu tard, devenu le compositeur le plus joué après Ellington."],
+ ['seconde','Powell, Dameron, J.J.','1942 – 1949',"La deuxième génération ouvre le bop : le pianiste virtuose, l'arrangeur, le tromboniste."],
+ ['cool','Vers le cool','1949',"Le bop prend forme : beaux timbres, arrangements, nouvelles couleurs."]
+];
+const POINTS={
+ decor:[["Les big bands règnent","Le swing fait danser ; les solistes ont peu de place. Les combos restent rares : réductions d'orchestre, séances de disque, jams."],["La guerre","L'Europe veut du swing (Glenn Miller, Goodman). Le bop, exigeant et pas dansable, reste dans les clubs de mélomanes."],["Une double absurdité","Défendre la démocratie en Europe sous la ségrégation américaine. Émeutes en 1943."],["La grève des disques","1942 – 1944 : pas d'enregistrements instrumentaux. Restent les V-Discs, les chanteurs, la radio, les pirates."],["Deux réactions","Le revival New Orleans regarde en arrière, le bop fait un saut en avant : deux refus du jazz commercialisé."],["Et après","Dans les années 1950, le rhythm and blues devient la musique populaire noire. Le jazz ne le sera plus."]],
+ lieux:[["Harlem, le laboratoire","Minton's (1938, jams de Kenny Clarke) et Monroe's (Parker en 1943). C'est là qu'on se fait une réputation."],["La 52e Rue, la vitrine","Onyx, Three Deuces, Kelly's Stable, Spotlite : public blanc, critiques, argent. La nouveauté y est adoucie."],["Broadway","Royal Roost (1947) et Birdland (1949), avec entrées payantes."],["Les orchestres pépinières","Earl Hines, Billy Eckstine (Dizzy directeur musical), Cootie Williams (Epistrophy, Bud Powell)."],["Les générations se croisent","Coleman Hawkins invite Dizzy (1944) ; même Ellington glisse du bop (Boogie Bop Blues, 1947)."]],
+ musique:[["Le combo","Piano-basse-batterie et trompette-sax. L'improvisation décide de tout : quoi, comment, avec qui."],["L'unisson","Thèmes denses et heurtés joués à l'unisson. La complexité passe de l'arrangement à la mélodie."],["La batterie","Kenny Clarke : ride et charleston gardent le temps ; grosse caisse et caisse claire lâchent des « bombs »."],["La basse","La walking bass mène le tempo. La guitare rythmique disparaît."],["Le piano","Comping : accords plaqués en syncopes. Superstructures, II-V, substitution tritonique."],["Le tempo","Très rapide ou très lent : on ne danse plus."],["Le répertoire","Nouvelles mélodies sur les grilles des standards (Whispering devient Groovin' High)."]],
+ birddiz:[["Parker, l'électron libre","Kansas City, Lester Young, Art Tatum. Débuts humiliants, travail acharné. Ne dirigera jamais de big band."],["La découverte","Sur Cherokee, il joue les superstructures des accords comme une mélodie."],["Le rythme de Bird","Le « demi-temps » : accents sur et dans le temps, phrases qui enjambent les carrures."],["Gillespie, showman rigoureux","Ponctuel, gestionnaire, passé par tous les orchestres. Humour et forme."],["1945","Le mot « be-bop » se répand. Salt Peanuts au Town Hall. La Californie met fin au duo."],["Après","Parker à Camarillo (1946-47). Dizzy monte un big band et rencontre l'afro-cubain (Manteca)."]],
+ monk:[["Deux racines","Le gospel (tournées avec une évangéliste) et le laboratoire du Minton's : tradition et modernité."],["Une carrière tardive","Leader à 30 ans (Blue Note, 1947). Carte de cabaret retirée de 1951 à 1957, puis le Five Spot avec Coltrane."],["Le pianiste","Doigts tendus comme des baguettes, stride et clusters, silences, secondes mineures."],["Le compositeur","Environ 70 thèmes : motifs courts répétés, accord de 7e pour lui-même, chromatismes."],["Evidence / Misterioso","Que des impulsions d'un côté, que des croches de l'autre."],["Le groupe","Il choisit ses musiciens pour un son : le quartet avec Charlie Rouse."]],
+ seconde:[["Bud Powell","Le phrasé de Parker au piano, main gauche qui ponctue, tempos rapides. Son format : le trio."],["Les Be Bop Boys (1946)","La deuxième génération, encore inégale. Citations et clichés de Parker."],["Un destin brisé","Police, internements, électrochocs : la carrière de Powell en dents de scie."],["Tadd Dameron","Cherche la beauté. Arrangements, interludes, Royal Roost, Big Ten."],["J.J. Johnson","Le trombone parle enfin bop. Le duo trombone–baryton annonce le cool."]],
+ cool:[["Focus (1949)","Dameron annonce le nonet de Miles."],["Le nonet de Miles Davis","Gil Evans et Gerry Mulligan, cor et tuba : publié plus tard sous le titre Birth of the Cool."],["Lennie Tristano","Lignes longues et denses, contrepoint avec Lee Konitz et Warne Marsh."]]
+};
+const EVENTS=[
+ [1930,'ctx','Big bands rois, combos rares',"Réductions d'orchestre, Fats Waller & His Rhythm, John Kirby Sextet, séances de disque.",'decor'],
+ [1937,'disc','Teddy Wilson et Billie Holiday','Séances spontanées produites par John Hammond (1937-1940).','decor'],
+ [1938,'disc','Kansas City Six : Countless Blues','Lester Young à la clarinette ; un combo issu de chez Basie.','decor'],
+ [1939,'ctx','Début de la guerre','Le public européen réclame du swing.','decor'],
+ [1942,'ctx','Grève des enregistrements','Août 1942 – 1943 (fin 1944 chez Victor et Columbia).','decor'],
+ [1943,'ctx','Émeutes raciales',"Ségrégation dans l'armée et l'industrie de guerre.",'decor'],
+ [1938,'lieu',"Ouverture du Minton's","Henry Minton, Teddy Hill ; Kenny Clarke organise les jams dès 1940.",'lieux'],
+ [1941,'disc',"Swing to Bop (12 mai)","Charlie Christian au Minton's, enregistré par Jerry Newman.",'lieux'],
+ [1942,'disc','Epistrophy par Cootie Williams','Premier thème de Monk enregistré (Fly Right).','lieux'],
+ [1943,'lieu',"Parker au Monroe's",'Soliste vedette des jams de Harlem.','lieux'],
+ [1944,'disc',"Woody'n You (16 février)",'Coleman Hawkins et le quintet Gillespie–Pettiford.','lieux'],
+ [1944,'mus',"L'orchestre de Billy Eckstine",'Dizzy directeur musical, Art Blakey, Sarah Vaughan.','lieux'],
+ [1947,'lieu','Royal Roost','Broadway, entrées payantes.','lieux'],
+ [1949,'lieu','Birdland','Le club porte le nom de Bird.','lieux'],
+ [1939,'mus','Parker à New York','Plongeur dans un club où joue Art Tatum ; rencontre Dizzy.','birddiz'],
+ [1942,'disc','Cherokee (Kansas City)','Enregistrement privé : la découverte des superstructures.','birddiz'],
+ [1945,'ctx','Le mot « be-bop »','Des onomatopées pour des thèmes sans titre.','birddiz'],
+ [1945,'disc','Salt Peanuts (22 juin)','Town Hall, quintet Parker–Gillespie.','birddiz'],
+ [1946,'lieu',"Billy Berg's, Los Angeles",'Échec public ; Dizzy rentre seul (février).','birddiz'],
+ [1946,'mus','Camarillo',"Parker interné d'août 1946 à janvier 1947.",'birddiz'],
+ [1948,'disc','Manteca (26 juillet)','Dizzy et Chano Pozo : le bop afro-cubain.','birddiz'],
+ [1947,'disc','Premiers disques de Monk','Blue Note, octobre ; In Walked Bud le 21 novembre.','monk'],
+ [1951,'mus','Carte de cabaret retirée',"9 août, arrêté avec Bud Powell ; privé de clubs jusqu'en 1957.",'monk'],
+ [1954,'disc',"Bag's Groove (24 décembre)",'Avec Miles Davis : silences et espace.','monk'],
+ [1957,'lieu','Le Five Spot','Renaissance avec John Coltrane.','monk'],
+ [1959,'disc','Town Hall (28 février)',"Hall Overton fait jouer un solo de Monk à tout l'orchestre.",'monk'],
+ [1963,'disc','Evidence à Tokyo','Le quartet avec Charlie Rouse.','monk'],
+ [1942,'mus','Powell chez Cootie Williams',"Pianiste et arrangeur jusqu'en 1945.",'seconde'],
+ [1946,'disc','Fat Boy (6 septembre)','Les Be Bop Boys : Navarro, Stitt, Powell, Clarke.','seconde'],
+ [1947,'disc',"Bud's Bubble (10 janvier)",'Powell en trio avec Curley Russell et Max Roach.','seconde'],
+ [1947,'disc','Our Delight (26 septembre)','Dameron et Fats Navarro.','seconde'],
+ [1947,'disc','Boneology (24 décembre)','J.J. Johnson et Leo Parker.','seconde'],
+ [1949,'disc','Jeru (21 janvier)','Nonet de Miles, arrangement Mulligan.','cool'],
+ [1949,'disc','Wow (4 mars)','Lennie Tristano Sextet.','cool'],
+ [1949,'disc','Focus et Boplicity (21-22 avril)','Dameron puis le nonet de Miles (Gil Evans).','cool']
+];
+const PEOPLE=[
+ ['Charlie Christian','1916 – 1942 · guitare','lieux',["Soliste chez Benny Goodman, habitué du Minton's.","Décale ses riffs dans la mesure."]],
+ ['Kenny Clarke','1914 – 1985 · batterie','musique',["Organise les jams du Minton's.","Le temps passe à la ride ; les « bombs »."]],
+ ['Charlie Parker','1920 – 1955 · alto','birddiz',["Kansas City, Lester Young, Tatum.","Style constant dès 1940.","Le vrai leader du bop (Hodeir)."]],
+ ['Dizzy Gillespie','1917 – 1993 · trompette','birddiz',["Calloway, Hines, Eckstine.","Big band dès 1946.","Ouvre le bop à l'afro-cubain."]],
+ ['Thelonious Monk','1917 – 1982 · piano','monk',["New-Yorkais depuis 1922.","Blue Note, Prestige, Riverside, Columbia.","Environ 70 thèmes."]],
+ ['Bud Powell','1924 – 1966 · piano','seconde',["Le plus parkérien des pianistes.","Le trio piano-basse-batterie."]],
+ ['Tadd Dameron','1917 – 1965 · arrangeur','seconde',["Gershwin et Ellington pour modèles.","Royal Roost, Big Ten."]],
+ ['J.J. Johnson','1924 – 2001 · trombone','seconde',["Le langage de Parker au trombone."]]
+];
+const TRACKS=[
+ ['Epistrophy (Fly Right)','Cootie Williams Orchestra','Chicago, 1er avril 1942','ogERnv7Q3Yc',"Thème moderne, sonorité « ancienne » du chef. Solos de Kersey et Joe Guy.",'lieux'],
+ ['I Love The Rhythm In A Riff','Billy Eckstine & his Orchestra','mai 1945','XHd2LTTkrB8',"Un orchestre de chanteur où les boppers prennent le pouvoir.",'lieux'],
+ ["Woody'n You",'Coleman Hawkins & his Orchestra','New York, 16 février 1944','odePBTrZsjY',"Hawkins sur un motif répété, Dizzy libre : deux générations.",'lieux'],
+ ['Swing to Bop','Charlie Christian, Kenny Clarke',"Minton's, 12 mai 1941",'Px4rvu0qHks',"Le riff qui se décale, la batterie qui dialogue.",'musique'],
+ ['Moose The Mooche','Charlie Parker','Hollywood, 28 mars 1946','0KuxnNYnoRg',"Un thème de Parker se reconnaît à ses accents.",'birddiz'],
+ ['Salt Peanuts','Dizzy Gillespie & Charlie Parker','Town Hall, 22 juin 1945','JcNkCG7A558',"Riffs et breaks anciens, unissons chromatiques modernes, humour.",'birddiz'],
+ ['Manteca','Dizzy Gillespie & his Orchestra','Pasadena, 26 juillet 1948','QejQ-pSwLho&t=1915s',"Les congas de Chano Pozo (la vidéo démarre à 31:55).",'birddiz'],
+ ['Evidence','Thelonious Monk Quartet','Tokyo, 23 mai 1963','qweSlfP6BtI',"Que des impulsions. Intro 8 mes., AABA, solos sax 4, piano 3, basse 1, batterie 2.",'monk'],
+ ['In Walked Bud','Thelonious Monk','New York, 21 novembre 1947','BIdz11_E-vQ',"Un motif court répété et transposé.",'monk'],
+ ['Nice Work If You Can Get It','Thelonious Monk (solo)','1964','SmukzeW8Vp8',"Main gauche stride, main droite moderne.",'monk'],
+ ['Fat Boy','Be Bop Boys','New York, 6 septembre 1946','sTge_uEL78s',"Partie 2 : Powell cite Rue Chaptal, le baryton joue un cliché de Parker.",'seconde'],
+ ["Bud's Bubble",'Bud Powell Trio','New York, 10 janvier 1947','RfdjGPLNryw',"La grosse caisse de Max Roach souligne et relance.",'seconde'],
+ ['Our Delight','Tadd Dameron Sextet','New York, 26 septembre 1947','BliZDTeRgoY',"Staccato au début, legato à la fin, pont au piano.",'seconde'],
+ ['Boneology','J.J. Johnson','24 décembre 1947','0gGj2GhOc80',"Le trombone parle bop, avec le baryton.",'seconde'],
+ ['Focus','Tadd Dameron & his Orchestra','New York, 21 avril 1949','cl7cCtDpEUw',"Solos reliés par des interludes : le nonet approche.",'cool'],
+ ['Boplicity','Miles Davis Nonet','22 avril 1949','WGSUUQFTf_I',"Gil Evans : cor, tuba, voix mêlées.",'cool'],
+ ['Jeru','Miles Davis Nonet','21 janvier 1949','cUO6ex-36w4',"Mulligan : écriture en couches.",'cool'],
+ ["I Can't Get Started",'Lennie Tristano Trio','New York, 8 octobre 1946','bpwrdwTHFcI',"L'harmonie poussée loin, avec Billy Bauer.",'cool'],
+ ['Wow','Lennie Tristano Sextet','New York, 4 mars 1949','3GSjkYnpvYM',"Konitz et Marsh : lignes longues, contrepoint.",'cool']
+];
+const CARDS=[
+ ["Pourquoi a-t-on peu d'enregistrements des débuts du bop ?","La grève des enregistrements du syndicat des musiciens (James Petrillo), d'août 1942 à 1943-1944.",'decor'],
+ ["Quels enregistrements échappent à la grève ?","Les V-Discs pour l'armée, les chanteurs, la radio et les pirates (Minton's).",'decor'],
+ ["Revival New Orleans et bop : point commun ?","Deux réactions à la récupération commerciale du jazz : l'une en arrière, l'autre en avant.",'decor'],
+ ["Quel producteur reproche au bop de manquer de swing ?","John Hammond (il ne fait exception que pour Miles Davis).",'decor'],
+ ["Qui remplace le jazz comme musique populaire noire dans les années 1950 ?","Le rhythm and blues et ses « honkin' tenors ».",'decor'],
+ ["Quel club de Harlem est le « laboratoire » du bop ?","Le Minton's Playhouse (1938 ; jams de Kenny Clarke dès 1940).",'lieux'],
+ ["Où le bop est-il consacré auprès du public blanc ?","Sur la 52e Rue : Onyx, Three Deuces, Kelly's Stable, Spotlite.",'lieux'],
+ ["Qui est directeur musical de l'orchestre de Billy Eckstine ?","Dizzy Gillespie.",'lieux'],
+ ["Quelle chanteuse débute chez Earl Hines ?","Sarah Vaughan.",'lieux'],
+ ["Premier thème de Monk enregistré ?","Epistrophy (Fly Right), par Cootie Williams, Chicago, 1er avril 1942.",'lieux'],
+ ["Comment Charlie Christian transforme-t-il le riff ?","Il le décale dans la mesure, puis dans le temps.",'musique'],
+ ["Quelle formation le bop impose-t-il ?","Le combo : piano-basse-batterie et trompette-saxophone.",'musique'],
+ ["Pourquoi les thèmes bop sont-ils à l'unisson ?","Leur mélodie est dense et heurtée ; harmoniser serait trop lourd.",'musique'],
+ ["Deux thèmes de Parker avec contrepoint ?","Chasin' the Bird et Ah Leu Cha.",'musique'],
+ ["L'apport de Kenny Clarke ?","Ride et charleston pour le temps ; grosse caisse et caisse claire libres (« bombs »).",'musique'],
+ ["Nouveau rôle de la contrebasse ?","La walking bass mène le tempo.",'musique'],
+ ["Qu'est-ce que le comping ?","Accords enrichis plaqués en syncopes, sans la « pompe » du stride.",'musique'],
+ ["Pourquoi la guitare rythmique disparaît-elle ?","Elle double la basse et gêne les accords du piano.",'musique'],
+ ["Comment Dizzy compose-t-il Groovin' High ?","Sur les accords enrichis de Whispering, avec une nouvelle mélodie.",'musique'],
+ ["Que découvre Parker sur Cherokee ?","Qu'il peut jouer les superstructures des accords comme ligne mélodique.",'birddiz'],
+ ["Le rythme de Parker selon Hodeir ?","Une rythmique du « demi-temps » : accents sur et dans le temps.",'birddiz'],
+ ["D'où viendrait le mot « be-bop » ?","D'onomatopées désignant des thèmes sans titre ; il s'impose en 1945.",'birddiz'],
+ ["Pourquoi Parker est-il interné à Camarillo ?","La drogue en Californie (séance de Lover Man) ; d'où Relaxin' at Camarillo.",'birddiz'],
+ ["Le morceau du bop afro-cubain ?","Manteca, Dizzy Gillespie et Chano Pozo (1948).",'birddiz'],
+ ["Les deux expériences fondatrices de Monk ?","Accompagner une évangéliste, puis être pianiste maison du Minton's.",'monk'],
+ ["Qu'est-ce que la carte de cabaret ?","Le permis de jouer dans les clubs servant de l'alcool à New York ; Monk en est privé de 1951 à 1957.",'monk'],
+ ["L'accord-roi de Monk ?","La 7e de dominante, pour sa couleur, hors de la résolution II-V-I.",'monk'],
+ ["Evidence et Misterioso ?","Evidence : que des impulsions. Misterioso : que des croches.",'monk'],
+ ["Que montre le Town Hall de 1959 ?","L'orchestre rejoue un solo de Monk de 1952 : l'architecture de ses solos.",'monk'],
+ ["Le format idéal de Bud Powell ?","Le trio, avec Curley Russell et Max Roach.",'seconde'],
+ ["« Où est passée ta main gauche ? »","Art Tatum à Bud Powell : le bop abandonne le stride.",'seconde'],
+ ["Les Be Bop Boys, c'est quoi ?","La deuxième génération (1946) : Navarro, Stitt, Powell, Clarke.",'seconde'],
+ ["Ce que cherche Tadd Dameron ?","La beauté de l'écriture.",'seconde'],
+ ["Le tromboniste du bop ?","J.J. Johnson.",'seconde'],
+ ["Qu'est-ce que Birth of the Cool ?","Les séances du nonet de Miles Davis (1949-50), arrangées par Gil Evans et Gerry Mulligan.",'cool'],
+ ["Quel morceau de Dameron annonce le nonet ?","Focus (1949).",'cool'],
+ ["Les saxophonistes de Lennie Tristano ?","Lee Konitz et Warne Marsh.",'cool']
+];
+const QUIZ=[
+ ["En quelle année le terme « be-bop » s'impose-t-il ?",['1945','1941','1949','1938']],
+ ["Qui confie les jams du Minton's à Kenny Clarke ?",['Teddy Hill','Henry Minton','John Hammond','Earl Hines']],
+ ["Quel morceau Hawkins enregistre-t-il en 1944 avec Dizzy ?",["Woody'n You",'Manteca','Boplicity','Evidence']],
+ ["Qui arrange Boplicity ?",['Gil Evans','Tadd Dameron','Gerry Mulligan','Hall Overton']],
+ ["Avec qui Monk renaît-il au Five Spot ?",['John Coltrane','Charlie Parker','Sonny Rollins','Miles Davis']],
+ ["Le pianiste « le plus parkérien » ?",['Bud Powell','Thelonious Monk','Tadd Dameron','Lennie Tristano']],
+ ["Où Parker est-il vedette des jams en 1943 ?",["Monroe's Uptown House",'Birdland','Royal Roost','Five Spot']],
+ ["Combien de thèmes Monk a-t-il composés ?",['Environ 70','Environ 300','Plus de 1000','Une vingtaine']],
+ ["Quel thème paraphrase Just You, Just Me ?",['Evidence','Misterioso','Epistrophy','Blue Monk']]
+];
+const MIND=[
+ ['Contexte',[['Guerre','le public veut du swing'],['Société','émeutes, ségrégation'],['Disques','grève 1942-44'],['Réaction','revival contre bop']]],
+ ['Lieux',[['Labo',"Minton's, Monroe's"],['Vitrine','52e Rue'],['Broadway','Royal Roost, Birdland']]],
+ ['Musique',[['Formation','combo'],['Batterie','ride + bombs'],['Basse','walking'],['Piano','comping'],['Harmonie','superstructures, tritons']]],
+ ['Musiciens',[['Pionniers','Christian, Clarke, Monk'],['Duo','Parker, Gillespie'],['Pianistes','Powell, Monk, Dameron']]],
+ ['Héritage',[['Afro-cubain','Manteca'],['Cool','nonet de Miles'],['Tristano','Konitz, Marsh']]]
+];
+
+/* ======= OUTILS ======= */
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem('hj-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('hj-'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>[...a].sort(()=>Math.random()-.5);
+const yr=y=>y===1930?'1930s':y;
+const done=new Set(store.get('done',[]));const seen=new Set(store.get('seen2',[]));
+const ALL=[...CHAPTERS.map(c=>c[0]),'synthese'];
+let cur=store.get('cur','decor');if(!ALL.includes(cur))cur='decor';
+
+function rowh(title,id){return `<div class="rowh"><h3>${title}</h3><div class="arr"><button class="nav" data-r="${id}" data-d="-1" aria-label="Précédent">‹</button><button class="nav" data-r="${id}" data-d="1" aria-label="Suivant">›</button></div></div>`;}
+function tlRail(evs,id){return `<div class="rail tl" id="${id}">${evs.sort((a,b)=>a[0]-b[0]).map(e=>`<div class="ev" style="--c:var(${CAT[e[1]][1]})"><span class="y">${yr(e[0])}</span><div class="bx"><div class="t">${esc(e[2])}</div><div class="d" hidden>${esc(e[3])}</div><button>Détail</button></div></div>`).join('')}</div>`;}
+function trackCard(t){const i=TRACKS.indexOf(t);return `<div class="trk${seen.has(i)?' done':''}"><span class="ti">${esc(t[0])}</span><span class="me">${esc(t[1])} · ${esc(t[2])}</span><p>${esc(t[4])}</p><div class="ac"><a href="https://www.youtube.com/watch?v=${t[3]}" target="_blank" rel="noopener">YouTube</a><button class="sn" data-i="${i}">${seen.has(i)?'✓ Écouté':'Marquer écouté'}</button></div></div>`;}
+
+function drawSteps(){
+ $('steps').innerHTML=CHAPTERS.map((c,i)=>`<button class="st${done.has(c[0])?' done':''}" data-c="${c[0]}" aria-current="${cur===c[0]}"><i>${done.has(c[0])?'✓':i+1}</i>${esc(c[1])}</button>`).join('')+`<button class="st" data-c="synthese" aria-current="${cur==='synthese'}"><i>★</i>Révision</button>`;
+ $('steps').querySelectorAll('.st').forEach(b=>b.onclick=()=>go(b.dataset.c));
+ $('bar').style.width=(done.size/CHAPTERS.length*100)+'%';
+ const a=$('steps').querySelector('[aria-current="true"]'),box=$('steps');
+ if(a)box.scrollLeft=a.offsetLeft-box.clientWidth/2+a.clientWidth/2;
+}
+function go(id){cur=id;store.set('cur',id);draw();window.scrollTo(0,0);}
+
+function chapter(id){
+ const i=CHAPTERS.findIndex(c=>c[0]===id),c=CHAPTERS[i];
+ const pts=POINTS[id]||[],evs=EVENTS.filter(e=>e[4]===id),pp=PEOPLE.filter(p=>p[2]===id),tr=TRACKS.filter(t=>t[5]===id);
+ let h=`<header class="chead"><div class="wrap"><span class="k">Chapitre ${i+1} · ${esc(c[2])}</span><h2>${esc(c[1])}</h2><p>${esc(c[3])}</p></div></header>`;
+ h+=`<section class="blk lt"><div class="wrap">${rowh("L'essentiel",'r-pts')}<div class="rail" id="r-pts">${pts.map(p=>`<div class="pt"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join('')}</div></div></section>`;
+ if(evs.length)h+=`<section class="blk lt" style="padding-top:6px"><div class="wrap">${rowh('Les dates','r-tl')}${tlRail(evs,'r-tl')}</div></section>`;
+ if(pp.length)h+=`<section class="blk lt" style="padding-top:6px"><div class="wrap">${rowh('Qui','r-pp')}<div class="rail" id="r-pp">${pp.map(p=>`<div class="pp"><b>${esc(p[0])}</b><small>${esc(p[1])}</small><ul>${p[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div></div></section>`;
+ if(tr.length)h+=`<section class="blk dk"><div class="wrap">${rowh('À écouter','r-tr')}<div class="rail" id="r-tr">${tr.map(trackCard).join('')}</div></div></section>`;
+ h+=`<section class="blk lt"><div class="wrap"><div class="test" id="test"></div><div class="next">${i>0?`<button class="btn" id="prev">‹ ${esc(CHAPTERS[i-1][1])}</button>`:'<span></span>'}<button class="btn p" id="fin">${done.has(id)?'Suivant ›':"J'ai compris · suivant ›"}</button></div></div></section>`;
+ $('main').innerHTML=h;
+ const cards=shuf(CARDS.filter(x=>x[2]===id));let k=0;
+ const t=()=>{if(k>=cards.length){$('test').innerHTML=`<span class="c">Teste-toi</span><p class="q">Tu as fait toutes les questions du chapitre.</p><div class="row"><button class="btn" id="redo">Recommencer</button></div>`;$('redo').onclick=()=>{k=0;t();};return;}
+  const q=cards[k];$('test').innerHTML=`<span class="c">Teste-toi · ${k+1}/${cards.length}</span><p class="q">${esc(q[0])}</p><div id="ta"><button class="btn p" id="show">Voir la réponse</button></div>`;
+  $('show').onclick=()=>{$('ta').innerHTML=`<p class="a">${esc(q[1])}</p><button class="btn" id="nx">Question suivante</button>`;$('nx').onclick=()=>{k++;t();};};};
+ t();
+ if($('prev'))$('prev').onclick=()=>go(CHAPTERS[i-1][0]);
+ $('fin').onclick=()=>{done.add(id);store.set('done',[...done]);go(i+1<CHAPTERS.length?CHAPTERS[i+1][0]:'synthese');};
+}
+
+function synthese(){
+ let h=`<header class="chead"><div class="wrap"><span class="k">Révision · ${done.size}/${CHAPTERS.length} chapitres étudiés</span><h2>Tout le bop</h2><p>Se tester plutôt que relire, revenir plusieurs jours de suite, mélanger les sujets.</p></div></header>`;
+ h+=`<section class="blk dk"><div class="wrap"><div class="study"><div class="tabs"><button data-m="cards" aria-pressed="true">Cartes</button><button data-m="quiz" aria-pressed="false">Quiz</button><button data-m="order" aria-pressed="false">Dans l'ordre</button></div><div id="box"></div></div></div></section>`;
+ h+=`<section class="blk lt"><div class="wrap">${rowh('La ligne du temps','r-all')}<div class="row" style="justify-content:space-between;margin-bottom:8px"><div class="legend">${Object.values(CAT).map(([n,v])=>`<span><i style="background:var(${v})"></i>${n}</span>`).join('')}</div><button class="btn" id="hidey" style="padding:6px 12px;font-size:12px">Cacher les années</button></div><div id="tlw">${tlRail([...EVENTS],'r-all')}</div></div></section>`;
+ h+=`<section class="blk lt" style="padding-top:6px"><div class="wrap"><div class="rowh"><h3>La carte mentale</h3><button class="btn" id="mmq" style="padding:6px 12px;font-size:12px">Mode quiz</button></div><div class="rail mm" id="mm">${MIND.map(([b,l])=>`<div class="br"><b class="h">${esc(b)}</b>${l.map(([k,v])=>`<button class="leaf"><strong>${esc(k)}</strong> : <span class="ans">${esc(v)}</span></button>`).join('')}</div>`).join('')}</div></div></section>`;
+ h+=`<section class="blk dk"><div class="wrap">${rowh('Toute la playlist','r-all-tr')}<a class="spot" href="https://open.spotify.com/playlist/0wQX8vZF5LlLGcoPt61CSx" target="_blank" rel="noopener">Ouvrir la playlist sur Spotify</a><div class="rail" id="r-all-tr">${TRACKS.map(trackCard).join('')}</div></div></section>`;
+ $('main').innerHTML=h;
+ $('hidey').onclick=()=>{const on=$('tlw').classList.toggle('hide');$('hidey').textContent=on?'Montrer les années':'Cacher les années';};
+ $('mmq').onclick=()=>{const on=$('mm').classList.toggle('mmq');$('mmq').textContent=on?'Tout montrer':'Mode quiz';$('mm').querySelectorAll('.leaf').forEach(l=>l.classList.remove('shown'));};
+ $('mm').querySelectorAll('.leaf').forEach(l=>l.onclick=()=>l.classList.toggle('shown'));
+ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));({cards:srs,quiz,order})[b.dataset.m]();});
+ srs();
+}
+/* Cartes espacées : 0, 1, 3, 7, 14, 30 jours, sur les chapitres étudiés */
+const INT=[0,1,3,7,14,30],DAY=864e5;let deck=store.get('deck2',{});
+function pool(){const ch=done.size?done:new Set(CHAPTERS.map(c=>c[0]));return CARDS.map((c,i)=>i).filter(i=>ch.has(CARDS[i][2]));}
+function srs(){const box=$('box'),p=pool(),now=Date.now(),due=p.filter(i=>!deck[i]||deck[i].next<=now),known=p.filter(i=>deck[i]&&deck[i].box>=3).length;
+ if(!due.length){box.innerHTML=`<div class="fc"><p class="q">Rien à revoir aujourd'hui.</p><p class="a">Reviens demain : c'est l'espacement qui fixe la mémoire.</p><div class="stats"><span>Maîtrisées<b>${known}/${p.length}</b></span></div><div class="row"><button class="btn" id="rz">Tout remettre à zéro</button></div></div>`;$('rz').onclick=()=>{deck={};store.set('deck2',deck);srs();};return;}
+ const i=due[Math.random()*due.length|0],c=CARDS[i];
+ box.innerHTML=`<div class="fc"><div class="stats"><span>À revoir<b>${due.length}</b></span><span>Maîtrisées<b>${known}/${p.length}</b></span></div><p class="q">${esc(c[0])}</p><div id="an"><button class="btn p" id="fl">Voir la réponse</button></div></div>`;
+ $('fl').onclick=()=>{$('an').innerHTML=`<p class="a">${esc(c[1])}</p><div class="grade"><button class="btn" data-g="0">À revoir</button><button class="btn" data-g="1">Hésitant</button><button class="btn p" data-g="2">Je savais</button></div>`;
+  $('an').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=+b.dataset.g,o=deck[i]||{box:0},nb=g===0?0:g===1?Math.max(1,o.box):Math.min(5,o.box+1);deck[i]={box:nb,next:Date.now()+(g===0?6e4:INT[nb]*DAY)};store.set('deck2',deck);srs();});};}
+function quiz(){const box=$('box');const lead=a=>a.replace(/ (Quartet|Trio|Sextet|Nonet|Orchestra)$| & his Orchestra$| \(solo\)$/,''),words=a=>lead(a).split(/[ ,&.]+/).filter(w=>w.length>4),leads=[...new Set(TRACKS.map(t=>lead(t[1])))];
+ const all=shuf([...QUIZ.map(q=>({q:q[0],o:q[1],a:q[1][0]})),...TRACKS.map(t=>{const a=lead(t[1]),w=words(t[1]);return{q:`Qui joue « ${t[0]} » (${t[2]}) ?`,o:[a,...shuf(leads.filter(x=>!words(x).some(v=>w.includes(v)))).slice(0,3)],a};})]).slice(0,10);let k=0,s=0;
+ const show=()=>{if(k>=all.length){box.innerHTML=`<div class="fc"><p class="q">${s}/${all.length}</p><p class="a">${s>=8?'Bravo. Reviens dans quelques jours pour ancrer.':"Revois d'abord les questions ratées."}</p><div class="row"><button class="btn p" id="ag">Nouveau quiz</button></div></div>`;$('ag').onclick=quiz;return;}
+  const q=all[k];box.innerHTML=`<div class="fc"><div class="stats"><span>Question<b>${k+1}/${all.length}</b></span><span>Score<b>${s}</b></span></div><p class="q">${esc(q.q)}</p><div class="opts">${shuf(q.o).map(x=>`<button class="opt">${esc(x)}</button>`).join('')}</div><p class="fb" id="fb" aria-live="polite"></p></div>`;
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.textContent===q.a;box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.textContent===q.a)x.classList.add('ok');});if(ok)s++;else b.classList.add('no');$('fb').innerHTML=ok?'<b class="y">Oui !</b>':`<b class="n">Non</b> : ${esc(q.a)}.`;setTimeout(()=>{k++;show();},ok?900:1900);});};show();}
+function order(){const box=$('box'),p=shuf(EVENTS.filter((e,i,a)=>a.findIndex(x=>x[0]===e[0])===i)).slice(0,5),right=[...p].sort((a,b)=>a[0]-b[0]);let pk=[];
+ const draw=()=>{box.innerHTML=`<div class="fc"><p class="q">Du plus ancien au plus récent</p><div class="order">${p.map((e,i)=>{const n=pk.indexOf(i);return `<button data-i="${i}" class="${n>=0?'picked':''}">${n>=0?`<span class="k">${n+1}</span>`:''}${esc(e[2])}</button>`;}).join('')}</div><p class="fb" id="fb" aria-live="polite"></p><div class="row"><button class="btn" id="un">Annuler</button><button class="btn p" id="nw">Autre série</button></div></div>`;
+  box.querySelectorAll('.order button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(pk.includes(i))return;pk.push(i);draw();if(pk.length===p.length){const ok=pk.every((x,j)=>p[x][0]===right[j][0]);$('fb').innerHTML=(ok?'<b class="y">Parfait !</b> ':'<b class="n">Pas tout à fait.</b> ')+right.map(e=>`${yr(e[0])} ${esc(e[2])}`).join(' → ');}});
+  $('un').onclick=()=>{pk.pop();draw();};$('nw').onclick=order;};draw();}
+
+function wire(){
+ document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{const r=$(b.dataset.r);r.scrollBy({left:+b.dataset.d*r.clientWidth*.8,behavior:'smooth'});});
+ document.querySelectorAll('.ev button').forEach(b=>b.onclick=()=>{const d=b.previousElementSibling;d.hidden=!d.hidden;b.textContent=d.hidden?'Détail':'Masquer';});
+ document.querySelectorAll('.ev .y').forEach(y=>y.onclick=()=>y.style.cssText='color:var(--ind);text-shadow:none');
+ document.querySelectorAll('.sn').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;seen.has(i)?seen.delete(i):seen.add(i);store.set('seen2',[...seen]);const on=seen.has(i);b.textContent=on?'✓ Écouté':'Marquer écouté';b.closest('.trk').classList.toggle('done',on);});
+}
+function draw(){drawSteps();cur==='synthese'?synthese():chapter(cur);wire();}
+draw();
+}
+</script>
+</body>
+</html>
