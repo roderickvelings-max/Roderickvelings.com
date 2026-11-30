@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Labo voix · spectrogramme</title>
+<style>
+:root{--bg:#0e0d1f;--panel:#17153a;--ink:#f1efe8;--muted:#a8a4c8;--line:#2e2a66;--gold:#d8b46a;--ok:#7fd1a3;--warn:#f0a35c;--h1:#ffffff;--h2:#ff7a59;--r1:#5fd9a8;--r2:#7fa6ff;
+ --display:"Oswald","Arial Narrow",system-ui,sans-serif;--body:"Karla","Helvetica Neue",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
+.wrap{max-width:1100px;margin:0 auto;padding:14px 16px 40px}
+h1{font:300 26px/1.1 var(--display);margin:4px 0 2px;letter-spacing:.02em}
+.sub{color:var(--muted);margin:0 0 12px;font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+button,select,label.file{font:inherit;font-size:14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 12px;cursor:pointer}
+button.p{background:var(--gold);color:#111;border-color:var(--gold);font-weight:700}
+button.rec{background:#c0392b;border-color:#c0392b;color:#fff;font-weight:700}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+label.file input{display:none}
+.opt{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.opt select{padding:6px 8px}
+#status{font-size:13px;color:var(--muted);min-height:20px}
+.cv{position:relative;background:#000;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+canvas{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin:6px 0 14px}
+.legend i{display:inline-block;width:12px;height:3px;margin-right:5px;vertical-align:middle}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.seg{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.seg h3{margin:0 0 2px;font:400 20px var(--display)}
+.seg .meta{font-size:12px;color:var(--muted);margin-bottom:8px}
+.seg dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0 0 8px;font-size:13px}
+.seg dt{color:var(--muted)}.seg dd{margin:0}
+.seg .hint{font-size:13.5px;border-left:3px solid var(--gold);padding-left:8px;margin:0}
+.hb{display:flex;align-items:flex-end;gap:3px;height:44px;margin:4px 0 8px}
+.hb span{flex:1;background:var(--muted);border-radius:2px 2px 0 0;position:relative}
+.hb span.k1{background:var(--h1)}.hb span.k2{background:var(--h2)}
+.hb span b{position:absolute;bottom:-15px;left:0;right:0;text-align:center;font:400 10px var(--body);color:var(--muted)}
+.ask{margin-top:16px;background:var(--panel);border:1px solid var(--gold);border-radius:12px;padding:14px}
+.ask textarea{width:100%;min-height:54px;font:inherit;font-size:14px;border-radius:8px;border:1px solid var(--line);background:#0b0a1c;color:var(--ink);padding:8px;margin:6px 0}
+#answer{white-space:pre-wrap;font-size:14.5px;margin-top:8px}
+.note{font-size:12px;color:var(--muted);margin-top:14px}
+.warn{color:var(--warn)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Labo voix</h1>
+  <p class="sub">Chante, regarde tes harmoniques et tes résonances, puis demande une analyse si tu veux. L'enregistrement reste sur ton appareil.</p>
+
+  <div class="bar">
+    <button class="rec" id="bRec">● Enregistrer</button>
+    <button id="bStop" disabled>■ Stop</button>
+    <button id="bPlay" disabled>▶ Réécouter</button>
+    <button id="bDl" disabled>⤓ Enregistrement (WAV)</button>
+    <button id="bCopy" disabled>Copier les mesures</button>
+    <label class="file">Ouvrir un fichier audio<input type="file" id="fIn" accept="audio/*"></label>
+    <span class="opt">Voix <select id="sexe"><option value="h">homme</option><option value="f">femme</option></select></span>
+    <span class="opt">Intention <select id="intent"><option value="mixp">mix de poitrine</option><option value="mixt">mix de tête</option><option value="tete">voix de tête</option><option value="belt">belt</option><option value="parle">voix parlée</option></select></span>
+  </div>
+  <div id="status">Prêt. Maximum 15 secondes par prise : une voyelle tenue, une petite gamme ou une phrase.</div>
+
+  <div class="cv"><canvas id="cv" width="1000" height="360" aria-label="Spectrogramme"></canvas></div>
+  <div class="legend">
+    <span><i style="background:var(--h1)"></i>H1, la note</span>
+    <span><i style="background:var(--h2)"></i>H2, l'octave</span>
+    <span><i style="background:#c9c5e8"></i>H3 à H8</span>
+    <span><i style="background:var(--r1)"></i>R1 estimé</span>
+    <span><i style="background:var(--r2)"></i>R2 estimé</span>
+    <span>Fond : énergie du son, du sombre au jaune. Échelle des fréquences logarithmique.</span>
+  </div>
+
+  <div id="segs" class="grid"></div>
+
+  <div class="ask" id="askBox" hidden>
+    <b style="font-family:var(--display);font-weight:400;font-size:18px">Demander à Claude</b>
+    <div style="font-size:13px;color:var(--muted)">Envoie les mesures et l'image du spectrogramme (pas le son). Compte comme un message de ton forfait.</div>
+    <textarea id="ctx" placeholder="Facultatif : ce que tu cherchais, ce que tu as ressenti (« ça serre sur le sol », « je voulais un mix léger »…)"></textarea>
+    <button class="p" id="bAsk">Demander une analyse</button>
+    <div id="answer" aria-live="polite"></div>
+  </div>
+
+  <p class="note">Repères : l'estimation de R1 et R2 devient peu fiable quand la note dépasse environ 350 Hz (harmoniques trop espacés), elle est alors signalée. Les mesures dépendent aussi du micro et de la pièce. Les pistes proposées sont des hypothèses à vérifier à l'oreille.</p>
+</div>
+
+<script>
+{
+/* ================== outils ================== */
+const $ = id => document.getElementById(id);
+const NAMES = ['do','do♯','ré','ré♯','mi','fa','fa♯','sol','sol♯','la','la♯','si'];
+const midiOf = f => 69 + 12 * Math.log2(f / 440);
+const noteName = f => { const m = Math.round(midiOf(f)); return NAMES[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 2); };
+const db = x => 20 * Math.log10(Math.max(x, 1e-9));
+const median = a => { const b = a.filter(Number.isFinite).sort((x, y) => x - y); return b.length ? b[b.length >> 1] : NaN; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const status = t => { $('status').textContent = t; };
+
+/* FFT radix 2 en place */
+function fft(re, im){
+  const n = re.length;
+  for (let i = 1, j = 0; i < n; i++){ let b = n >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j){ [re[i], re[j]] = [re[j], re[i]]; [im[i], im[j]] = [im[j], im[i]]; } }
+  for (let len = 2; len <= n; len <<= 1){
+    const a = -2 * Math.PI / len, wr = Math.cos(a), wi = Math.sin(a);
+    for (let i = 0; i < n; i += len){
+      let cr = 1, ci = 0;
+      for (let k = 0; k < len / 2; k++){
+        const ur = re[i + k], ui = im[i + k], vr = re[i + k + len / 2] * cr - im[i + k + len / 2] * ci, vi = re[i + k + len / 2] * ci + im[i + k + len / 2] * cr;
+        re[i + k] = ur + vr; im[i + k] = ui + vi; re[i + k + len / 2] = ur - vr; im[i + k + len / 2] = ui - vi;
+        const t = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = t;
+      }
+    }
+  }
+}
+/* YIN : fréquence fondamentale d'une trame */
+function yin(x, sr, fmin = 70, fmax = 1100){
+  const W = x.length >> 1, tmin = Math.floor(sr / fmax), tmax = Math.min(W - 1, Math.ceil(sr / fmin));
+  const d = new Float32Array(tmax + 1);
+  for (let t = 1; t <= tmax; t++){ let s = 0; for (let i = 0; i < W; i++){ const v = x[i] - x[i + t]; s += v * v; } d[t] = s; }
+  let run = 0, best = -1;
+  for (let t = 1; t <= tmax; t++){ run += d[t]; const c = d[t] * t / (run || 1); d[t] = c; }
+  for (let t = tmin; t <= tmax; t++) if (d[t] < 0.15){ while (t + 1 <= tmax && d[t + 1] < d[t]) t++; best = t; break; }
+  if (best < 0) return 0;
+  const a = d[best - 1] || d[best], b = d[best], c = d[best + 1] || d[best];
+  const p = best + (a - c) / (2 * (a - 2 * b + c) || 1);
+  return sr / p;
+}
+/* LPC + racines : formants d'une trame (signal déjà rééchantillonné vers ~11 kHz) */
+function lpc(x, order){
+  const r = new Float64Array(order + 1);
+  for (let k = 0; k <= order; k++){ let s = 0; for (let i = k; i < x.length; i++) s += x[i] * x[i - k]; r[k] = s; }
+  if (r[0] <= 0) return null;
+  r[0] *= 1.0001;
+  const a = new Float64Array(order + 1); a[0] = 1; let e = r[0];
+  for (let i = 1; i <= order; i++){
+    let acc = r[i]; for (let j = 1; j < i; j++) acc += a[j] * r[i - j];
+    const k = -acc / e, tmp = a.slice();
+    for (let j = 1; j < i; j++) a[j] = tmp[j] + k * tmp[i - j];
+    a[i] = k; e *= (1 - k * k); if (e <= 0) return null;
+  }
+  return a;
+}
+function roots(a){ // Durand-Kerner sur le polynôme a[0] z^n + ... + a[n]
+  const n = a.length - 1; let zr = [], zi = [];
+  for (let i = 0; i < n; i++){ const ang = 2 * Math.PI * i / n + 0.4; zr.push(0.9 * Math.cos(ang)); zi.push(0.9 * Math.sin(ang)); }
+  for (let it = 0; it < 80; it++){
+    let moved = 0;
+    for (let i = 0; i < n; i++){
+      let pr = 1, pi = 0; // évaluation de Horner
+      let vr = a[0], vi = 0;
+      for (let k = 1; k <= n; k++){ const tr = vr * zr[i] - vi * zi[i] + a[k], ti = vr * zi[i] + vi * zr[i]; vr = tr; vi = ti; }
+      for (let j = 0; j < n; j++) if (j !== i){ const dr = zr[i] - zr[j], di = zi[i] - zi[j], tr = pr * dr - pi * di; pi = pr * di + pi * dr; pr = tr; }
+      const den = pr * pr + pi * pi || 1e-12, qr = (vr * pr + vi * pi) / den, qi = (vi * pr - vr * pi) / den;
+      zr[i] -= qr; zi[i] -= qi; moved += Math.abs(qr) + Math.abs(qi);
+    }
+    if (moved < 1e-10) break;
+  }
+  return zr.map((r, i) => [r, zi[i]]);
+}
+function formants(frame, sr){
+  // pré-accentuation + fenêtre de Hamming
+  const n = frame.length, x = new Float64Array(n);
+  for (let i = 0; i < n; i++) x[i] = (frame[i] - (i ? 0.97 * frame[i - 1] : 0)) * (0.54 - 0.46 * Math.cos(2 * Math.PI * i / (n - 1)));
+  const a = lpc(x, 12); if (!a) return null;
+  const out = [];
+  for (const [r, i] of roots(Array.from(a))){
+    if (i <= 0) continue;
+    const f = Math.atan2(i, r) * sr / (2 * Math.PI), bw = -Math.log(Math.hypot(r, i)) * sr / Math.PI;
+    if (f > 180 && f < sr / 2 - 200 && bw < 450) out.push(f);
+  }
+  out.sort((p, q) => p - q);
+  return out.length >= 2 ? out : null;
+}
+function resample(x, sr, target){
+  const M = Math.max(1, Math.round(sr / target)), fc = 0.45 / M, taps = 63, h = new Float32Array(taps);
+  for (let i = 0; i < taps; i++){ const k = i - (taps - 1) / 2; h[i] = (k ? Math.sin(2 * Math.PI * fc * k) / (Math.PI * k) : 2 * fc) * (0.54 - 0.46 * Math.cos(2 * Math.PI * i / (taps - 1))); }
+  const out = new Float32Array(Math.floor(x.length / M));
+  for (let j = 0; j < out.length; j++){ let s = 0; const c = j * M; for (let i = 0; i < taps; i++){ const v = x[c + i - (taps >> 1)]; if (v !== undefined) s += v * h[i]; } out[j] = s; }
+  return {x: out, sr: sr / M};
+}
+/* Voyelles de la roue (repères masculins ; voix de femme : environ +15 %) */
+const VOW = [['i', 290, 2250], ['e', 390, 2100], ['ɛ', 520, 1850], ['a', 700, 1350], ['u', 290, 760], ['o', 390, 820], ['ɔ', 520, 960], ['ɑ', 700, 1080], ['ə', 495, 1500]];
+function vowelOf(f1, f2, fem){
+  const k = fem ? 1.15 : 1; let best = null, bd = 1e9;
+  for (const [s, a, b] of VOW){ const d = Math.hypot(Math.log(f1 / (a * k)) * 2, Math.log(f2 / (b * k))); if (d < bd){ bd = d; best = s; } }
+  return best;
+}
+
+/* ================== analyse d'un enregistrement ================== */
+const HOP = 0.01;
+function analyse(sig, sr){
+  const N = 4096, half = N / 2, hop = Math.round(sr * HOP), win = new Float32Array(N);
+  for (let i = 0; i < N; i++) win[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / (N - 1));
+  const ds = resample(sig, sr, 11025), fN = Math.round(ds.sr * 0.03);
+  const frames = [], re = new Float32Array(N), im = new Float32Array(N);
+  let peak = 0; for (let i = 0; i < sig.length; i++) peak = Math.max(peak, Math.abs(sig[i]));
+  for (let c = 0; c + N < sig.length; c += hop){
+    let e = 0; for (let i = 0; i < N; i++){ const v = sig[c + i]; re[i] = v * win[i]; im[i] = 0; e += v * v; }
+    fft(re, im);
+    const mag = new Float32Array(half); for (let k = 0; k < half; k++) mag[k] = Math.hypot(re[k], im[k]);
+    const rms = Math.sqrt(e / N), voiced = rms > peak * 0.04;
+    const f0 = voiced ? yin(sig.subarray(c, c + 2048), sr) : 0;
+    const H = [];
+    if (f0){
+      for (let h = 1; h <= 8; h++){
+        const fc = h * f0; if (fc > sr / 2 - 100) break;
+        const k0 = Math.floor(fc * 0.97 * N / sr), k1 = Math.ceil(fc * 1.03 * N / sr);
+        let m = 0; for (let k = k0; k <= k1; k++) m = Math.max(m, mag[k] || 0); H.push(db(m));
+      }
+    }
+    let F = null;
+    if (f0){ const dc = Math.round((c + N / 2) * ds.sr / sr) - (fN >> 1); if (dc > 0 && dc + fN < ds.x.length) F = formants(ds.x.subarray(dc, dc + fN), ds.sr); }
+    // énergie par bandes pour l'indice de brillance (2 à 4 kHz contre 0 à 2 kHz)
+    let lo = 0, hi = 0; const b2 = Math.round(2000 * N / sr), b4 = Math.round(4000 * N / sr);
+    for (let k = 1; k < b2; k++) lo += mag[k] * mag[k]; for (let k = b2; k < b4; k++) hi += mag[k] * mag[k];
+    frames.push({t: c / sr, mag, f0, H, F, ring: 10 * Math.log10((hi + 1e-12) / (lo + 1e-12))});
+  }
+  return {frames, sr, N, dur: sig.length / sr};
+}
+/* découpage en notes : f0 stable (moins de 70 cents d'écart), au moins 0,3 s */
+function segments(A){
+  const fr = A.frames, out = []; let s = null;
+  const close = (a, b) => Math.abs(1200 * Math.log2(a / b)) < 70;
+  for (let i = 0; i < fr.length; i++){
+    const f = fr[i].f0;
+    if (f && s && close(f, s.ref)){ s.end = i; s.ref = s.ref * 0.9 + f * 0.1; continue; }
+    if (s && i - s.end <= 3 && f === 0) continue; // petit trou toléré
+    if (s && (s.end - s.start) * HOP >= 0.3) out.push(s);
+    s = f ? {start: i, end: i, ref: f} : null;
+  }
+  if (s && (s.end - s.start) * HOP >= 0.3) out.push(s);
+  return out.slice(0, 12).map(seg => summarize(A, seg));
+}
+function summarize(A, seg){
+  const fr = A.frames.slice(seg.start, seg.end + 1).filter(f => f.f0);
+  const f0 = median(fr.map(f => f.f0));
+  const Hm = []; for (let h = 0; h < 8; h++) Hm.push(median(fr.map(f => f.H[h])));
+  const top = Math.max(...Hm.filter(Number.isFinite));
+  const Hrel = Hm.map(v => Number.isFinite(v) ? +(v - top).toFixed(1) : null);
+  const strongest = Hm.indexOf(top) + 1;
+  const F1 = median(fr.map(f => f.F && f.F[0])), F2 = median(fr.map(f => f.F && f.F[1]));
+  // vibrato : écart à une moyenne glissante, en cents
+  const c = fr.map(f => 1200 * Math.log2(f.f0 / f0)), sm = c.map((v, i) => { let s = 0, n = 0; for (let j = Math.max(0, i - 15); j <= Math.min(c.length - 1, i + 15); j++){ s += c[j]; n++; } return s / n; });
+  const dv = c.map((v, i) => v - sm[i]); let zc = 0; for (let i = 1; i < dv.length; i++) if ((dv[i - 1] < 0) !== (dv[i] < 0)) zc++;
+  const dur = fr.length * HOP, vibRate = zc / 2 / dur, vibExt = Math.sqrt(dv.reduce((s, v) => s + v * v, 0) / (dv.length || 1)) * Math.SQRT2;
+  const drift = Math.max(...sm) - Math.min(...sm);
+  return {t0: A.frames[seg.start].t, dur, f0, note: noteName(f0), Hrel, strongest, h1h2: Number.isFinite(Hm[0]) && Number.isFinite(Hm[1]) ? +(Hm[0] - Hm[1]).toFixed(1) : null,
+    F1: Number.isFinite(F1) ? Math.round(F1) : null, F2: Number.isFinite(F2) ? Math.round(F2) : null, reliable: f0 < 350,
+    ring: +median(fr.map(f => f.ring)).toFixed(1), vibRate: +vibRate.toFixed(1), vibExt: Math.round(vibExt), drift: Math.round(drift)};
+}
+/* pistes locales, dans la logique de la roue des voyelles */
+function hint(s){
+  const out = [], intent = $('intent').value;
+  if (s.F1 && s.reliable){
+    if (2 * s.f0 < s.F1 * 0.97) out.push(`H2 sous R1 : zone stable, la voyelle peut rester pure.`);
+    else if (s.f0 < s.F1 * 0.97){
+      out.push(intent === 'belt'
+        ? `H2 a rejoint ou dépassé R1 : pour garder un son poitriné, ouvre (voyelle plus ouverte ou bouche plus ouverte) pour que R1 reste sur H2.`
+        : `H2 a dépassé R1 : c'est le passage. Pour un mix léger, ferme la voyelle d'un cran ou referme un peu la bouche.`);
+    } else out.push(`H1 au-dessus de R1 : ouvre (voyelle ou bouche) pour que R1 suive la note.`);
+  } else if (!s.reliable) out.push(`Note aiguë : R1 n'est pas mesurable ici, fie-toi à l'harmonique le plus fort (H${s.strongest}).`);
+  const r1nearH1 = s.F1 && s.reliable && Math.abs(s.F1 - s.f0) / s.f0 < 0.4; // R1 sur H1 : H1 renforcé par la voyelle, pas par le souffle
+  if (s.ring > -18) out.push(`Beaucoup d'énergie entre 2 et 4 kHz : son brillant, du twang ou un bon « anneau ».`);
+  if (s.h1h2 != null && !r1nearH1){
+    if (s.h1h2 > 8) out.push(`H1 très au-dessus de H2 (${s.h1h2} dB) : son léger, peut-être soufflé.`);
+    else if (s.h1h2 < -8 && intent !== 'belt') out.push(`H2 domine nettement H1 : accolement fort, vérifie que ça ne serre pas.`);
+  }
+  if (s.drift > 40) out.push(`La note dérive de ${s.drift} cents : vérifie la justesse ou le soutien.`);
+  return out.join(' ');
+}
+
+/* ================== dessin ================== */
+const cv = $('cv'), g = cv.getContext('2d');
+const FMIN = 60, FMAX = 5000, W = cv.width, Hh = cv.height, AX = 34;
+const yOf = f => Hh - 18 - (Math.log(f / FMIN) / Math.log(FMAX / FMIN)) * (Hh - 26);
+function colour(v){ // v de 0 à 1 : sombre → violet → orange → jaune
+  const s = [[0, 0, 6], [60, 20, 110], [180, 50, 120], [245, 130, 50], [252, 230, 120]];
+  const x = Math.max(0, Math.min(.999, v)) * (s.length - 1), i = Math.floor(x), t = x - i;
+  return s[i].map((c, k) => Math.round(c + (s[i + 1][k] - c) * t));
+}
+function axes(){
+  g.fillStyle = '#000'; g.fillRect(0, 0, AX, Hh);
+  g.font = '11px system-ui'; g.fillStyle = '#a8a4c8'; g.strokeStyle = 'rgba(255,255,255,.08)';
+  for (const f of [100, 200, 300, 500, 1000, 2000, 3000, 4000]){ const y = yOf(f); g.fillText(f >= 1000 ? f / 1000 + 'k' : f, 2, y + 4); g.beginPath(); g.moveTo(AX, y); g.lineTo(W, y); g.stroke(); }
+}
+function drawAnalysis(A, segs){
+  const n = A.frames.length, colW = (W - AX) / Math.max(n, 1), img = g.createImageData(1, Hh);
+  g.fillStyle = '#000'; g.fillRect(0, 0, W, Hh);
+  let mx = -1e9; for (const f of A.frames) for (let k = 2; k < f.mag.length; k += 4) mx = Math.max(mx, db(f.mag[k]));
+  const off = document.createElement('canvas'); off.width = n; off.height = Hh; const og = off.getContext('2d'), col = og.createImageData(1, Hh);
+  A.frames.forEach((f, i) => {
+    for (let y = 0; y < Hh; y++){
+      const fr = FMIN * Math.pow(FMAX / FMIN, (Hh - 18 - y) / (Hh - 26)), k = Math.round(fr * A.N / A.sr);
+      const v = (db(f.mag[k] || 1e-9) - (mx - 70)) / 70, [r, gg, b] = colour(v);
+      col.data[y * 4] = r; col.data[y * 4 + 1] = gg; col.data[y * 4 + 2] = b; col.data[y * 4 + 3] = 255;
+    }
+    og.putImageData(col, i, 0);
+  });
+  g.imageSmoothingEnabled = true; g.drawImage(off, 0, 0, n, Hh, AX, 0, W - AX, Hh);
+  axes();
+  // harmoniques et résonances
+  A.frames.forEach((f, i) => {
+    const x = AX + i * colW;
+    if (f.f0) for (let h = 8; h >= 1; h--){ const fh = h * f.f0; if (fh > FMAX) continue; g.fillStyle = h === 1 ? '#fff' : h === 2 ? '#ff7a59' : 'rgba(201,197,232,.65)'; g.fillRect(x, yOf(fh) - 1, Math.max(1, colW), h <= 2 ? 3 : 1.5); }
+    if (f.F && f.f0 && f.f0 < 350){ g.fillStyle = 'rgba(95,217,168,.9)'; g.fillRect(x, yOf(f.F[0]) - 1.5, Math.max(1, colW), 3); g.fillStyle = 'rgba(127,166,255,.9)'; g.fillRect(x, yOf(f.F[1]) - 1.5, Math.max(1, colW), 3); }
+  });
+  // repères des notes
+  g.font = '700 12px system-ui';
+  segs.forEach((s, j) => { const x = AX + (s.t0 / HOP) * colW; g.fillStyle = 'rgba(216,180,106,.95)'; g.fillRect(x, 0, 1, 14); g.fillText(`${j + 1}. ${s.note}`, x + 3, 12); });
+  g.fillStyle = '#a8a4c8'; g.font = '11px system-ui'; g.fillText(`${A.dur.toFixed(1)} s`, W - 40, Hh - 4);
+}
+function renderSegs(segs){
+  const box = $('segs'); box.innerHTML = '';
+  if (!segs.length){ box.innerHTML = '<p class="warn">Aucune note tenue détectée. Chante plus près du micro, au moins une demi-seconde par note.</p>'; return; }
+  const fem = $('sexe').value === 'f';
+  segs.forEach((s, j) => {
+    const v = s.F1 && s.F2 && s.reliable ? vowelOf(s.F1, s.F2, fem) : null;
+    const bars = s.Hrel.map((r, h) => r == null ? '' : `<span class="k${h + 1}" style="height:${Math.max(4, 100 + r * 2.5)}%"><b>H${h + 1}</b></span>`).join('');
+    const d = document.createElement('div'); d.className = 'seg';
+    d.innerHTML = `<h3>${j + 1}. ${esc(s.note)} <span style="font-size:14px;color:var(--muted)">${Math.round(s.f0)} Hz</span></h3>
+      <div class="meta">à ${s.t0.toFixed(1)} s · ${s.dur.toFixed(1)} s</div>
+      <div class="hb" aria-label="Force relative des harmoniques">${bars}</div>
+      <dl style="margin-top:18px">
+        <dt>Le plus fort</dt><dd>H${s.strongest}</dd>
+        <dt>H1 − H2</dt><dd>${s.h1h2 == null ? '–' : s.h1h2 + ' dB'}</dd>
+        <dt>R1 / R2</dt><dd>${s.reliable ? (s.F1 ? `${s.F1} / ${s.F2} Hz` : '–') : '<span class="warn">non fiable (note aiguë)</span>'}</dd>
+        <dt>Voyelle</dt><dd>${v ? '≈ [' + v + ']' : '–'}</dd>
+        <dt>Brillance</dt><dd>${s.ring} dB <span style="color:var(--muted)">(2–4 kHz)</span></dd>
+        <dt>Vibrato</dt><dd>${s.vibExt > 15 ? `${s.vibRate} Hz, ±${s.vibExt} cents` : 'peu ou pas'}</dd>
+      </dl>
+      <p class="hint">${esc(hint(s))}</p>`;
+    box.appendChild(d);
+  });
+}
+
+/* ================== enregistrement ================== */
+let ac = null, stream = null, proc = null, src = null, chunks = [], recSR = 48000, liveRaf = 0, lastSig = null, lastA = null, lastSegs = [], t0 = 0, analyser = null;
+const MAXS = 15;
+async function startRec(){
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') await ac.resume();
+    stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1}});
+  } catch (e) {
+    status('Micro indisponible ici (' + (e && e.name || 'refusé') + '). Ouvre cette page dans ton navigateur, ou utilise « Ouvrir un fichier audio ».');
+    return;
+  }
+  recSR = ac.sampleRate; chunks = [];
+  src = ac.createMediaStreamSource(stream);
+  proc = ac.createScriptProcessor(4096, 1, 1);
+  proc.onaudioprocess = e => { chunks.push(new Float32Array(e.inputBuffer.getChannelData(0))); if (chunks.length * 4096 / recSR > MAXS) stopRec(); };
+  analyser = ac.createAnalyser(); analyser.fftSize = 8192; analyser.smoothingTimeConstant = 0;
+  src.connect(analyser); src.connect(proc); const mute = ac.createGain(); mute.gain.value = 0; proc.connect(mute); mute.connect(ac.destination);
+  $('bRec').disabled = true; $('bStop').disabled = false; $('bPlay').disabled = true; $('askBox').hidden = true; $('segs').innerHTML = '';
+  t0 = performance.now(); live(); status('Enregistrement… chante !');
+}
+function live(){
+  const buf = new Float32Array(analyser.frequencyBinCount), td = new Float32Array(2048);
+  g.fillStyle = '#000'; g.fillRect(0, 0, W, Hh); let x = AX;
+  const step = () => {
+    if (!analyser) return;
+    analyser.getFloatFrequencyData(buf); analyser.getFloatTimeDomainData(td);
+    const col = g.createImageData(2, Hh);
+    for (let y = 0; y < Hh; y++){ const fr = FMIN * Math.pow(FMAX / FMIN, (Hh - 18 - y) / (Hh - 26)), k = Math.round(fr * analyser.fftSize / recSR); const [r, gg, b] = colour((buf[k] + 100) / 70); for (let c = 0; c < 2; c++){ const o = (y * 2 + c) * 4; col.data[o] = r; col.data[o + 1] = gg; col.data[o + 2] = b; col.data[o + 3] = 255; } }
+    g.putImageData(col, x, 0);
+    const f0 = yin(td, recSR); if (f0) for (let h = 1; h <= 6; h++){ const fh = h * f0; if (fh < FMAX){ g.fillStyle = h === 1 ? '#fff' : h === 2 ? '#ff7a59' : 'rgba(201,197,232,.6)'; g.fillRect(x, yOf(fh) - 1, 2, 2); } }
+    x += 2; if (x >= W){ x = AX; }
+    axes();
+    const el = (performance.now() - t0) / 1000;
+    status(`Enregistrement… ${el.toFixed(1)} s / ${MAXS} s` + (f0 ? ` · ${noteName(f0)} (${Math.round(f0)} Hz)` : ''));
+    liveRaf = requestAnimationFrame(step);
+  };
+  step();
+}
+function stopRec(){
+  if (!proc) return;
+  cancelAnimationFrame(liveRaf);
+  try { proc.disconnect(); src.disconnect(); } catch (e) {}
+  stream.getTracks().forEach(t => t.stop()); proc = null; analyser = null;
+  const len = chunks.reduce((s, c) => s + c.length, 0), sig = new Float32Array(len); let o = 0; for (const c of chunks){ sig.set(c, o); o += c.length; }
+  $('bRec').disabled = false; $('bStop').disabled = true;
+  process(sig, recSR);
+}
+function process(sig, sr){
+  lastSig = {sig, sr}; $('bPlay').disabled = false; $('bDl').disabled = false;
+  status('Analyse…');
+  setTimeout(() => {
+    lastA = analyse(sig, sr); lastSegs = segments(lastA);
+    drawAnalysis(lastA, lastSegs); renderSegs(lastSegs);
+    $('askBox').hidden = !lastSegs.length; $('answer').textContent = ''; $('bCopy').disabled = !lastSegs.length;
+    status(`Analyse terminée : ${lastSegs.length} note${lastSegs.length > 1 ? 's' : ''} tenue${lastSegs.length > 1 ? 's' : ''} sur ${lastA.dur.toFixed(1)} s.`);
+  }, 30);
+}
+$('bRec').onclick = startRec;
+$('bStop').onclick = stopRec;
+$('bPlay').onclick = () => {
+  if (!lastSig) return; ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume();
+  const b = ac.createBuffer(1, lastSig.sig.length, lastSig.sr); b.copyToChannel(lastSig.sig, 0);
+  const s = ac.createBufferSource(); s.buffer = b; s.connect(ac.destination); s.start();
+};
+$('fIn').onchange = async e => {
+  const file = e.target.files[0]; if (!file) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const buf = await ac.decodeAudioData(await file.arrayBuffer());
+    let sig = buf.getChannelData(0); const max = Math.min(sig.length, MAXS * buf.sampleRate);
+    if (buf.length > max) status('Fichier coupé aux 15 premières secondes.');
+    process(new Float32Array(sig.subarray(0, max)), buf.sampleRate);
+  } catch (err) { status('Impossible de lire ce fichier audio.'); }
+};
+['sexe', 'intent'].forEach(id => $(id).onchange = () => { if (lastSegs.length) renderSegs(lastSegs); });
+
+/* ================== exporter : fichier WAV et mesures à coller dans Claude ================== */
+function wav(sig, sr){
+  const n = sig.length, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, sig[i])) * 32767, true);
+  return new Blob([b], {type: 'audio/wav'});
+}
+$('bDl').onclick = () => {
+  if (!lastSig) return;
+  const a = document.createElement('a'), d = new Date();
+  a.href = URL.createObjectURL(wav(lastSig.sig, lastSig.sr));
+  a.download = `labo-voix-${d.toISOString().slice(0, 16).replace(/[:T]/g, '-')}.wav`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+};
+function measuresText(){
+  const fem = $('sexe').value === 'f';
+  return `Labo voix · voix ${fem ? 'femme' : 'homme'} · intention : ${$('intent').selectedOptions[0].text}` + ($('ctx').value.trim() ? ` · ${$('ctx').value.trim()}` : '') + '\n' +
+    lastSegs.map((s, j) => `${j + 1}. ${s.note} (${Math.round(s.f0)} Hz, ${s.dur.toFixed(1)} s) · harmoniques dB rel. ${s.Hrel.map(x => x == null ? '–' : x).join(' / ')} · plus fort H${s.strongest} · H1−H2 ${s.h1h2} dB · R1/R2 ${s.reliable ? s.F1 + '/' + s.F2 + ' Hz' : 'non fiable'}${s.reliable && s.F1 && s.F2 ? ' ≈ [' + vowelOf(s.F1, s.F2, fem) + ']' : ''} · brillance ${s.ring} dB · vibrato ${s.vibRate} Hz ±${s.vibExt} c · dérive ${s.drift} c`).join('\n');
+}
+$('bCopy').onclick = async () => {
+  try { await navigator.clipboard.writeText(measuresText()); status('Mesures copiées : colle-les dans ta conversation avec Claude (avec le fichier WAV si tu veux).'); }
+  catch (e) { status('Copie impossible ici : sélectionne le texte des cartes à la main.'); }
+};
+
+/* ================== demander à Claude ================== */
+let sample = null;
+if (window.claude && window.claude.use) window.claude.use('sample').then(s => { sample = s; }).catch(() => {});
+// Hors de Claude (sur le site), le bouton d'analyse devient : copier les mesures et envoyer le fichier dans la conversation
+setTimeout(() => { if (!sample){ $('bAsk').textContent = 'Copier les mesures pour Claude'; $('askBox').querySelector('div').textContent = 'Sur le site, je ne peux pas répondre dans la page : copie les mesures (et télécharge le fichier WAV), puis envoie-les-moi dans ta conversation avec Claude.'; } }, 1500);
+$('bAsk').onclick = async () => {
+  const ans = $('answer');
+  if (!sample){ $('bCopy').click(); ans.textContent = 'Mesures copiées. Colle-les dans ta conversation avec Claude, avec le fichier WAV (bouton « Enregistrement (WAV) ») pour une analyse complète.'; return; }
+  const fem = $('sexe').value === 'f', intent = $('intent').selectedOptions[0].text;
+  const data = lastSegs.map((s, j) => ({note: j + 1, nom: s.note, f0_Hz: Math.round(s.f0), duree_s: +s.dur.toFixed(2), harmoniques_dB_relatifs: s.Hrel, plus_fort: 'H' + s.strongest, H1_moins_H2_dB: s.h1h2,
+    R1_Hz: s.reliable ? s.F1 : null, R2_Hz: s.reliable ? s.F2 : null, voyelle_estimee: s.F1 && s.F2 && s.reliable ? vowelOf(s.F1, s.F2, fem) : null, R_fiable: s.reliable,
+    brillance_2_4kHz_dB: s.ring, vibrato_Hz: s.vibRate, vibrato_cents: s.vibExt, derive_cents: s.drift, piste_locale: hint(s)}));
+  const prompt = `Tu aides Roderick, coach vocal et chanteur (jazz, gospel, comédie musicale), à analyser SA propre voix chantée. Sa méthode : modification des voyelles selon le croisement des harmoniques et de R1 (H2 sous R1 = stable ; H2 au-dessus de R1 en restant sous H1 = passage, où l'on ferme d'un cran pour un mix léger ou l'on ouvre pour le belt ; H1 au-dessus de R1 = ouvrir), ouverture ou fermeture de la bouche comme second levier, twang (énergie vers 2 à 4 kHz), sources Kayes et Le Chanteur Moderne.
+Voix : ${fem ? 'femme' : 'homme'}. Intention : ${intent}. Ce qu'il dit : ${$('ctx').value.trim() || '(rien)'}.
+Mesures par note tenue (calculées dans le navigateur ; R1/R2 par LPC, non fiables au-dessus de 350 Hz ; harmoniques en dB relatifs au plus fort) :
+${JSON.stringify(data)}
+L'image jointe est le spectrogramme (fréquences en échelle logarithmique ; blanc = H1, orange = H2, vert = R1, bleu = R2).
+Réponds en français, en le tutoyant, sans titre, en 120 à 220 mots :
+1) ce que montre le spectre, note par note quand c'est utile (chiffres à l'appui) ;
+2) l'hypothèse la plus probable sur ce qui se passe ;
+3) un ou deux réglages concrets à essayer (voyelle, bouche, twang, souffle) ;
+4) une phrase sur la limite de la mesure si elle compte ici.
+Reste prudent : ce sont des pistes à vérifier à l'oreille, pas un diagnostic.`;
+  const opts = {onText: ({text}) => { ans.textContent = text; }, modelTier: 'default'};
+  try {
+    if (sample.limits && (await sample.limits()).images){ const blob = await new Promise(r => cv.toBlob(r, 'image/png')); if (blob) opts.images = [blob]; }
+  } catch (e) {}
+  $('bAsk').disabled = true; ans.textContent = 'Analyse en cours…';
+  try { const r = await sample(prompt, opts); ans.textContent = r.text; }
+  catch (e) { ans.textContent = e && e.code === 'rate_limited' ? 'Trop de demandes pour l\'instant, réessaie dans un moment.' : e && e.code === 'not_granted' ? 'Demande refusée : autorise la page à interroger Claude, puis réessaie.' : 'La demande n\'a pas abouti. Réessaie plus tard.'; }
+  finally { $('bAsk').disabled = false; }
+};
+g.fillStyle = '#000'; g.fillRect(0, 0, W, Hh); axes();
+}
+</script>
+</body>
+</html>
