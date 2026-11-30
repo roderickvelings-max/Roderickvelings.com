@@ -145,3 +145,52 @@
     if (buttons[0]) pick(buttons[0]);
   });
 })();
+
+/* Avis : défilement automatique qu'on peut attraper, lancer ou arrêter du doigt */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.avis-band').forEach(function (b) {
+    var set = b.querySelector('.avis-set'); if (!set) return;
+    var dur = parseFloat(b.dataset.dur) || 54, pos = 1, last = 0, idle = 0, hover = false, touch = false, drag = null, v = 0;
+    function W() { return set.offsetWidth; }
+    function now() { return performance.now(); }
+    function wrap() { var w = W(); if (pos >= w) pos -= w; else if (pos < 1) pos += w; }
+    function put() { wrap(); b.scrollLeft = pos; }
+    function rest(ms) { idle = now() + ms; }
+    b.scrollLeft = pos;
+    b.addEventListener('scroll', function () {
+      if (Math.abs(b.scrollLeft - pos) > 1.5) {           /* glissé à la main ou élan du doigt */
+        pos = b.scrollLeft; rest(2500);
+        var w = W(); if (!touch && (pos >= w || pos < 1)) put();
+      }
+    }, { passive: true });
+    b.addEventListener('touchstart', function () { touch = true; v = 0; rest(1e9); }, { passive: true });
+    b.addEventListener('touchend', function () { touch = false; rest(2500); }, { passive: true });
+    b.addEventListener('wheel', function () { v = 0; rest(2500); }, { passive: true });
+    b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
+    b.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hover = false; });
+    b.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button) return;
+      e.preventDefault(); drag = { x: e.clientX, t: now() }; v = 0; b.classList.add('drag'); b.setPointerCapture(e.pointerId);
+    });
+    b.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x, t = now(), dt = Math.max(t - drag.t, 1);
+      v = Math.max(-3, Math.min(3, 0.8 * (-dx / Math.max(dt, 8)) + 0.2 * v)); drag.x = e.clientX; drag.t = t; pos -= dx; put();
+    });
+    function up() { if (!drag) return; if (now() - drag.t > 120) v = 0; drag = null; b.classList.remove('drag'); rest(2500); }
+    b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up);
+    var kb = false;   /* pause au clavier seulement, pas après un tap */
+    b.addEventListener('focusin', function () { kb = b.matches(':focus-visible'); });
+    b.addEventListener('focusout', function () { kb = false; });
+    function step(t) {
+      var dt = last ? Math.min(t - last, 100) : 0; last = t;
+      if (!drag && !touch && !document.hidden) {
+        if (Math.abs(v) > 0.02) { pos += v * dt; v *= Math.pow(0.993, dt); put(); }  /* élan après un lancer à la souris */
+        else if (!hover && !kb && t > idle) { pos += W() / dur * dt / 1000; put(); }
+      }
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+})();

@@ -480,16 +480,15 @@ figure.fig svg { max-width: 520px; margin-inline: auto; }
 .hero-c .photo figcaption { text-align: center; }
 
 /* Avis : bandeau qui défile */
-.avis-band { overflow: hidden; padding-block: 6px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.avis-band { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-block: 6px; cursor: grab; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.avis-band::-webkit-scrollbar { display: none; }
+.avis-band.drag { cursor: grabbing; user-select: none; }
 .avis-band:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
-.avis-track { display: flex; width: max-content; animation: avis-scroll 54s linear infinite; }
-.avis-band:hover .avis-track, .avis-band:focus-within .avis-track { animation-play-state: paused; }
+.avis-track { display: flex; width: max-content; }
 .avis-set { display: flex; gap: 24px; padding-right: 24px; }
 .avis-set .card.avis { flex: none; width: min(360px, 78vw); margin: 0; }
-@keyframes avis-scroll { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
-  .avis-band { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
-  .avis-track { animation: none; }
+  .avis-band { -webkit-mask-image: none; mask-image: none; }
   .avis-set[aria-hidden="true"] { display: none; }
 }
 .notebook .ask { font-family: var(--f-hand); color: #1c2e52; font-size: 1.25rem; line-height: 36px; margin: 0; }

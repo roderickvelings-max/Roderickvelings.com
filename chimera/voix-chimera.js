@@ -9,6 +9,8 @@
  *   opts : {female: 0..1, dur: secondes, onFail: () => …}  (onFail : le moteur n'a pas pu chanter)
  * window.ChimeraVoice.attachCutaway(svg)            dessine dans ce <svg> la coupe du conduit vocal,
  *   animée par la position réelle des articulateurs du moteur (secours sans WebGL)
+ * window.ChimeraVoice.sing(ipa, midi, {mouthOf: ipa2, jawPlus: cm})  garde la voyelle ipa, ouvre la bouche comme pour ipa2
+ * window.ChimeraVoice.setTwang(0 | 1 | 2, dose)    sans twang, twang oral, twang nasal ; dose de 0 à 1 (notes suivantes)
  * window.ChimeraVoice.attachHead(div, female) → Promise<tête>  la tête 3D filaire de CHIMERA dans ce <div>
  *   (tete-3d.js : le rendu de l'appli CHIMERA, avec three.js) ; tête.view('side' | 'home'), tête.setBody(0 | 1)
  */
@@ -96,7 +98,7 @@
     tails.push(tag); if (tails.length > 8) tails.shift();
   }
 
-  function noteOn(ipa, midi, female, dur) {
+  function noteOn(ipa, midi, female, dur, mouthOf, jawPlus) {
     if (!body || body.female !== female) {
       if (sounding) { clearTimeout(offTimer); noteOff(); }
       body = { female, child: 0 };
@@ -112,17 +114,58 @@
     const tag = nextTag; nextTag += 2;
     const options = { body, vibrato: VIBRATO, tag };
     if (from) options.legatoFrom = { syl: from.syl, midi: from.midi };
-    send({ type: 'schedule', gestures: call('planNoteOn', { syl, midi, options }), lead: 0.01 });
+    let gs = call('planNoteOn', { syl, midi, options });
+    if ((mouthOf && mouthOf !== ipa) || jawPlus) gs = mouthify(gs, mouthOf && mouthOf !== ipa ? call('planNoteOn', { syl: syllable(mouthOf), midi, options: { body, vibrato: VIBRATO, tag: 99990 } }) : null, jawPlus || 0);
+    send({ type: 'schedule', gestures: twangify(gs), lead: 0.01 });
     sounding = { tag, syl, midi };
     offTimer = setTimeout(noteOff, dur * 1000);
   }
+
+  /* Ouvrir ou fermer la bouche sans changer de voyelle : on garde la langue et la forme des lèvres de la voyelle,
+     on prend l'ouverture de la mâchoire et des lèvres d'une autre voyelle (plus ouverte ou plus fermée). */
+  const vowelOf = (gs) => gs.find((g) => g.targets && 'jaw' in g.targets);
+  function mouthify(gs, ref, jawPlus) {
+    const rv = ref && vowelOf(ref);
+    return gs.map((g) => {
+      if (!g.targets || !('jaw' in g.targets)) return g;
+      const t = Object.assign({}, g.targets);
+      if (rv) { t.jaw = rv.targets.jaw; if ('lipAp' in rv.targets) t.lipAp = Math.max(t.lipAp ?? 0, rv.targets.lipAp); }
+      if (jawPlus) { t.jaw = clamp('jaw', t.jaw + jawPlus); t.lipAp = clamp('lipAp', (t.lipAp ?? cat.neutral.lipAp) + jawPlus * 0.5); }
+      return Object.assign({}, g, { targets: t });
+    });
+  }
+
+  /* Le twang : on modifie le geste de la voyelle (celui qui règle la mâchoire, la langue, les lèvres).
+     Épilarynx resserré (l'entonnoir au-dessus des plis vocaux), fausses cordes écartées, larynx plus haut,
+     dos de langue plus haut et racine un peu en arrière (gorge en mégaphone), bouche plus large ;
+     voile fermé pour le twang oral, ouvert pour le twang nasal. */
+  let twang = 0, dose = 1;
+  const clamp = (k, v) => { const sp = cat && cat.articSpecs && cat.articSpecs[k]; return sp ? Math.min(sp.max, Math.max(sp.min, v)) : v; };
+  function twangify(gs) {
+    if (!twang) return gs;
+    return gs.map((g) => {
+      if (!g.targets || !('jaw' in g.targets)) return g;
+      const t = Object.assign({}, g.targets), n = cat.neutral, d = dose;
+      t.epilarynx = 0.95 * d;
+      t.ventricular = 0;
+      t.larynx = clamp('larynx', (t.larynx ?? n.larynx) + 1.1 * d);
+      t.root = clamp('root', (t.root ?? n.root) - 0.35 * d);
+      t.tbY = clamp('tbY', (t.tbY ?? n.tbY) + 0.45 * d);
+      const lw = t.lipWidth ?? n.lipWidth;
+      t.lipWidth = lw + (Math.max(lw, 0.85) - lw) * d;
+      t.lipAp = clamp('lipAp', (t.lipAp ?? n.lipAp) + 0.15 * d);
+      t.velum = twang === 2 ? 0.25 + 0.65 * d : -0.25;
+      return Object.assign({}, g, { targets: t });
+    });
+  }
+  function setTwang(v, d) { twang = v | 0; if (d != null) dose = Math.max(0, Math.min(1, +d)); }
 
   function sing(ipa, midi, opts) {
     if (failed) return false;
     opts = opts || {};
     try { ensureContext(); } catch (e) { failed = true; return false; }
     ensureNode()
-      .then(() => { if (!failed) noteOn(ipa, midi, opts.female ? 1 : 0, opts.dur || 1.2); else throw new Error('moteur arrêté'); })
+      .then(() => { if (!failed) noteOn(ipa, midi, opts.female ? 1 : 0, opts.dur || 1.2, opts.mouthOf, opts.jawPlus); else throw new Error('moteur arrêté'); })
       .catch((e) => { failed = true; console.warn('CHIMERA indisponible :', e); if (opts.onFail) opts.onFail(); });
     return true;
   }
@@ -186,5 +229,5 @@
     return headLoading;
   }
 
-  window.ChimeraVoice = { preload, sing, attachCutaway, attachHead, get failed() { return failed; }, get loaded() { return !!x; } };
+  window.ChimeraVoice = { preload, sing, setTwang, attachCutaway, attachHead, get failed() { return failed; }, get loaded() { return !!x; } };
 })();

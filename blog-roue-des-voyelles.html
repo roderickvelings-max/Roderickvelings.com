@@ -52,6 +52,27 @@ svg{display:block;max-width:100%}
 .tetebtn{position:absolute;bottom:8px;right:8px;z-index:1}
 .tete .tetebtn button{background:rgba(0,0,0,.55);color:#e2f5fc;border-color:#3487c4}
 .tete .tetebtn button[aria-pressed="true"]{background:#3487c4;color:#fff}
+.twbox{flex:1 0 100%;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.88rem;line-height:1.45}
+.twgrid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:640px){.twgrid{grid-template-columns:1fr}}
+.twfig{margin:0}.twfig svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:8px}
+.twfig figcaption{font-size:.72rem;color:var(--muted);margin-top:4px}
+.twdose{display:flex;align-items:center;gap:8px;font-size:.8rem;margin-top:6px}.twdose input{flex:1}
+#twsvg .wall{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+#twsvg .tng{fill:#3fae7a;fill-opacity:.35;stroke:#2f9c75;stroke-width:1.6}
+#twsvg .epi{fill:#9b7fdc;fill-opacity:.35;stroke:#7d61c4;stroke-width:1.6}
+#twsvg .ae{stroke:#d0704f;stroke-width:4;stroke-linecap:round;fill:none}
+#twsvg .ary{fill:#d0704f;fill-opacity:.5;stroke:#d0704f;stroke-width:1.2}
+#twsvg .tube{fill:var(--zone);fill-opacity:.55;stroke:none}
+#twsvg .fold{stroke:#c48a12;stroke-width:5;stroke-linecap:round}
+#twsvg .thy{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:4 3}
+#twsvg .lab{font:11px/1 system-ui,sans-serif;fill:var(--ink)}
+#twsvg .lead{stroke:var(--muted);stroke-width:.8;fill:none}
+#twsvg .up{font:700 12px system-ui,sans-serif;fill:#d0704f}
+.twbox .twh{margin:0 0 4px;font-family:var(--display);font-size:1rem}
+.twbox ul{margin:0;padding-left:18px}.twbox li{margin-bottom:3px}
+.twbox .twn{margin:6px 0 0;color:var(--muted);font-size:.8rem}
+#twang button:disabled{opacity:.45;cursor:not-allowed}
 .tete figcaption{font-size:.72rem;color:var(--muted);line-height:1.35}
 .h-t{color:#2fbf60;font-weight:700} .h-j{color:#e5502f;font-weight:700} .h-l{color:#e055b5;font-weight:700} .h-v{font-weight:700}
 .said{flex:1;min-width:0}
@@ -182,11 +203,30 @@ figcaption{font-size:.86rem;color:var(--muted);margin-top:6px;max-width:65ch}
       <div class="tete3d" id="tete3d" role="img" aria-label="Tête en 3D : la langue, le voile du palais, l'épiglotte, la mâchoire et les lèvres bougent avec la voyelle chantée"><div class="seg tetebtn" role="group" aria-label="Vue"><button data-v="side" aria-pressed="true">Profil</button><button data-v="home" aria-pressed="false">Trois-quarts</button></div></div>
       <figcaption><span class="h-t">langue</span> · <span class="h-j">mâchoire</span> · <span class="h-l">lèvres</span> · <span class="h-v">voile du palais</span> · en bleu, le reste de la tête (épiglotte, larynx, airway) · en orange, la pression de l'air</figcaption>
     </figure>
+    <div class="twbox" id="twbox" hidden>
+      <p class="twh">La recette du twang, appliquée à la voix</p>
+      <div class="twgrid">
+      <figure class="twfig">
+        <svg id="twsvg" viewBox="0 0 300 260" role="img" aria-label="Zoom sur le larynx, de profil : avec le twang, l'épiglotte bascule vers l'arrière, les replis aryépiglottiques resserrent l'entonnoir au-dessus des plis vocaux, le larynx monte et la racine de la langue recule"></svg>
+        <label class="twdose">Dosage <input type="range" id="twdose" min="10" max="100" step="10" value="100"> <output id="twdoseOut">100 %</output></label>
+        <figcaption>Zoom sur le larynx, de profil (le visage à droite). Schéma simplifié.</figcaption>
+      </figure>
+      <ul>
+        <li><b>L'entonnoir se resserre.</b> Juste au-dessus des cordes, le petit tube (l'épilarynx) se rétrécit : les replis aryépiglottiques rapprochent les aryténoïdes de l'épiglotte, qui bascule vers l'arrière. C'est le cœur du twang.</li>
+        <li><b>Le larynx monte.</b> Regarde le point des plis vocaux remonter.</li>
+        <li><b>La langue :</b> son dos monte, sa racine recule un peu. La gorge se resserre en bas et s'ouvre vers les lèvres, comme un mégaphone.</li>
+        <li><b>La bouche s'élargit</b>, les lèvres s'étirent un peu.</li>
+        <li id="twVel"><b>Le voile reste fermé</b> : on peut twanger le nez bouché. Twang ne veut pas dire nasal.</li>
+      </ul>
+      </div>
+      <p class="twn">Comme dans l'exercice du canard : 100 %, puis 50 %, puis 10 %. À 10 %, on ne l'entend presque plus, mais la voix porte. Alterne « Sans twang » et « Twang » sur la même voyelle pour voir et entendre la différence. Les mouvements sont ceux du modèle CHIMERA, un peu appuyés pour être visibles, pas une mesure de ta voix. À lire aussi : <a href="/blog-twang-projection">Le twang : être entendu sans forcer</a>.</p>
+    </div>
   </section>
 
   <section class="controls">
     <div class="seg" role="group" aria-label="Son joué sur le piano">
-      <button id="mMod" aria-pressed="true">Voyelle modifiée</button>
+      <button id="mMod" aria-pressed="true">Modifier la voyelle</button>
+      <button id="mMouth" aria-pressed="false">Ouvrir ou fermer la bouche</button>
       <button id="mPure" aria-pressed="false">Voyelle pure</button>
     </div>
     <div class="seg" id="regs" role="group" aria-label="Façon de chanter"><button data-reg="tete" aria-pressed="false">Voix de tête</button><button data-reg="mixtete" aria-pressed="false">Mix de tête</button><button data-reg="mixpoitrine" aria-pressed="true">Mix de poitrine</button><button data-reg="belt" aria-pressed="false">Belt</button></div>
@@ -196,6 +236,7 @@ figcaption{font-size:.86rem;color:var(--muted);margin-top:6px;max-width:65ch}
         <optgroup label="Femme"><option value="alto">Alto</option><option value="mezzo">Mezzo</option><option value="soprano">Soprano</option></optgroup>
       </select></label>
     <div class="seg" id="snd" role="group" aria-label="Son"><button data-snd="chimera" aria-pressed="true">Voix CHIMERA</button><button data-snd="synthe" aria-pressed="false">Son simple</button></div>
+    <div class="seg" id="twang" role="group" aria-label="Twang (voix CHIMERA)"><button data-tw="0" aria-pressed="true">Sans twang</button><button data-tw="1" aria-pressed="false">Twang</button><button data-tw="2" aria-pressed="false">Twang nasal</button></div>
   </section>
 
   <section>
@@ -354,6 +395,17 @@ figcaption{font-size:.86rem;color:var(--muted);margin-top:6px;max-width:65ch}
       </div>
     </article>
 
+    <article class="step" id="c9">
+      <h3><span class="num">9</span>Deux leviers : la voyelle ou la bouche</h3>
+      <p>Pour déplacer R1 et passer sans décrocher, la modification de la voyelle n'est pas le seul outil. Tu peux aussi <strong>garder ta voyelle et jouer sur l'ouverture de la bouche</strong>.</p>
+      <ul>
+        <li><strong>Ouvrir la bouche</strong> (laisser descendre la mâchoire) modifie massivement le conduit : R1 monte, comme avec une voyelle plus ouverte. Au-dessus du passage, ou en belt, ça peut suffire.</li>
+        <li><strong>Fermer un peu la bouche</strong> fait baisser R1, comme une voyelle plus fermée. Dans le passage, ça garde le mix léger.</li>
+        <li><strong>Arrondir ou étirer les lèvres</strong>, c'est encore autre chose : ça change surtout la couleur. Lèvres arrondies, son plus sombre ; lèvres étirées, son plus clair.</li>
+      </ul>
+      <p class="aside"><b>À essayer :</b> au-dessus du piano, choisis « Ouvrir ou fermer la bouche ». La roue garde ta voyelle et t'indique sur chaque touche s'il faut refermer (↑) ou ouvrir (↓, ⇊ pour beaucoup), et la voix CHIMERA le fait : regarde la mâchoire de la tête 3D. Compare ensuite avec « Modifier la voyelle » sur la même note.</p>
+    </article>
+
     <article class="step recap">
       <h3>En résumé</h3>
       <ol>
@@ -362,6 +414,7 @@ figcaption{font-size:.86rem;color:var(--muted);margin-top:6px;max-width:65ch}
         <li>Chaque voyelle a son R1 : bas pour i et ou, haut pour a. Plus tu ouvres, plus R1 monte.</li>
         <li>Quand H2 puis H1 traversent R1, la voix change : ce sont les passages des voyelles.</li>
         <li>Pour continuer à monter librement, on modifie la voyelle : fermer un peu pour tourner vers la voix mixte, ouvrir pour rester poitriné ou pour monter dans l'aigu.</li>
+        <li>Autre levier, souvent suffisant : garder la voyelle et ouvrir ou fermer la bouche. Les lèvres, elles, règlent surtout la couleur (arrondies, plus sombre ; étirées, plus clair).</li>
       </ol>
       <p class="note">Ces repères sont des moyennes. Les mesures montrent de grandes différences d'un chanteur à l'autre, surtout dans les voix graves : fie-toi d'abord à ton oreille.</p>
     </article>
@@ -509,8 +562,7 @@ function drawBands(){
 piano.addEventListener('click', e => {
   const m = +e.target.dataset.m; if (!m) return;
   lastMidi = m; render();
-  const t = target(cur, m);
-  play(mode === 'mod' ? t.v : cur, m, mode === 'mod' && t.wide);
+  playNote(m);
   keyEl[m].classList.add('play'); setTimeout(() => keyEl[m].classList.remove('play'), 900);
 });
 function centerPiano(){
@@ -531,7 +583,9 @@ function render(){
     k.classList.remove('z1','z2','z3','c1');
     if (t.dir === 'close') k.classList.add('c1');
     else if (t.step > 0) k.classList.add('z' + Math.min(3, t.step));
-    if (vowEl[m]) vowEl[m].textContent = V[t.v].sym + (t.wide ? '+' : '');
+    if (vowEl[m]) vowEl[m].textContent = mode === 'mouth'
+      ? V[cur].sym + (t.dir === 'close' && t.v !== cur ? '↑' : t.dir === 'open' ? (t.step >= 2 || t.wide ? '⇊' : '↓') : '')
+      : V[t.v].sym + (t.wide ? '+' : '');
   }
   const tm = thrMidi(cur);
   if (tm >= LO && tm <= HI){ thrLab.setAttribute('x', xOf[tm]); thrLab.textContent = isBlack(tm) ? '' : '▼'; } else thrLab.textContent = '';
@@ -550,7 +604,21 @@ function render(){
     }
   } else {
     const t = target(cur, lastMidi);
-    if (t.dir === 'pure'){
+    if (mode === 'mouth' && t.dir !== 'pure'){
+      const tv = V[t.v];
+      if (t.dir === 'close'){
+        ans.innerHTML = t.v === cur
+          ? `Sur <b>${noteName(lastMidi)}</b>, tu es dans le passage : garde le [${v.sym}] et la bouche comme elle est, laisse le son s'alléger.`
+          : `Sur <b>${noteName(lastMidi)}</b>, tu es dans le passage : garde le [${v.sym}] et <b>ferme un peu la bouche</b>, la mâchoire un peu plus haute, comme pour un [${tv.sym}].`;
+        det.textContent = `Refermer un peu la bouche fait baisser R1, comme une voyelle plus fermée : le mix reste léger. Au-dessus de ${noteName(tm)}, tu pourras rouvrir.`;
+      } else {
+        ans.innerHTML = t.wide
+          ? `Sur <b>${noteName(lastMidi)}</b>, garde le [${v.sym}] et <b>ouvre grand la bouche</b> : la mâchoire descend franchement.`
+          : `Sur <b>${noteName(lastMidi)}</b>, garde le [${v.sym}] et <b>ouvre davantage la bouche</b> : laisse descendre la mâchoire, à peu près autant que pour un [${tv.sym}].`;
+        det.textContent = `Ouvrir la bouche fait monter R1 aussi sûrement qu'une voyelle plus ouverte, en gardant la langue du [${v.sym}]. Compare avec « Modifier la voyelle » et « Voyelle pure ».`;
+      }
+      if (t.v !== cur) { const s = document.querySelector(`.sector[data-v="${t.v}"]`); if (s) s.classList.add('target'); }
+    } else if (t.dir === 'pure'){
       ans.innerHTML = `Sur <b>${noteName(lastMidi)}</b>, le [${v.sym}] reste pur.`;
       det.textContent = `Il tient jusqu'à environ ${noteName(pt0)} en ${lab}.`;
     } else if (t.dir === 'close'){
@@ -568,6 +636,7 @@ function render(){
       if (t.v !== cur) { const s = document.querySelector(`.sector[data-v="${t.v}"]`); if (s) s.classList.add('target'); }
     }
   }
+  if (mode === 'mouth' && lastMidi == null) det.textContent += ` Avec la bouche : garde le [${v.sym}], referme un peu dans le passage, ouvre plus grand au-dessus.`;
   if (typeof labSync === 'function') labSync();
 }
 const tb = document.querySelector('#tbl tbody');
@@ -591,10 +660,11 @@ function renderTable(){
 }
 
 /* ---------- controls ---------- */
-const mMod = document.getElementById('mMod'), mPure = document.getElementById('mPure');
-function setMode(x){ mode = x; mMod.setAttribute('aria-pressed', x === 'mod'); mPure.setAttribute('aria-pressed', x === 'pure');
-  if (lastMidi != null){ const t = target(cur, lastMidi); play(x === 'mod' ? t.v : cur, lastMidi, x === 'mod' && t.wide); } }
+const mMod = document.getElementById('mMod'), mPure = document.getElementById('mPure'), mMouth = document.getElementById('mMouth');
+function setMode(x){ mode = x; mMod.setAttribute('aria-pressed', x === 'mod'); mPure.setAttribute('aria-pressed', x === 'pure'); mMouth.setAttribute('aria-pressed', x === 'mouth');
+  render(); if (lastMidi != null) playNote(lastMidi); }
 mMod.addEventListener('click', () => setMode('mod'));
+mMouth.addEventListener('click', () => setMode('mouth'));
 mPure.addEventListener('click', () => setMode('pure'));
 const regBtns = [...document.querySelectorAll('#regs button')];
 function setReg(r){ reg = r; regBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.reg === r)); lastMidi = null; render(); renderTable(); centerPiano(); }
@@ -605,7 +675,7 @@ let snd = 'chimera';
 const sndBtns = [...document.querySelectorAll('#snd button')];
 const coupeFig = document.getElementById('coupeFig');
 const femaleVoice = () => FEMALE.has(document.getElementById('voice').value);
-function setSnd(x){ snd = x; sndBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.snd === x)); showCoupe(); }
+function setSnd(x){ snd = x; sndBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.snd === x)); document.querySelectorAll('#twang button').forEach(b => { b.disabled = x !== 'chimera'; b.title = x !== 'chimera' ? 'Le twang se montre avec la voix CHIMERA' : ''; }); const tb = document.getElementById('twbox'); if (tb && x !== 'chimera') tb.hidden = true; showCoupe(); }
 const teteFig = document.getElementById('teteFig');
 let tete = null, sans3d = !window.WebGLRenderingContext;
 function showCoupe(){
@@ -627,21 +697,83 @@ document.querySelectorAll('.tetebtn button').forEach(b => b.addEventListener('cl
   if (tete) tete.view(b.dataset.v);
 }));
 sndBtns.forEach(b => b.addEventListener('click', () => setSnd(b.dataset.snd)));
+/* twang : appliqué par le moteur CHIMERA aux notes suivantes ; on rejoue la voyelle pour voir le geste */
+let tw = 0, twT = 0, twAnim = 0;
+const twBtns = [...document.querySelectorAll('#twang button')];
+const twDose = () => +document.getElementById('twdose').value / 100;
+const L = (a, b, t) => a + (b - a) * t;
+function drawTw(t){
+  // t : 0 sans twang, 1 twang à fond. Coupe de profil, visage à droite : la gorge à gauche, la langue à droite.
+  const up = -24 * t;                                    // le larynx monte
+  const tip = [L(102, 84, t), L(90, 114, t)];            // pointe de l'épiglotte : elle bascule vers l'arrière
+  const eb = [136, 176];                                 // pied de l'épiglotte (dans le larynx)
+  const E = [L(120, 108, t), L(140, 150, t)];            // là où les replis s'attachent à l'épiglotte
+  const A = [L(76, 96, t), L(184, 182, t)];              // sommet des aryténoïdes : ils avancent
+  const r = -14 * t;                                     // la racine de la langue recule
+  const g = (x, y) => `${x.toFixed(1)},${y.toFixed(1)}`;
+  const Y = (y) => (y + up).toFixed(1);
+  // épiglotte et replis suivent le larynx dans sa montée (sauf la pointe, libre, qui bascule)
+  document.getElementById('twsvg').innerHTML =
+    `<path class="wall" d="M40 4 C36 70 36 150 44 256"/>` +
+    `<path class="tng" d="M300 4 L${160 + r} 4 C${138 + r} 40 ${128 + r} 80 ${131 + r} 118 C${133 + r} 138 ${138 + r / 2} ${Y(150)} ${148 + r / 3} ${Y(158)} C170 ${Y(166)} 230 ${Y(172)} 300 ${Y(170)} Z" style="fill-opacity:.22"/>` +
+    `<path class="thy" d="M150 ${Y(166)} L166 ${Y(196)} L160 ${Y(250)}"/>` +
+    `<path class="wall" style="stroke-width:1;opacity:.5" d="M48 ${Y(214)} L48 258 M68 ${Y(214)} L68 258"/>` +
+    `<polygon class="tube" points="${g(A[0] + 2, A[1] + up + 3)} ${g(E[0] - 1, E[1] + up + 4)} ${g(eb[0] - 4, eb[1] + up + 6)} ${g(146, 206 + up)} ${g(80, 206 + up)}"/>` +
+    `<path class="epi" d="M${g(eb[0], eb[1] + up)} C${g(L(134, 126, t), L(150, 156, t) + up)} ${g(L(120, 102, t), L(118, 132, t) + up / 2)} ${g(tip[0], tip[1] + up / 2)} C${g(L(126, 104, t), L(114, 124, t) + up / 2)} ${g(L(142, 132, t), L(146, 152, t) + up)} ${g(eb[0] + 6, eb[1] + up)} Z"/>` +
+    `<path class="ary" d="M64 ${Y(210)} L${g(A[0], A[1] + up)} L${(A[0] + 16).toFixed(1)} ${Y(210)} Z"/>` +
+    `<path class="ae" d="M${g(A[0], A[1] + up)} Q${g(L(100, 104, t), L(156, 162, t) + up)} ${g(E[0], E[1] + up)}"/>` +
+    `<line class="fold" x1="72" y1="${Y(210)}" x2="150" y2="${Y(210)}"/>` +
+    // étiquettes, à droite
+    `<text class="lab" x="204" y="40">racine de</text><text class="lab" x="204" y="52">la langue</text><path class="lead" d="M202 46 L${g(140 + r, 62)}"/>` +
+    `<text class="lab" x="204" y="104">épiglotte</text><path class="lead" d="M202 100 L${g(tip[0] + 6, tip[1] + up / 2 + 6)}"/>` +
+    `<text class="lab" x="204" y="${Y(146)}">replis</text><text class="lab" x="204" y="${Y(158)}">aryépiglottiques</text><path class="lead" d="M202 ${Y(150)} L${g(L(104, 106, t), L(162, 166, t) + up)}"/>` +
+    `<text class="lab" x="204" y="${Y(184)}">entonnoir</text><text class="lab" x="204" y="${Y(196)}">(épilarynx)</text><path class="lead" d="M202 ${Y(188)} L${g(118, 194 + up)}"/>` +
+    `<text class="lab" x="204" y="${Y(224)}">plis vocaux</text><path class="lead" d="M202 ${Y(221)} L${g(150, 211 + up)}"/>` +
+    `<text class="lab" x="6" y="16">gorge</text>` +
+    (t > 0.05 ? `<text class="up" x="6" y="${Y(246)}">larynx ↑</text>` : '');
+}
+function animTw(to){
+  cancelAnimationFrame(twAnim);
+  const from = twT, t0 = performance.now(), dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 500;
+  const step = (now) => { const k = dur ? Math.min(1, (now - t0) / dur) : 1; twT = from + (to - from) * (k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2); drawTw(twT); if (k < 1) twAnim = requestAnimationFrame(step); };
+  twAnim = requestAnimationFrame(step);
+}
+function setTw(v){
+  tw = v; twBtns.forEach(b => b.setAttribute('aria-pressed', +b.dataset.tw === v));
+  if (window.ChimeraVoice && ChimeraVoice.setTwang) ChimeraVoice.setTwang(v, twDose());
+  animTw(v ? twDose() : 0);
+  document.getElementById('twbox').hidden = !v || snd !== 'chimera';
+  document.getElementById('twVel').innerHTML = v === 2 ? '<b>Le voile s\'abaisse</b> : une partie du son passe par le nez. C\'est le twang nasal, le « canard » ; le twang oral garde le voile fermé.' : '<b>Le voile reste fermé</b> : on peut twanger le nez bouché. Twang ne veut pas dire nasal.';
+  if (snd === 'chimera') { if (lastMidi != null) playNote(lastMidi); else play(cur, defaultMidi(cur), false); }
+}
+twBtns.forEach(b => b.addEventListener('click', () => setTw(+b.dataset.tw)));
+document.getElementById('twdose').addEventListener('input', (e) => { document.getElementById('twdoseOut').textContent = e.target.value + ' %'; if (tw && window.ChimeraVoice && ChimeraVoice.setTwang) ChimeraVoice.setTwang(tw, twDose()); if (tw) animTw(twDose()); });
+document.getElementById('twdose').addEventListener('change', () => { if (tw && snd === 'chimera') { if (lastMidi != null) playNote(lastMidi); else play(cur, defaultMidi(cur), false); } });
+drawTw(0);
 function chimeraOff(){ setSnd('synthe'); const b = sndBtns[0]; b.disabled = true; b.title = 'Moteur indisponible sur cet appareil'; }
 const FEMALE = new Set(['alto', 'mezzo', 'soprano']);
 if (window.ChimeraVoice) ChimeraVoice.preload().then(showCoupe, chimeraOff); else chimeraOff();
 document.getElementById('voice').addEventListener('change', showCoupe);
-function play(k, midi, wide){
+function play(k, midi, wide, mouthOf){
   if (snd === 'chimera' && window.ChimeraVoice && V[k] && V[k].sym){
     const female = femaleVoice();
-    if (ChimeraVoice.sing(V[k].sym, midi, {female, dur: 1.2, onFail: () => { chimeraOff(); playSynth(k, midi, wide); }})) return;
+    const o = {female, dur: 1.2, onFail: () => { chimeraOff(); playSynth(k, midi, wide, mouthOf); }};
+    if (mouthOf && V[mouthOf]) { o.mouthOf = V[mouthOf].sym; if (wide) o.jawPlus = 0.5; }
+    if (ChimeraVoice.sing(V[k].sym, midi, o)) return;
   }
-  playSynth(k, midi, wide);
+  playSynth(k, midi, wide, mouthOf);
+}
+// Joue la note du piano selon la stratégie choisie
+function playNote(m){
+  const t = target(cur, m);
+  if (mode === 'mod') play(t.v, m, t.wide);
+  else if (mode === 'mouth') play(cur, m, t.wide, t.v);
+  else play(cur, m, false);
 }
 
 /* ---------- synthé simple : dent de scie dans trois filtres de formants ---------- */
 let ctx = null, live = null;
-function playSynth(k, midi, wide){
+function playSynth(k, midi, wide, mouthOf){
   try {
     if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
     if (ctx.state === 'suspended') ctx.resume();
@@ -653,7 +785,8 @@ function playSynth(k, midi, wide){
     lfo.connect(lg); lg.connect(o.frequency);
     const g = ctx.createGain(); g.gain.setValueAtTime(0, t0);
     g.gain.linearRampToValueAtTime(0.9, t0 + 0.05); g.gain.setValueAtTime(0.9, t0 + dur); g.gain.linearRampToValueAtTime(0, t0 + dur + 0.2);
-    const f = V[k].f.slice(); if (wide) f[0] = Math.max(f[0], f0 * (isBelt() ? 2 : 1));
+    const f = V[k].f.slice(); if (mouthOf && V[mouthOf]) f[0] = V[mouthOf].f[0]; // la bouche décide surtout de R1
+    if (wide) f[0] = Math.max(f[0], f0 * (isBelt() ? 2 : 1));
     const bw = [80, 100, 140], amp = [1, 0.55, 0.3];
     f.forEach((fc, i) => {
       const b = ctx.createBiquadFilter(); b.type = 'bandpass'; b.frequency.value = fc; b.Q.value = fc / bw[i];
