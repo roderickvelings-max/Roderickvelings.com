@@ -10,93 +10,176 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Karla:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#050505;--ink:#f2f2f2;--muted:#9a9a9a;--line:#232323;--alt:#0e0e0e;--gold:#d8b46a;--head:#1b1460}
+:root{--bg:#050505;--ink:#f2f2f2;--muted:#9a9a9a;--line:#232323;--alt:#0d0d0d;--gold:#d8b46a;--head:#1b1460;--same:#7fd1a0;--diff:#ee9a55;--card:#0b0b0b}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "Karla",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1400px;margin:0 auto;padding:24px max(14px,env(safe-area-inset-left)) 60px max(14px,env(safe-area-inset-right))}
+.wrap{max-width:1560px;margin:0 auto;padding:24px max(14px,env(safe-area-inset-left)) 60px max(14px,env(safe-area-inset-right))}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.bar .btns{display:flex;gap:8px;flex-wrap:wrap}
 h1{font:500 clamp(1.6rem,4vw,2.3rem)/1.1 "Oswald",sans-serif;letter-spacing:.04em;margin:0}
 h1 span{color:var(--gold)}
-.sub{color:var(--muted);margin:0 0 16px}
-button.print{font:500 .95rem "Oswald",sans-serif;letter-spacing:.06em;background:var(--gold);color:#111;border:0;border-radius:999px;padding:9px 20px;cursor:pointer}
-.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
-table{border-collapse:collapse;width:100%;min-width:1000px}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-thead th{position:sticky;top:0;background:var(--head);color:var(--gold);font:500 .78rem "Oswald",sans-serif;letter-spacing:.12em;text-transform:uppercase;z-index:2}
-tbody tr:nth-child(even){background:var(--alt)}
-td.t{font-weight:700;position:sticky;left:0;background:inherit;z-index:1}
-tbody tr td.t{background:var(--bg)} tbody tr:nth-child(even) td.t{background:var(--alt)}
-thead th.t{left:0;z-index:3}
-td.c,th.c{text-align:center;white-space:nowrap}
-td.a,td.v{color:#cfcfcf}
-.tbd{color:#e08a6c;font-size:.85em}
-td.louis input{width:70px;text-align:center;background:transparent;color:var(--gold);border:1px dashed rgba(216,180,106,.6);border-radius:6px;padding:5px;font:500 15px "Oswald",sans-serif}
-td.louis input:focus{outline:none;border-style:solid}
-td.known input{width:20px;height:20px;accent-color:var(--gold);cursor:pointer}
-.status{position:fixed;right:14px;bottom:14px;font:.82rem "Oswald",sans-serif;letter-spacing:.05em;background:#111;border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--muted);pointer-events:none;transition:opacity .4s}
-.status.ok{color:#8fd3a6}.status.err{color:#e08a6c}
-.general{margin:0 0 14px}.general label{display:block;font:500 .78rem "Oswald",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
-textarea{width:100%;background:#0a0a0a;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:14px/1.4 "Karla",Arial,sans-serif;resize:vertical}
-textarea:focus,select:focus,input[type=search]:focus{outline:none;border-color:var(--gold)}
+h2{font:500 .85rem "Oswald",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0}
+.sub{color:var(--muted);margin:0 0 16px;max-width:900px}
+.btn{font:500 .95rem "Oswald",sans-serif;letter-spacing:.06em;border-radius:999px;padding:9px 18px;cursor:pointer;border:1px solid var(--gold);background:var(--gold);color:#111}
+.btn.ghost{background:transparent;color:var(--gold)}
+#lock.open{background:#3a2a0c;border-color:var(--diff);color:#ffd7ae}
+.general{margin:0 0 16px}.general label{display:block;font:500 .78rem "Oswald",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+textarea{width:100%;background:#0a0a0a;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font:14px/1.4 "Karla",Arial,sans-serif;resize:vertical}
+textarea:focus,select:focus,input:focus{outline:none;border-color:var(--gold)}
+/* Deux colonnes */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:22px;align-items:start}
+.list{min-width:0}
+.set{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;background:var(--card);border:1px solid #3b3320;border-radius:14px;padding:16px 14px}
+.set .head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.set .n{color:var(--muted);font:.9rem "Oswald",sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.8rem;color:var(--muted);margin:0 0 12px}
+.legend b{font-weight:400}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:1px;background:#555}
+.dot.same{background:var(--same)}.dot.diff{background:var(--diff)}
+.set ol{list-style:none;margin:0;padding:0;counter-reset:s}
+.set li{counter-increment:s;border-top:1px solid var(--line);padding:10px 4px 10px 30px;position:relative;cursor:pointer;border-radius:8px}
+.set li:hover{background:#141414}
+.set li::before{content:counter(s);position:absolute;left:4px;top:11px;font:500 .85rem "Oswald",sans-serif;color:var(--muted)}
+.set .st{font-weight:700}
+.set .meta{font-size:.8rem;color:var(--muted)}
+.set .keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.kc{font:500 .85rem "Oswald",sans-serif;letter-spacing:.03em;border:1px solid #333;border-radius:6px;padding:2px 8px;color:#ddd}
+.kc i{font-style:normal;color:var(--muted);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin-right:4px}
+.badge{font:500 .72rem "Oswald",sans-serif;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 9px;background:#1b1b1b;color:#aaa}
+.same .badge{background:rgba(127,209,160,.14);color:var(--same)}
+.diff .badge{background:rgba(238,154,85,.15);color:var(--diff)}
+.same .kc{border-color:rgba(127,209,160,.55)} .diff .kc{border-color:rgba(238,154,85,.6)}
+.ch{display:inline-flex;align-items:center;gap:6px;margin-top:7px;font:500 .72rem "Oswald",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.ch input{width:70px;background:transparent;color:var(--gold);border:1px dashed rgba(216,180,106,.7);border-radius:6px;padding:3px 6px;font:500 .95rem "Oswald",sans-serif;letter-spacing:.03em;text-transform:none}
+li.chosen .ch input{border-style:solid;background:rgba(216,180,106,.12)}
+body.locked .ch input{pointer-events:none;border-color:transparent;background:transparent}
+body.locked li:not(.chosen) .ch{display:none}
+.set .nt{font-size:.85rem;color:#cfcfcf;margin-top:6px;white-space:pre-wrap}
+.set .nt i{font-style:normal;color:var(--gold);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-family:"Oswald",sans-serif}
+.set .empty{color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:12px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .tools input[type=search],.tools select{background:#0a0a0a;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:15px "Karla",Arial,sans-serif}
 .tools input[type=search]{flex:1 1 200px}
 .toggle{font:500 .9rem "Oswald",sans-serif;letter-spacing:.05em;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer}
 .toggle[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
 .count{color:var(--muted);font:.9rem "Oswald",sans-serif}
+/* Tableau */
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:900px}
+th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+thead th{position:sticky;top:0;background:var(--head);color:var(--gold);font:500 .76rem "Oswald",sans-serif;letter-spacing:.12em;text-transform:uppercase;z-index:2}
+tbody tr:nth-child(even){background:var(--alt)}
+td.c,th.c{text-align:center;white-space:nowrap} th.k{white-space:normal;width:78px;line-height:1.25}
+td.t{min-width:200px} td.t b{display:block;font-size:1rem}
+td.t small{display:block;color:var(--muted);font-size:.82rem;margin-top:2px}
+.tbd{color:#e08a6c;font-size:.85em}
+td.sty{color:#cfcfcf;font-size:.9rem}
+td.louis input{width:64px;text-align:center;background:transparent;color:var(--gold);border:1px dashed rgba(216,180,106,.6);border-radius:6px;padding:5px;font:500 15px "Oswald",sans-serif}
+td.r,td.louis{position:relative}
+tr.same td.r,tr.same td.louis{box-shadow:inset 0 -3px 0 var(--same)}
+tr.diff td.r,tr.diff td.louis{box-shadow:inset 0 -3px 0 var(--diff)}
+tr.same td.louis input{border-color:var(--same);color:var(--same)} tr.diff td.louis input{border-color:var(--diff);color:var(--diff)}
+td.known input{width:20px;height:20px;accent-color:var(--gold);cursor:pointer}
 td.star button{width:32px;height:32px;border-radius:50%;border:1px solid #333;background:transparent;color:#666;font-size:1rem;cursor:pointer}
 td.star button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#111}
-tr.picked td{box-shadow:inset 0 0 0 9999px rgba(216,180,106,.07)}
-td.note{min-width:220px} td.note textarea{min-height:34px}
+tr.picked{box-shadow:inset 3px 0 0 var(--gold)}
+td.note{min-width:210px}
+td.note label{display:block;font:500 .66rem "Oswald",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:2px 0 2px}
+td.note label.r{color:#8fb2d6}
+td.note textarea{min-height:32px}
+td.note textarea.rn{border-color:#1f2c3a}
+tr.flash{animation:fl 1.6s}
+@keyframes fl{0%,40%{background:rgba(216,180,106,.25)}}
+/* Verrouillage */
+body.locked [data-f],body.locked td.star button,body.locked #general{pointer-events:none}
+body.locked td.louis input,body.locked textarea{border-color:transparent;resize:none}
+body.locked td.louis input{border-style:solid}
+body.locked td.note textarea:placeholder-shown{display:none}
+body.locked td.note label{display:none}
+body.locked td.note label:has(+ textarea:not(:placeholder-shown)){display:block}
+.pv{display:none}
+body.locked td.louis input:placeholder-shown{opacity:0}
+.status{position:fixed;right:14px;bottom:14px;font:.82rem "Oswald",sans-serif;letter-spacing:.05em;background:#111;border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--muted);pointer-events:none;transition:opacity .4s;z-index:9}
+.status.ok{color:#8fd3a6}.status.err{color:#e08a6c}
+.tabs{display:none}
+@media (max-width:1180px){
+ .cols{grid-template-columns:1fr} .set{position:static;max-height:none}
+ .set ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 14px}
+}
 @media (max-width:760px){
+ .tabs{display:flex;gap:6px;margin:0 0 14px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+ .tabs button{flex:1;font:500 .95rem "Oswald",sans-serif;letter-spacing:.05em;padding:10px;border-radius:10px;border:1px solid var(--line);background:#0c0c0c;color:var(--ink)}
+ .tabs button[aria-selected=true]{border-color:var(--gold);color:var(--gold)}
+ body[data-tab=set] .list,body[data-tab=list] .set{display:none}
+ .set{border:0;padding:0;background:transparent;overflow:visible} .set ol{display:block}
  .scroll{border:0;overflow:visible} table{min-width:0} thead{display:none}
  tbody,tr,td{display:block}
  tr{display:grid;grid-template-columns:34px 1fr 1fr 1fr;gap:6px 8px;align-items:center;padding:12px 10px;border-bottom:1px solid var(--line)}
- td{border:0;padding:0;position:static!important;background:transparent!important;min-width:0}
- td.star{grid-area:1/1} td.t{grid-area:1/2/2/4;font-size:1.05rem} td.known{grid-area:1/4;justify-self:end;white-space:nowrap}
+ td{border:0;padding:0;background:transparent!important;min-width:0}
+ td.star{grid-area:1/1} td.t{grid-area:1/2/2/4} td.known{grid-area:1/4;justify-self:end;white-space:nowrap}
  td.known::before{content:"Connu";font:.72rem "Oswald",sans-serif;letter-spacing:.08em;color:var(--muted);margin-right:6px;vertical-align:middle}
- td.a{grid-area:2/2/3/5;font-size:.88rem;color:var(--muted)}
- td.sty,td.p,td.v{grid-row:3;justify-self:start;font-size:.78rem;border:1px solid #333;border-radius:6px;padding:2px 7px;color:#cfcfcf;text-align:left}
- td.sty{grid-column:2} td.p{grid-column:3} td.v{grid-column:4} td.p:empty,td.v:empty,td.sty:empty{display:none}
- td.p::before{content:"Paroles : "} td.v::before{content:"Réf. : "}
- td.o,td.r,td.louis{grid-row:4;text-align:left;background:#121212!important;border-radius:8px;padding:5px 8px;min-height:44px}
- td.o{grid-column:2} td.r{grid-column:3} td.louis{grid-column:4;border:1px dashed rgba(216,180,106,.5)}
+ td.sty,td.p{grid-row:2;justify-self:start;font-size:.78rem;border:1px solid #333;border-radius:6px;padding:2px 7px;color:#cfcfcf;text-align:left}
+ td.sty{grid-column:2/4} td.p{grid-column:4} td.p:empty,td.sty:empty{display:none}
+ td.p::before{content:"Paroles : "}
+ td.o,td.r,td.louis{grid-row:3;text-align:left;background:#121212!important;border-radius:8px;padding:5px 8px;min-height:44px}
+ td.o{grid-column:2} td.r{grid-column:3} td.louis{grid-column:4}
  td.o::before,td.r::before,td.louis::before{content:attr(data-l);display:block;font:.66rem "Oswald",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
  td.o:empty::after,td.r:empty::after{content:"–";color:#555}
- td.louis input{width:100%;border:0;padding:0;text-align:left}
- td.note{grid-area:5/2/6/5}
+ td.louis input{width:100%;border:0!important;padding:0;text-align:left}
+ body.locked td.louis input:placeholder-shown{opacity:1}
+ td.note{grid-area:4/2/5/5;min-width:0}
  tbody tr:nth-child(even){background:var(--alt)}
 }
 @media print{
- .tools,.general:not(.has){display:none} td.star button{border:0;color:#000;background:none!important} td.star button[aria-pressed=false]{visibility:hidden}
- textarea{border:0;padding:0;color:#000;background:#fff;resize:none} tr.picked td{box-shadow:none}
  @page{size:A4 landscape;margin:10mm}
  body{background:#fff;color:#000;font-size:10pt}
- .print,.status,.sub{display:none}
+ .tools,.tabs,.btns,.status,.sub,.legend,.general:not(.has){display:none!important}
  .wrap{padding:0;max-width:none}
- h1{font-size:16pt;margin-bottom:8px} h1 span{color:#000}
- .scroll{overflow:visible;border:0}
- table{min-width:0}
- thead th{background:#eee !important;color:#000;position:static;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ h1{font-size:16pt;margin-bottom:8px} h1 span,h2{color:#000}
+ .cols{display:flex;flex-direction:column} body .list,body .set{display:block!important} .set{order:-1}
+ textarea::placeholder,input::placeholder{color:transparent!important}
+ td.note textarea,td.note label{display:none!important} td.note label:has(+ textarea:not(:placeholder-shown)){display:block!important}
+ .pv{display:block;white-space:pre-wrap;font-size:9pt}
+ .set{position:static;max-height:none;border:1px solid #999;background:#fff;padding:8px 10px;margin-bottom:0;break-after:page}
+ .set.none{display:none!important}
+ .set ol{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+ .set li{break-inside:avoid;padding:5px 0 5px 24px} .set li::before{top:6px;color:#000}
+ .set .meta,.set .nt{color:#333} .ch,.ch input{color:#000!important;border-color:#999!important} li:not(.chosen) .ch{display:none!important} .kc{color:#000;border-color:#999!important} .badge{background:none!important;color:#000!important;border:1px solid #999}
+ textarea{border:0;padding:0;color:#000;background:#fff;resize:none}
+ td.note label{color:#555!important}
+ td.star button{border:0;color:#000;background:none!important} td.star button[aria-pressed=false]{visibility:hidden}
+ .scroll{overflow:visible;border:0} table{min-width:0}
+ thead th{background:#eee!important;color:#000;position:static;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  th,td{padding:4px 6px;border-bottom:1px solid #bbb}
- tbody tr,tbody tr td.t{background:#fff !important}
- td.t{position:static}
- td.a,td.v{color:#333}
- td.louis input{color:#000;border:0;border-bottom:1px solid #999;border-radius:0;width:50px}
- tr{break-inside:avoid}
+ tbody tr{background:#fff!important;box-shadow:none!important} tr{break-inside:avoid}
+ td.t small,td.sty{color:#333}
+ td.r,td.louis{box-shadow:none!important}
+ td.louis input{color:#000!important;border:0;border-bottom:1px solid #999!important;border-radius:0;width:50px;opacity:1!important}
 }
 </style>
 </head>
-<body>
+<body class="locked" data-tab="set">
 <div class="wrap">
-<div class="bar"><h1>Standards <span>· Roderick</span></h1><button class="print" type="button" onclick="window.print()">Imprimer</button></div>
-<p class="sub">Louis : mets une étoile sur les morceaux qui te tentent, note ta tonalité, coche « Connu » et ajoute tes notes. Tout est enregistré automatiquement.</p>
+<div class="bar"><h1>Standards <span>· Roderick &amp; Louis</span></h1>
+<div class="btns"><button class="btn ghost" id="lock" type="button" aria-pressed="false">🔒 Modifier</button><button class="btn" type="button" onclick="window.print()">Imprimer</button></div></div>
+<p class="sub">Le set possible reprend les morceaux avec une étoile et compare nos tonalités : vert, même tona ; orange, tona différente (on note alors la tona choisie). La page est verrouillée pour éviter les fausses manips : clique sur « Modifier » pour changer une étoile, une tona ou une note. Tout s'enregistre automatiquement.</p>
 <div class="general"><label for="general">Notes et idées pour le set</label><textarea id="general" rows="2" placeholder="Ordre des morceaux, ambiance, dates de répète…"></textarea></div>
-<div class="tools"><input type="search" id="q" placeholder="Chercher…" aria-label="Chercher"><select id="style" aria-label="Style"><option value="">Tous les styles</option></select><button class="toggle" id="only" type="button" aria-pressed="false">★ Sélection</button><span class="count" id="count"></span></div>
+<div class="tabs" role="tablist"><button type="button" role="tab" data-t="set" aria-selected="true">Set possible <span id="tabn"></span></button><button type="button" role="tab" data-t="list" aria-selected="false">Toutes les chansons</button></div>
+<div class="cols">
+<section class="list" aria-label="Toutes les chansons">
+<div class="tools"><input type="search" id="q" placeholder="Chercher…" aria-label="Chercher"><select id="style" aria-label="Style"><option value="">Tous les styles</option></select><button class="toggle" id="only" type="button" aria-pressed="false">★ Seulement le set</button><span class="count" id="count"></span></div>
 <div class="scroll"><table>
-<thead><tr><th class="c">★</th><th class="t">Titre</th><th>Auteur</th><th>Version de réf.</th><th class="c">Paroles</th><th>Style</th><th class="c">Tona. d'origine</th><th class="c">Tona. Roderick</th><th class="c">Tona. Louis</th><th class="c">Connu</th><th>Notes</th></tr></thead>
+<thead><tr><th class="c">★</th><th>Titre</th><th class="c">Paroles</th><th>Style</th><th class="c k">Tona d'origine</th><th class="c k">Tona Roderick</th><th class="c k">Tona Louis</th><th class="c">Connu</th><th>Notes</th></tr></thead>
 <tbody id="rows"></tbody>
 </table></div>
+</section>
+<aside class="set" id="set" aria-label="Set possible avec Louis">
+<div class="head"><h2>Set possible avec Louis</h2><span class="n" id="setn"></span></div>
+<p class="legend"><span><span class="dot same"></span><b id="nsame">0</b> même tona</span><span><span class="dot diff"></span><b id="ndiff">0</b> tona différente</span><span><span class="dot"></span><b id="nopen">0</b> à définir</span></p>
+<ol id="setlist"></ol>
+</aside>
+</div>
 </div>
 <div class="status" id="status">Chargement…</div>
 <script>
@@ -105,32 +188,70 @@ const SHOW_INC = false;
 const API = "/api/notes-louis", LS = "standards-louis-v1";
 let state = { songs: {} }, pending = {};
 try { const c = JSON.parse(localStorage.getItem(LS) || "null"); if (c) { state = c.state || state; pending = c.pending || {}; } } catch (e) {}
-const st = document.getElementById("status"); let stT;
-function setStatus(t, cls) { clearTimeout(stT); st.textContent = t; st.className = "status " + (cls || ""); st.style.opacity = 1; if (cls === "ok") stT = setTimeout(() => st.style.opacity = 0, 2000); }
+const $ = id => document.getElementById(id);
+const st = $("status"); let stT;
+function setStatus(t, cls) { clearTimeout(stT); st.textContent = t; st.className = "status " + (cls || ""); st.style.opacity = 1; if (cls === "ok" || cls === "hint") stT = setTimeout(() => st.style.opacity = 0, cls === "hint" ? 2600 : 2000); }
 function save() { try { localStorage.setItem(LS, JSON.stringify({ state, pending })); } catch (e) {} }
 const esc = s => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const k = v => !v ? "" : /vérifier/i.test(v) ? '<span class="tbd">à vérifier</span>' : esc(v);
-document.getElementById("rows").innerHTML = SONGS.map(s => `<tr data-id="${s.id}">
-<td class="c star"><button type="button" aria-pressed="false" aria-label="Sélectionner ${esc(s.t)}">★</button></td><td class="t">${esc(s.t)}</td><td class="a">${esc(s.a)}</td><td class="v">${esc(s.v)}</td>
+
+/* Tonalités : Eb = Mib = D#, Cm = Do mineur = C-, etc. */
+const FR = { do: 0, "ré": 2, re: 2, mi: 4, fa: 5, sol: 7, la: 9, si: 11 }, EN = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+function one(x) {
+  x = x.trim().replace(/♭/g, "b").replace(/♯/g, "#"); if (!x) return null;
+  let m = x.match(/^(do|ré|re|mi|fa|sol|la|si)(?![a-z])\s*(bémol|bemol|b|dièse|diese|#)?\s*(.*)$/i), pc, rest;
+  if (m) { pc = FR[m[1].toLowerCase()]; rest = m[3]; if (m[2]) pc += /^(b|bé|be)/i.test(m[2]) ? -1 : 1; }
+  else { m = x.match(/^([A-Ga-g])\s*(b|#)?\s*(.*)$/); if (!m) return null; pc = EN[m[1].toUpperCase()]; rest = m[3]; if (m[2]) pc += m[2] === "#" ? 1 : -1; }
+  const minor = /^(m(?!aj)|min|mineur|-)/i.test(rest.trim());
+  return ((pc + 12) % 12) + (minor ? "m" : "");
+}
+function keys(v) { if (!v || /vérif|\?/i.test(v)) return []; return String(v).split(/\s*(?:\/|,|;|\bou\b|\bor\b|\|)\s*/i).map(one).filter(x => x !== null); }
+function compare(rod, louis) { const a = keys(rod), b = keys(louis); if (!a.length || !b.length) return ""; return a.some(x => b.includes(x)) ? "same" : "diff"; }
+
+$("rows").innerHTML = SONGS.map(s => `<tr data-id="${s.id}">
+<td class="c star"><button type="button" aria-pressed="false" aria-label="Mettre ${esc(s.t)} dans le set">★</button></td>
+<td class="t"><b>${esc(s.t)}</b><small>${esc(s.a)}${s.v ? " · réf. " + esc(s.v) : ""}</small></td>
 <td class="c p">${s.p === "Oui" ? "Oui" : s.p === "Non" ? "Non" : ""}</td><td class="sty">${esc(s.s)}</td>
-<td class="c o" data-l="Orig.">${k(s.o)}</td><td class="c r" data-l="Rod.">${k(s.r)}</td>${SHOW_INC ? `<td class="c">${esc(s.i)}</td>` : ""}
-<td class="c louis" data-l="Louis"><input type="text" maxlength="12" data-f="key" aria-label="Tonalité de Louis pour ${esc(s.t)}"></td>
+<td class="c o" data-l="Orig.">${k(s.o)}</td><td class="c r" data-l="Roderick">${k(s.r)}</td>${SHOW_INC ? `<td class="c">${esc(s.i)}</td>` : ""}
+<td class="c louis" data-l="Louis"><input type="text" maxlength="12" data-f="key" placeholder="…" aria-label="Tonalité de Louis pour ${esc(s.t)}"></td>
 <td class="c known"><input type="checkbox" data-f="known" aria-label="${esc(s.t)} connu"></td>
-<td class="note"><textarea rows="1" data-f="note" placeholder="Notes…" aria-label="Notes sur ${esc(s.t)}"></textarea></td></tr>`).join("");
+<td class="note"><label>Louis</label><textarea rows="1" data-f="note" placeholder="Notes de Louis…" aria-label="Notes de Louis sur ${esc(s.t)}"></textarea><div class="pv"></div><label class="r">Roderick</label><textarea class="rn" rows="1" data-f="rnote" placeholder="Notes de Roderick…" aria-label="Notes de Roderick sur ${esc(s.t)}"></textarea><div class="pv"></div></td></tr>`).join("");
 const styles = {}; SONGS.forEach(s => (s.s || "").split("/").map(x => x.trim().replace(/\s*\(.*\)/, "")).filter(Boolean).forEach(x => { x = x[0].toUpperCase() + x.slice(1); styles[x] = (styles[x] || 0) + 1; }));
-document.getElementById("style").insertAdjacentHTML("beforeend", Object.keys(styles).sort((a, b) => styles[b] - styles[a]).map(x => `<option>${esc(x)}</option>`).join(""));
-const grow = t => { t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight + 2, 300) + "px"; };
-let only = false;
+$("style").insertAdjacentHTML("beforeend", Object.keys(styles).sort((a, b) => styles[b] - styles[a]).map(x => `<option>${esc(x)}</option>`).join(""));
+const grow = t => { t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight + 2, 300) + "px"; const pv = t.nextElementSibling; if (pv && pv.classList.contains("pv")) pv.textContent = t.value; };
+const byId = {}; SONGS.forEach(s => byId[s.id] = s);
+const rowOf = id => document.querySelector(`tr[data-id="${id}"]`);
+
+function mark(tr) { const s = byId[tr.dataset.id], c = compare(s.r, tr.querySelector("[data-f=key]").value); tr.classList.toggle("same", c === "same"); tr.classList.toggle("diff", c === "diff"); }
+const locked = () => document.body.classList.contains("locked");
+function renderSet() {
+  if (document.activeElement && document.activeElement.dataset && document.activeElement.dataset.c) return;
+  const picks = SONGS.filter(s => (state.songs[s.id] || {}).pick);
+  let ns = 0, nd = 0, no = 0;
+  $("setlist").innerHTML = picks.map(s => {
+    const d = state.songs[s.id] || {}, c = compare(s.r, d.key); c === "same" ? ns++ : c === "diff" ? nd++ : no++;
+    const rk = s.r && !/vérif/i.test(s.r) ? esc(s.r) : s.r ? '<span class="tbd">à vérifier</span>' : "?";
+    const badge = c === "same" ? "= même tona" : c === "diff" ? "≠ tona différente" : !d.key ? "tona de Louis ?" : "tona de Roderick ?";
+    const notes = [d.note ? `<div class="nt"><i>Louis</i> ${esc(d.note)}</div>` : "", d.rnote ? `<div class="nt"><i>Roderick</i> ${esc(d.rnote)}</div>` : ""].join("");
+    return `<li class="${c}${d.chosen && c !== "same" ? " chosen" : ""}" data-go="${s.id}"><div class="st">${esc(s.t)}</div><div class="meta">${esc(s.s || "")}${s.o ? " · orig. " + esc(s.o) : ""}${d.known ? " · connu ✓" : ""}</div>
+<div class="keys"><span class="kc"><i>Rod.</i>${rk}</span><span class="kc"><i>Louis</i>${d.key ? esc(d.key) : "?"}</span><span class="badge">${badge}</span></div>${c === "same" ? "" : `<label class="ch">Tona choisie <input type="text" maxlength="12" data-c="${s.id}" value="${esc(d.chosen)}" placeholder="…"${locked() ? " readonly tabindex=\"-1\"" : ""} aria-label="Tona choisie pour ${esc(s.t)}"></label>`}${notes}</li>`;
+  }).join("") || '<li class="empty" style="list-style:none">Pas encore de morceau dans le set : mets une étoile dans la liste.</li>';
+  $("setn").textContent = picks.length + " morceau" + (picks.length > 1 ? "x" : "");
+  $("tabn").textContent = "(" + picks.length + ")";
+  $("nsame").textContent = ns; $("ndiff").textContent = nd; $("nopen").textContent = no;
+  $("set").classList.toggle("none", !picks.length);
+}
+let only = false, tabChosen = false;
 function filter() {
-  const q = document.getElementById("q").value.trim().toLowerCase(), sty = document.getElementById("style").value.toLowerCase();
-  let n = 0, picks = 0;
-  document.querySelectorAll("tr[data-id]").forEach(tr => { const s = SONGS.find(x => x.id === tr.dataset.id), pk = tr.classList.contains("picked"); if (pk) picks++;
+  const q = $("q").value.trim().toLowerCase(), sty = $("style").value.toLowerCase();
+  let n = 0;
+  document.querySelectorAll("tr[data-id]").forEach(tr => { const s = byId[tr.dataset.id], pk = tr.classList.contains("picked");
     const show = (!q || (s.t + " " + s.a + " " + s.v).toLowerCase().includes(q)) && (!sty || (s.s || "").toLowerCase().includes(sty)) && (!only || pk);
     tr.hidden = !show; if (show) n++; });
-  document.getElementById("count").textContent = `${n} morceaux · ${picks} ★`;
+  $("count").textContent = `${n} morceaux`;
 }
 function fill() {
-  const g = document.getElementById("general");
+  const g = $("general");
   if (document.activeElement !== g && pending["_general|note"] === undefined) { g.value = state.general || ""; grow(g); }
   g.parentElement.classList.toggle("has", !!g.value);
   document.querySelectorAll("tr[data-id]").forEach(tr => {
@@ -142,8 +263,9 @@ function fill() {
       if (el.type === "checkbox") el.checked = !!d[f]; else el.value = d[f] || "";
       if (el.tagName === "TEXTAREA") grow(el);
     });
+    mark(tr);
   });
-  filter();
+  renderSet(); filter();
 }
 function setLocal(id, f, v) { if (id === "_general") { state.general = v; return; } state.songs[id] = state.songs[id] || {}; state.songs[id][f] = v; }
 function merge(data) { if (data && data.songs) { state.songs = data.songs; state.general = data.general || ""; } for (const key in pending) { const [id, f] = key.split("|"); setLocal(id, f, pending[key]); } }
@@ -166,20 +288,43 @@ async function pull() {
     if (Object.keys(pending).length) flush(); else setStatus("Enregistré ✓", "ok");
   } catch (e) { fill(); setStatus("Hors ligne : gardé sur cet appareil", "err"); }
 }
+/* Verrou : la page s'ouvre verrouillée, un clic sur « Modifier » déverrouille */
+function setLock(locked) {
+  document.body.classList.toggle("locked", locked);
+  const b = $("lock"); b.textContent = locked ? "🔒 Modifier" : "🔓 Verrouiller"; b.classList.toggle("open", !locked); b.setAttribute("aria-pressed", !locked);
+  document.querySelectorAll("[data-f], td.star button, #general").forEach(el => { if (el.tagName === "TEXTAREA" || el.type === "text") el.readOnly = locked; el.tabIndex = locked ? -1 : 0; });
+  if (locked && document.activeElement) document.activeElement.blur();
+  renderSet();
+}
+let lockT; const relock = () => { clearTimeout(lockT); lockT = setTimeout(() => setLock(true), 10 * 60 * 1000); };
 document.addEventListener("input", e => { const el = e.target;
-  if (el.id === "general") { grow(el); el.parentElement.classList.toggle("has", !!el.value); return queue("_general", "note", el.value, 900); }
+  if (el.id === "general") { grow(el); el.parentElement.classList.toggle("has", !!el.value); relock(); return queue("_general", "note", el.value, 900); }
   if (el.id === "q") return filter();
+  if (el.dataset.c) { el.closest("li").classList.toggle("chosen", !!el.value.trim()); relock(); return queue(el.dataset.c, "chosen", el.value, 800); }
   const tr = el.closest("tr[data-id]"); if (!tr || !el.dataset.f || el.type === "checkbox") return;
-  if (el.tagName === "TEXTAREA") grow(el); queue(tr.dataset.id, el.dataset.f, el.value, 800); });
-document.getElementById("style").addEventListener("change", filter);
+  if (el.tagName === "TEXTAREA") grow(el); if (el.dataset.f === "key") mark(tr);
+  relock(); queue(tr.dataset.id, el.dataset.f, el.value, 800); renderSet(); });
+$("style").addEventListener("change", filter);
 document.addEventListener("click", e => {
+  if (e.target.closest("#lock")) { const nowLocked = !document.body.classList.contains("locked"); setLock(nowLocked); if (!nowLocked) relock(); return; }
+  const tab = e.target.closest(".tabs button");
+  if (tab) { if (e.isTrusted) tabChosen = true; document.body.dataset.tab = tab.dataset.t; document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b === tab)); return; }
+  if (e.target.closest(".ch")) { if (locked()) setStatus("Page verrouillée : clique sur « 🔒 Modifier » en haut", "hint"); return; }
+  const go = e.target.closest("li[data-go]");
+  if (go) { const tr = rowOf(go.dataset.go); if (!tr) return;
+    if (document.body.dataset.tab === "set" && innerWidth <= 760) document.querySelector('.tabs button[data-t="list"]').click();
+    $("q").value = ""; $("style").value = ""; filter();
+    tr.scrollIntoView({ behavior: "smooth", block: "center" }); tr.classList.remove("flash"); void tr.offsetWidth; tr.classList.add("flash"); return; }
+  if (document.body.classList.contains("locked") && e.target.closest("td.star, td.louis, td.known, td.note, .general")) { setStatus("Page verrouillée : clique sur « 🔒 Modifier » en haut", "hint"); return; }
   const b = e.target.closest(".star button");
-  if (b) { const tr = b.closest("tr"), v = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", v); tr.classList.toggle("picked", v); queue(tr.dataset.id, "pick", v, 50); return filter(); }
-  if (e.target.closest("#only")) { only = !only; document.getElementById("only").setAttribute("aria-pressed", only); filter(); } });
-document.addEventListener("change", e => { const el = e.target, tr = el.closest("tr[data-id]"); if (!tr || el.type !== "checkbox") return; queue(tr.dataset.id, "known", el.checked, 50); });
+  if (b) { const tr = b.closest("tr"), v = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", v); tr.classList.toggle("picked", v); relock(); queue(tr.dataset.id, "pick", v, 50); renderSet(); return filter(); }
+  if (e.target.closest("#only")) { only = !only; $("only").setAttribute("aria-pressed", only); filter(); } });
+document.addEventListener("change", e => { const el = e.target, tr = el.closest("tr[data-id]"); if (!tr || el.type !== "checkbox") return; relock(); queue(tr.dataset.id, "known", el.checked, 50); renderSet(); });
 window.addEventListener("online", flush);
 setInterval(() => Object.keys(pending).length ? flush() : pull(), 30000);
-fill(); pull();
+setLock(true); fill();
+function pickTab() { if (tabChosen) return; const has = SONGS.some(s => (state.songs[s.id] || {}).pick); document.querySelector(`.tabs button[data-t="${has ? "set" : "list"}"]`).click(); }
+pickTab(); pull().then(pickTab);
 </script>
 </body>
 </html>

@@ -58,7 +58,7 @@ async function louisNotes(request, env, url) {
     data.general = value;
   } else {
     if (field === "known" || field === "pick") { if (typeof value !== "boolean") return json({ error: "valeur" }, 400); }
-    else if (field === "key" || field === "note") { if (typeof value !== "string" || value.length > (field === "key" ? 40 : 5000)) return json({ error: "valeur" }, 400); }
+    else if (field === "key" || field === "note" || field === "rnote" || field === "chosen") { if (typeof value !== "string" || value.length > (field === "key" || field === "chosen" ? 40 : 5000)) return json({ error: "valeur" }, 400); }
     else return json({ error: "champ" }, 400);
     data.songs = data.songs || {};
     data.songs[id] = data.songs[id] || {};
