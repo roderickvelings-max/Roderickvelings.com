@@ -33,7 +33,7 @@ button{margin-top:18px;width:100%;padding:15px;border:0;border-radius:999px;back
 }
 
 // Répertoire partagé avec Louis : page cachée (sans lien) + notes enregistrées dans KV (NOTES_LOUIS).
-const LOUIS_PAGE = new Set(["/standards", "/standards/", "/standards.html"]);
+const LOUIS_PAGE = new Set(["/standards", "/standards/", "/standards.html", "/pianovoix", "/pianovoix/", "/pianovoix.html"]);
 const LOUIS_API = "/api/notes-louis";
 const KV_KEY = "repertoire";
 
