@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="fr-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="true">
+<title>Armure et tonalité : les trucs pour s'y retrouver · Roderick Vélings</title>
+<meta name="description" content="Trouver la tonalité à partir de l&#x27;armure, et l&#x27;armure à partir de la tonalité : deux astuces, le cycle des quintes, et un jeu pour s&#x27;entraîner en clé de sol ou de fa.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#000000">
+<meta property="og:locale" content="fr_BE">
+<meta property="og:site_name" content="Roderick Vélings">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Armure et tonalité : les trucs pour s&#x27;y retrouver · Roderick Vélings">
+<meta property="og:description" content="Trouver la tonalité à partir de l&#x27;armure, et l&#x27;armure à partir de la tonalité : deux astuces, le cycle des quintes, et un jeu pour s&#x27;entraîner en clé de sol ou de fa.">
+<meta property="og:url" content="https://roderickvelings.com/blog-tonalites">
+<meta property="og:image" content="https://roderickvelings.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500&family=Fraunces:opsz,wght@9..144,600&family=Cinzel+Decorative:wght@700&family=Oswald:wght@200;300;400&family=IBM+Plex+Mono:wght@400;500&family=Karla:wght@400;700&family=La+Belle+Aurore&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Armure et tonalité : les trucs pour s'y retrouver", "description": "Trouver la tonalité à partir de l'armure, et l'armure à partir de la tonalité : deux astuces, le cycle des quintes, et un jeu pour s'entraîner en clé de sol ou de fa.", "inLanguage": "fr-BE", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@id": "https://roderickvelings.com/#roderick", "@type": "Person", "name": "Roderick Vélings"}, "mainEntityOfPage": "https://roderickvelings.com/blog-tonalites", "image": "https://roderickvelings.com/og.png", "articleSection": "Théorie musicale"}</script>
+</head>
+<body>
+<div class="jazz">
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Roderick Vélings, accueil"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#22488a"/><path d="M20 6C30 14 30 28 20 35C10 28 10 14 20 6Z" fill="none" stroke="#d8b46a" stroke-width="1.6"/><path d="M20 8V36" stroke="#d8b46a" stroke-width="1.2"/><ellipse cx="24" cy="20" rx="2.6" ry="3.6" fill="#3cc08d" stroke="#d8b46a" stroke-width="0.8" transform="rotate(-28 24 20)"/></svg></a>
+    <ul class="nav" id="nav"><li><a href="/">Accueil</a></li><li><a href="/cours">Cours de chant</a></li><li><a href="/choeur">Chorale</a></li><li><a href="/agenda">Agenda</a></li><li><a href="/blog" aria-current="page">Blog</a></li><li><a href="/a-propos">À propos</a></li></ul>
+  </div>
+</header>
+<main>
+<section class="night page-hero">
+  <canvas class="stars" aria-hidden="true"></canvas>
+  <div class="wrap narrow">
+    <p class="crumbs"><a href="/blog">Blog</a> · Théorie · 5 min de lecture</p>
+    <h1>Armure et tonalité : les trucs pour s'y retrouver</h1>
+    <p class="lede">Trois dièses à la clé, c'est quelle tonalité ? Deux astuces, un cercle, et un jeu pour que ça devienne un réflexe.</p>
+  </div>
+</section>
+<article class="post">
+  <div class="wrap narrow">
+
+<style>
+@font-face{font-family:"Noto Music RV";src:url("/fonts/noto-music.woff2") format("woff2");font-display:swap}
+.kg{background:#fff;border:1px solid #d3d6e2;border-radius:16px;padding:18px;margin:1.6em 0}
+.kg-tabs,.kg-opts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.kg button{font:inherit;font-size:14px;cursor:pointer;border:1px solid #c9cbd8;background:#fff;color:#151344;border-radius:8px;padding:8px 12px}
+.kg button[aria-pressed="true"]{background:#1b1460;color:#fff;border-color:#1b1460}
+.kg button:focus-visible{outline:2px solid #d8b46a;outline-offset:2px}
+.kg-opts{font-size:13px;color:#4a4f6a;align-items:center}
+.kg-opts span{margin-right:4px}
+.kg-q{display:flex;flex-direction:column;align-items:center;gap:8px;margin:8px 0 4px;min-height:150px;justify-content:center}
+.kg-q .ask{font-family:Oswald,"Arial Narrow",sans-serif;font-size:26px;font-weight:300;text-align:center}
+.kg-ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.kg-ch button{font-size:16px;padding:12px;min-height:48px}
+.kg-ch button.ok{background:#1c8f63;color:#fff;border-color:#1c8f63}
+.kg-ch button.ko{background:#b3412e;color:#fff;border-color:#b3412e}
+.kg-ch.staffs button{padding:4px}
+.kg-fb{min-height:46px;font-size:15px;margin-top:10px;text-align:center}
+.kg-sc{display:flex;justify-content:center;gap:18px;font-size:13px;color:#4a4f6a;margin-top:6px}
+.kg svg.staff{width:100%;max-width:300px;height:auto}
+.kg-ch svg.staff{max-width:200px}
+@media (max-width:520px){.kg-ch{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.kg *{transition:none!important}}
+</style>
+<p class="lede">Trois dièses à la clé : on est dans quelle tonalité ? Et pour chanter en mi♭ majeur, combien de bémols ? Deux astuces suffisent. Ensuite, on s'entraîne en jouant.</p>
+<p class="key">Les dièses : un demi-ton au-dessus du dernier. Les bémols : l'avant-dernier.</p>
+<h2>L'armure, c'est quoi ?</h2>
+<p>L'armure, ce sont les dièses ou les bémols écrits au début de chaque portée, juste après la clé. Ils valent pour tout le morceau. Et ils apparaissent toujours dans le même ordre :</p>
+<ul>
+  <li><strong>Les dièses</strong> : fa, do, sol, ré, la, mi, si.</li>
+  <li><strong>Les bémols</strong> : la même liste à l'envers. Si, mi, la, ré, sol, do, fa.</li>
+</ul>
+<h2>De l'armure à la tonalité</h2>
+<ul>
+  <li><strong>Avec des dièses</strong>, prends le dernier dièse et monte d'un demi-ton : c'est la tonalité majeure. Trois dièses (fa♯, do♯, sol♯) : le dernier est sol♯, un demi-ton plus haut, c'est <strong>La majeur</strong>.</li>
+  <li><strong>Avec des bémols</strong>, l'avant-dernier bémol donne le nom de la tonalité. Trois bémols (si♭, mi♭, la♭) : l'avant-dernier est mi♭, c'est <strong>Mi♭ majeur</strong>.</li>
+  <li><strong>Un seul bémol</strong> : il n'y a pas d'avant-dernier. C'est <strong>Fa majeur</strong>, à retenir par cœur.</li>
+  <li><strong>Rien à la clé</strong> : Do majeur.</li>
+</ul>
+<h2>Majeur ou mineur ?</h2>
+<p>Chaque armure sert à deux tonalités : une majeure, et sa <strong>relative mineure</strong>, une tierce mineure (trois demi-tons) plus bas. Trois dièses, c'est La majeur ou fa♯ mineur. Aucune altération, Do majeur ou la mineur.</p>
+<p>Pour trancher, regarde la dernière note de la mélodie, ou la basse du dernier accord : c'est presque toujours la tonique. Et cherche la sensible : en mineur, la 7e note de la gamme est souvent haussée par une altération écrite dans la partition, comme le sol♯ en la mineur.</p>
+<h2>De la tonalité à l'armure</h2>
+<ul>
+  <li><strong>Un bémol dans le nom, ou Fa</strong> : ce sont des bémols. Récite la liste des bémols jusqu'au nom de la tonalité, puis ajoute le suivant. Mi♭ majeur : si♭, mi♭… et la♭. Trois bémols.</li>
+  <li><strong>Pas de bémol dans le nom</strong> (sauf Do et Fa) : ce sont des dièses. Le dernier dièse est un demi-ton sous la tonique. Ré majeur : le dernier dièse est do♯, donc fa♯ et do♯. Deux dièses.</li>
+  <li><strong>En mineur</strong>, monte d'une tierce mineure pour trouver la relative majeure, puis même méthode. Sol mineur, c'est la même armure que Si♭ majeur : deux bémols.</li>
+</ul>
+<h2>Le cycle des quintes</h2>
+<figure class="fig">
+<svg viewBox="0 0 360 360" role="img" aria-label="Cycle des quintes : douze tonalités majeures en cercle, leurs relatives mineures à l'intérieur, et le nombre d'altérations">
+  <circle cx="180" cy="180" r="160" fill="none" class="d-axis" stroke-width="1"/>
+  <circle cx="180" cy="180" r="108" fill="none" class="d-axis" stroke-width="1"/>
+  <circle cx="180" cy="180" r="62" fill="none" class="d-axis" stroke-width="1"/>
+  <g id="cof"></g>
+  <text x="180" y="176" text-anchor="middle" class="m d-muted">quintes →</text>
+  <text x="180" y="192" text-anchor="middle" class="m d-muted">← quartes</text>
+</svg>
+<figcaption>Dans le sens des aiguilles d'une montre, chaque pas monte d'une quinte et ajoute un dièse. Dans l'autre sens, chaque pas monte d'une quarte et ajoute un bémol. À l'intérieur, la relative mineure de chaque tonalité.</figcaption>
+</figure>
+<p>En jazz, les grilles tournent souvent dans le sens des quartes : c'est le chemin de l'enchaînement II-V-I.</p>
+<h2>Pourquoi un chanteur s'en soucie</h2>
+<ul>
+  <li><strong>Transposer.</strong> Une chanson trop haute ? Descendre d'un ton, c'est changer d'armure. Savoir laquelle évite de se perdre dans la partition.</li>
+  <li><strong>Lire une grille</strong> et savoir d'un coup d'œil où l'on est, avant même la première note.</li>
+  <li><strong>Chanter en do mobile</strong> : une fois la tonique trouvée, on l'appelle « do » et toute la mélodie se lit pareil, quelle que soit la tonalité.</li>
+</ul>
+<h2>À toi de jouer</h2>
+<div class="kg" id="kg">
+  <div class="kg-tabs" role="group" aria-label="Jeu">
+    <button type="button" data-g="a" aria-pressed="true">Armure → tonalité</button>
+    <button type="button" data-g="t" aria-pressed="false">Tonalité → armure</button>
+  </div>
+  <div class="kg-opts">
+    <span>Clé</span><button type="button" data-clef="g" aria-pressed="true">de sol</button><button type="button" data-clef="f" aria-pressed="false">de fa</button>
+    <span style="margin-left:10px">Tonalités</span><button type="button" data-mode="maj" aria-pressed="true">majeures</button><button type="button" data-mode="min" aria-pressed="false">mineures</button><button type="button" data-mode="mix" aria-pressed="false">les deux</button>
+    <span style="margin-left:10px"></span><button type="button" id="kgRush" aria-pressed="false">Chrono 60 s</button>
+  </div>
+  <div class="kg-q" id="kgQ" aria-live="polite"></div>
+  <div class="kg-ch" id="kgCh"></div>
+  <div class="kg-fb" id="kgFb" aria-live="polite"></div>
+  <div class="kg-sc"><span>Score <b id="kgS">0</b></span><span>Série <b id="kgSt">0</b></span><span>Record <b id="kgB">0</b></span><span id="kgT"></span></div>
+</div>
+<script>
+(function(){
+var SH=['fa♯','do♯','sol♯','ré♯','la♯','mi♯','si♯'], FL=['si♭','mi♭','la♭','ré♭','sol♭','do♭','fa♭'];
+var K=[{n:0,t:'',M:'Do',m:'la'}];
+[['Sol','mi'],['Ré','si'],['La','fa♯'],['Mi','do♯'],['Si','sol♯'],['Fa♯','ré♯'],['Do♯','la♯']].forEach(function(p,i){K.push({n:i+1,t:'s',M:p[0],m:p[1]})});
+[['Fa','ré'],['Si♭','sol'],['Mi♭','do'],['La♭','fa'],['Ré♭','si♭'],['Sol♭','mi♭'],['Do♭','la♭']].forEach(function(p,i){K.push({n:i+1,t:'f',M:p[0],m:p[1]})});
+var POS={g:{s:['F5','C5','G5','D5','A4','E5','B4'],f:['B4','E5','A4','D5','G4','C5','F4'],top:38},f:{s:['F3','C3','G3','D3','A2','E3','B2'],f:['B2','E3','A2','D3','G2','C3','F2'],top:26}};
+var L='CDEFGAB';function d(n){return +n[1]*7+L.indexOf(n[0])}
+var st={g:'a',clef:'g',mode:'maj',score:0,streak:0,best:0,rush:false,t:0,timer:null,cur:null,lock:false};
+try{st.best=+localStorage.getItem('kg-best')||0}catch(e){}
+var $=function(id){return document.getElementById(id)};
+function staff(k,clef,w){
+  var x0=70,sp=14,top=24,h=6,ln='',acc='',P=POS[clef];
+  for(var i=0;i<5;i++)ln+='<line x1="6" x2="'+(w-6)+'" y1="'+(top+i*12)+'" y2="'+(top+i*12)+'" stroke="#151344" stroke-width="1.2"/>';
+  var list=k.t==='s'?P.s:P.f;
+  for(var j=0;j<k.n;j++){var x=x0+j*sp,y=top+(P.top-d(list[j]))*h;
+    acc+=k.t==='s'
+      ?'<g stroke="#151344" stroke-linecap="round"><line x1="'+(x-2.4)+'" y1="'+(y-10)+'" x2="'+(x-2.4)+'" y2="'+(y+9)+'" stroke-width="1.4"/><line x1="'+(x+2.4)+'" y1="'+(y-9)+'" x2="'+(x+2.4)+'" y2="'+(y+10)+'" stroke-width="1.4"/><line x1="'+(x-5)+'" y1="'+(y-2)+'" x2="'+(x+5)+'" y2="'+(y-5)+'" stroke-width="3"/><line x1="'+(x-5)+'" y1="'+(y+5)+'" x2="'+(x+5)+'" y2="'+(y+2)+'" stroke-width="3"/></g>'
+      :'<g stroke="#151344" fill="none" stroke-linecap="round"><line x1="'+(x-3)+'" y1="'+(y-16)+'" x2="'+(x-3)+'" y2="'+(y+5)+'" stroke-width="1.5"/><path d="M'+(x-3)+' '+(y+5)+' C'+(x+6)+' '+(y+1)+' '+(x+6)+' '+(y-7)+' '+(x-3)+' '+(y-1)+'" stroke-width="2"/></g>';}
+  var clefTxt=clef==='g'
+    ?'<text x="10" y="'+(top+36)+'" font-family="\'Noto Music RV\',\'Noto Music\',\'Segoe UI Symbol\',\'Apple Symbols\',serif" font-size="50" fill="#151344">𝄞</text>'
+    :'<text x="10" y="'+(top+44)+'" font-family="\'Noto Music RV\',\'Noto Music\',\'Segoe UI Symbol\',\'Apple Symbols\',serif" font-size="50" fill="#151344">𝄢</text>';
+  return '<svg class="staff" viewBox="0 0 '+w+' 96" role="img" aria-label="Armure : '+(k.n?k.n+(k.t==='s'?' dièse':' bémol')+(k.n>1?'s':''):'aucune altération')+'">'+ln+clefTxt+acc+'</svg>';
+}
+function nameOf(k,mm){return mm==='maj'?k.M+' majeur':mm==='min'?k.m+' mineur':k.M+' majeur / '+k.m+' mineur'}
+function tip(k){
+  var s;
+  if(!k.n)s='Rien à la clé : Do majeur.';
+  else if(k.t==='s')s='Dernier dièse : '+SH[k.n-1]+'. Un demi-ton plus haut : '+k.M+' majeur.';
+  else if(k.n===1)s='Un seul bémol : Fa majeur, à retenir.';
+  else s='Avant-dernier bémol : '+FL[k.n-2]+', donc '+k.M+' majeur.';
+  return s+' Relative mineure, une tierce mineure plus bas : '+k.m+'.';
+}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function others(k){
+  var near=K.filter(function(x){return x!==k&&(Math.abs(x.n-k.n)<=1||(x.n===k.n))});
+  var out=shuffle(near).slice(0,3);
+  while(out.length<3){var x=pick(K);if(x!==k&&out.indexOf(x)<0)out.push(x)}
+  return shuffle(out.concat([k]));
+}
+function next(){
+  st.lock=false;$('kgFb').textContent='';
+  var k=pick(K),mm=st.mode==='mix'?(st.g==='a'?'mix':pick(['maj','min'])):st.mode;
+  var opts=others(k),ch=$('kgCh');st.cur={k:k,mm:mm,opts:opts};
+  if(st.g==='a'){
+    $('kgQ').innerHTML=staff(k,st.clef,300)+'<div class="ask">Quelle tonalité ?</div>';
+    ch.className='kg-ch';
+    ch.innerHTML=opts.map(function(o,i){return '<button type="button" data-i="'+i+'">'+nameOf(o,mm)+'</button>'}).join('');
+  }else{
+    $('kgQ').innerHTML='<div class="ask">'+nameOf(k,mm)+'</div><div style="font-size:14px;color:#4a4f6a">Quelle armure ?</div>';
+    ch.className='kg-ch staffs';
+    ch.innerHTML=opts.map(function(o,i){return '<button type="button" data-i="'+i+'">'+staff(o,st.clef,200)+'</button>'}).join('');
+  }
+  ch.querySelectorAll('button').forEach(function(b){b.onclick=function(){answer(b,opts[+b.dataset.i])}});
+}
+function answer(b,o){
+  if(st.lock)return;st.lock=true;
+  var ok=o===st.cur.k;
+  b.classList.add(ok?'ok':'ko');
+  if(!ok){var bs=$('kgCh').querySelectorAll('button');bs[st.cur.opts.indexOf(st.cur.k)].classList.add('ok');}
+  if(ok){st.score++;st.streak++;if(st.streak>st.best){st.best=st.streak;try{localStorage.setItem('kg-best',st.best)}catch(e){}}}else st.streak=0;
+  $('kgS').textContent=st.score;$('kgSt').textContent=st.streak;$('kgB').textContent=st.best;
+  $('kgFb').textContent=(ok?'Juste ! ':'C\'était '+nameOf(st.cur.k,st.cur.mm)+'. ')+tip(st.cur.k);
+  setTimeout(next,ok?(st.rush?600:1600):(st.rush?1400:3200));
+}
+function grp(sel,key){document.querySelectorAll('#kg ['+sel+']').forEach(function(b){b.onclick=function(){document.querySelectorAll('#kg ['+sel+']').forEach(function(x){x.setAttribute('aria-pressed',x===b)});st[key]=b.getAttribute(sel);reset()}})}
+function reset(){st.score=0;st.streak=0;$('kgS').textContent=0;$('kgSt').textContent=0;next()}
+grp('data-g','g');grp('data-clef','clef');grp('data-mode','mode');
+$('kgB').textContent=st.best;
+$('kgRush').onclick=function(){
+  if(st.rush){clearInterval(st.timer);st.rush=false;this.setAttribute('aria-pressed',false);$('kgT').textContent='';return}
+  st.rush=true;this.setAttribute('aria-pressed',true);st.t=60;reset();
+  var self=this;$('kgT').textContent='60 s';
+  st.timer=setInterval(function(){st.t--;$('kgT').textContent=st.t+' s';if(st.t<=0){clearInterval(st.timer);st.rush=false;self.setAttribute('aria-pressed',false);st.lock=true;$('kgFb').textContent='Temps écoulé : '+st.score+' bonne'+(st.score>1?'s':'')+' réponse'+(st.score>1?'s':'')+' en 60 secondes.';$('kgT').textContent=''}},1000);
+};
+// cycle des quintes
+var MA=['Do','Sol','Ré','La','Mi','Si','Fa♯/Sol♭','Ré♭','La♭','Mi♭','Si♭','Fa'],MI=['la','mi','si','fa♯','do♯','sol♯','ré♯/mi♭','si♭','fa','do','sol','ré'],AC=['','1♯','2♯','3♯','4♯','5♯','6♯/6♭','5♭','4♭','3♭','2♭','1♭'],g='';
+for(var i=0;i<12;i++){var a=(i*30-90)*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+  g+='<text x="'+(180+134*c)+'" y="'+(185+134*s)+'" text-anchor="middle" class="h d-ink" style="font-size:'+(i===6?11:15)+'px">'+MA[i]+'</text>';
+  g+='<text x="'+(180+85*c)+'" y="'+(184+85*s)+'" text-anchor="middle" class="m f-em" style="font-size:'+(i===6?10:12)+'px">'+MI[i]+'</text>';
+  if(AC[i])g+='<text x="'+(180+172*c)+'" y="'+(184+172*s)+'" text-anchor="middle" class="m d-muted" style="font-size:10px">'+AC[i]+'</text>';}
+document.getElementById('cof').innerHTML=g;
+next();
+})();
+</script>
+
+    <section class="avalider">
+<h2>Ce que j'ai retenu du stage Le Chanteur Moderne</h2><p>Allan Wright défend le do mobile de Kodály : la tonique s'appelle toujours « do », et la mineure « la ». C'est accessible à tous, alors que le do fixe est très dur sans oreille absolue. Trouver la tonalité à partir de l'armure, c'est justement savoir où poser son « do ».</p><ul><li><strong>Le piano est « convenablement faux ».</strong> Un mi n'a pas la même place selon sa fonction : la sensible se chante un peu plus haut, la tierce un peu plus bas. La tonalité dit qui est qui.</li><li><strong>Comprendre l'harmonie au clavier, par les degrés</strong>, plus que lire des partitions : c'est ce qui sert le plus à un chanteur.</li></ul>
+</section>
+    <div class="sources"><h2>Sources et lectures</h2><ul><li>Claude Abromont et Eugène de Montalembert, <em>Guide de la théorie de la musique</em>, Fayard, 2001.</li><li>Adolphe Danhauser, <em>Théorie de la musique</em>, Lemoine, 1872 (rééd. 1994).</li><li>Exercices de reconnaissance d'armures de musictheory.net, qui ont inspiré le jeu.</li><li>Allan Wright, fondateur de la technique Chanteur Moderne.</li></ul></div>
+    <p class="mt"><a class="more" href="/blog-arcade-des-modes">Article suivant : Jongler avec les modes →</a></p>
+  </div>
+</article>
+<section class="night cta" id="contact">
+  <canvas class="stars" aria-hidden="true"></canvas>
+  <div class="wrap reveal">
+    <p class="eyebrow">Contact</p>
+    <h2>Envie de le travailler sur ta voix ?</h2>
+    <p>Un article donne l'idée. Un cours te donne le retour, tout de suite, sur ton propre son.</p>
+    <div class="ctas"><a class="btn primary" href="/cours">Prendre un cours de chant <span class="arr" aria-hidden="true">→</span></a><a class="btn" href="/blog">Tous les articles <span class="arr" aria-hidden="true">→</span></a></div>
+    <p class="mail">roderickvelings@gmail.com</p>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-home">
+    <span>© 2026 Roderick Vélings · Braives, Belgique</span>
+    <a href="https://www.instagram.com/roderickvelings/" rel="me noopener" target="_blank">Instagram @roderickvelings</a>
+    <a href="https://www.tiktok.com/@roderick.sound" rel="me noopener" target="_blank">TikTok @roderick.sound</a>
+    <a href="mailto:roderickvelings@gmail.com">roderickvelings@gmail.com</a>
+    <a href="/en" hreflang="en" lang="en">English</a><a class="tip-card" href="https://www.paypal.com/qrcodes/p2pqrc/3L9KYES9728DU" target="_blank" rel="noopener"><svg class="tirelire" viewBox="0 0 170 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Un disque vinyle qui sort de sa pochette, le petit scarabée sur l'étiquette dorée">
+  <defs>
+    <linearGradient id="tlBeetle" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fd9a8"/><stop offset="0.45" stop-color="#1c8f63"/><stop offset="1" stop-color="#0a4231"/></linearGradient>
+    <radialGradient id="tlVinyl" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#2a2a2a"/><stop offset="1" stop-color="#050505"/></radialGradient>
+  </defs>
+  <!-- le disque -->
+  <g class="vinyl" style="transform-origin:116px 60px">
+    <circle cx="116" cy="60" r="47" fill="url(#tlVinyl)" stroke="#f3ead6" stroke-width="1.2"/>
+    <g fill="none" stroke="#3a3a3a" stroke-width=".7"><circle cx="116" cy="60" r="41"/><circle cx="116" cy="60" r="35"/><circle cx="116" cy="60" r="29"/><circle cx="116" cy="60" r="23"/></g>
+    <path d="M86 34 A40 40 0 0 1 128 22" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="116" cy="60" r="16" fill="#d8b46a"/>
+    <circle cx="116" cy="60" r="13.5" fill="none" stroke="#8a6318" stroke-width=".6"/>
+    <g transform="translate(118 64) scale(.42)">
+      <g fill="none" stroke="#0b3a29" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-11 -5 L-16 -2 L-17 0"/><path d="M-2 -4 L-4 -1 L-6 0"/><path d="M8 -5 L12 -2 L14 0"/><path d="M-21 -8 Q-26 -14 -24 -18"/><path d="M-21 -8 Q-28 -11 -29 -15"/></g>
+      <ellipse cx="-19" cy="-7" rx="4.2" ry="3.6" fill="#0f5a3e"/>
+      <path d="M-17 -4 C-17 -13, -8 -15, -7 -4 Z" fill="url(#tlBeetle)"/>
+      <path d="M-8 -4 C-8 -22, 16 -22, 16 -4 Z" fill="url(#tlBeetle)"/>
+      <path d="M-8 -4 L16 -4" stroke="#0b3a29" stroke-width="1"/>
+    </g>
+    <circle cx="116" cy="60" r="1.6" fill="#050505"/>
+  </g>
+  <!-- la pochette -->
+  <rect x="8" y="12" width="96" height="96" fill="#241c80" stroke="#f3ead6" stroke-width="1.2"/>
+  <rect x="15" y="19" width="82" height="82" fill="none" stroke="#d8b46a" stroke-width=".7" opacity=".8"/>
+  <text x="56" y="62" text-anchor="middle" font-family="Cinzel, 'Times New Roman', serif" font-size="24" fill="#d8b46a" letter-spacing="2">RV</text>
+  <text x="56" y="80" text-anchor="middle" font-family="Oswald, 'Arial Narrow', sans-serif" font-size="8.5" fill="#f3ead6" letter-spacing="2.4">L'ALBUM</text>
+</svg><b>Soutiens mon album !</b><span>Un petit don sur PayPal</span></a>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</div>
+</body>
+</html>
