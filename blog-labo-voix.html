@@ -42,6 +42,16 @@ canvas{display:block;width:100%;height:auto}
 .ask textarea{width:100%;min-height:54px;font:inherit;font-size:14px;border-radius:8px;border:1px solid var(--line);background:#0b0a1c;color:var(--ink);padding:8px;margin:6px 0}
 #answer{white-space:pre-wrap;font-size:14.5px;margin-top:8px}
 .note{font-size:12px;color:var(--muted);margin-top:14px}
+.fl{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.fl h2{font:400 22px/1.1 var(--display);margin:0 0 4px}
+.zones{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.zones button[aria-pressed="true"]{background:var(--gold);color:#111;border-color:var(--gold);font-weight:700}
+.zones small{display:block;font-size:11px;opacity:.8;font-weight:400}
+.rng{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:10px}
+.rng input{width:160px;accent-color:var(--gold)}
+.steps{font-size:14px;margin:12px 0 0;padding-left:20px}.steps li{margin:3px 0}
+.tabs{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.tabs button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
 .warn{color:var(--warn)}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style>
@@ -49,19 +59,17 @@ canvas{display:block;width:100%;height:auto}
 <body>
 <div class="wrap">
   <h1>Labo voix</h1>
-  <p class="sub">Chante, regarde tes harmoniques et tes résonances, puis demande une analyse si tu veux. L'enregistrement reste sur ton appareil.</p>
+  <p class="sub">Chante, regarde tes harmoniques et tes résonances, puis écoute ta voix zone par zone. Rien ne quitte ton appareil.</p>
 
   <div class="bar">
     <button class="rec" id="bRec">● Enregistrer</button>
     <button id="bStop" disabled>■ Stop</button>
     <button id="bPlay" disabled>▶ Réécouter</button>
     <button id="bDl" disabled>⤓ Enregistrement (WAV)</button>
-    <button id="bCopy" disabled>Copier les mesures</button>
-    <label class="file">Ouvrir un fichier audio<input type="file" id="fIn" accept="audio/*"></label>
-    <span class="opt">Voix <select id="sexe"><option value="h">homme</option><option value="f">femme</option></select></span>
-    <span class="opt">Intention <select id="intent"><option value="mixp">mix de poitrine</option><option value="mixt">mix de tête</option><option value="tete">voix de tête</option><option value="belt">belt</option><option value="parle">voix parlée</option></select></span>
+    <label class="file">Ouvrir un modèle (fichier audio)<input type="file" id="fIn" accept="audio/*"></label>
+    <span class="tabs">Afficher <button type="button" id="tMe" aria-pressed="true">Ma prise</button><button type="button" id="tModel" aria-pressed="false" disabled>Modèle</button></span>
   </div>
-  <div id="status">Prêt. Maximum 15 secondes par prise : une voyelle tenue, une petite gamme ou une phrase.</div>
+  <div id="status">Prêt. Maximum 15 secondes par prise : une voyelle tenue, une petite gamme ou une phrase. Un modèle (un chanteur que tu veux imiter, ou ta meilleure prise) s'ouvre avec le bouton « Ouvrir un modèle ».</div>
 
   <div class="cv"><canvas id="cv" width="1000" height="360" aria-label="Spectrogramme"></canvas></div>
   <div class="legend">
@@ -73,17 +81,33 @@ canvas{display:block;width:100%;height:auto}
     <span>Fond : énergie du son, du sombre au jaune. Échelle des fréquences logarithmique.</span>
   </div>
 
-  <div id="segs" class="grid"></div>
+  <section class="fl" aria-labelledby="flh">
+    <h2 id="flh">Écoute filtrée</h2>
+    <p class="sub" style="margin:0">La voix suit ce que l'oreille sait entendre. Isole une zone du son, écoute-la seule, puis cherche-la dans ta propre voix. Au casque, c'est bien mieux.</p>
+    <div class="zones" role="group" aria-label="Zones du son">
+      <button type="button" data-lo="250" data-hi="1000">Sous la voyelle<small>250 – 1 000 Hz</small></button>
+      <button type="button" data-lo="800" data-hi="2500">Clarté de la voyelle<small>800 – 2 500 Hz</small></button>
+      <button type="button" data-lo="2500" data-hi="4000" aria-pressed="true">Twang<small>2 500 – 4 000 Hz</small></button>
+      <button type="button" data-lo="4000" data-hi="12000">Grain<small>au-delà de 4 000 Hz</small></button>
+      <button type="button" data-lo="0" data-hi="0">Tout le son<small>sans filtre</small></button>
+    </div>
+    <div class="rng"><label>De <input type="range" id="lo" min="80" max="8000" step="10" value="2500"></label><label>à <input type="range" id="hi" min="200" max="12000" step="10" value="4000"></label><output id="rOut">2 500 – 4 000 Hz</output></div>
+    <div class="bar">
+      <button class="p" id="fPlay" disabled>▶ Écouter la zone</button>
+      <button id="f3" disabled>▶ Trois fois</button>
+      <label class="opt"><input type="checkbox" id="fLoop"> en boucle</label>
+      <button id="fStop">■ Arrêter</button>
+      <span class="opt">Source <select id="fSrc"><option value="me">ma prise</option><option value="model">le modèle</option></select></span>
+    </div>
+    <ol class="steps">
+      <li>Ouvre un modèle : un chanteur dont tu aimes le son, ou ta meilleure prise d'un bon jour.</li>
+      <li>Choisis une zone et écoute-la seule, trois fois.</li>
+      <li>Chante avec elle trois fois dans une paille, puis trois fois sans.</li>
+      <li>Enregistre-toi, et écoute la même zone dans ta prise. Compare, puis recommence.</li>
+    </ol>
+  </section>
 
-  <div class="ask" id="askBox" hidden>
-    <b style="font-family:var(--display);font-weight:400;font-size:18px">Demander à Claude</b>
-    <div style="font-size:13px;color:var(--muted)">Envoie les mesures et l'image du spectrogramme (pas le son). Compte comme un message de ton forfait.</div>
-    <textarea id="ctx" placeholder="Facultatif : ce que tu cherchais, ce que tu as ressenti (« ça serre sur le sol », « je voulais un mix léger »…)"></textarea>
-    <button class="p" id="bAsk">Demander une analyse</button>
-    <div id="answer" aria-live="polite"></div>
-  </div>
-
-  <p class="note">Repères : l'estimation de R1 et R2 devient peu fiable quand la note dépasse environ 350 Hz (harmoniques trop espacés), elle est alors signalée. Les mesures dépendent aussi du micro et de la pièce. Les pistes proposées sont des hypothèses à vérifier à l'oreille.</p>
+  <p class="note">Repères : l'estimation de R1 et R2 devient peu fiable quand la note dépasse environ 350 Hz (harmoniques trop espacés), elle est alors signalée. Les mesures dépendent aussi du micro et de la pièce. La zone choisie s'affiche en doré sur le spectrogramme. Méthode d'écoute filtrée inspirée de VoiceScienceWorks (« Filtered Listening and Vocal Regions »).</p>
 </div>
 
 <script>
@@ -250,30 +274,9 @@ function summarize(A, seg){
     F1: Number.isFinite(F1) ? Math.round(F1) : null, F2: Number.isFinite(F2) ? Math.round(F2) : null, reliable: f0 < 350,
     ring: +median(fr.map(f => f.ring)).toFixed(1), vibRate: +vibRate.toFixed(1), vibExt: Math.round(vibExt), drift: Math.round(drift)};
 }
-/* pistes locales, dans la logique de la roue des voyelles */
-function hint(s){
-  const out = [], intent = $('intent').value;
-  if (s.F1 && s.reliable){
-    if (2 * s.f0 < s.F1 * 0.97) out.push(`H2 sous R1 : zone stable, la voyelle peut rester pure.`);
-    else if (s.f0 < s.F1 * 0.97){
-      out.push(intent === 'belt'
-        ? `H2 a rejoint ou dépassé R1 : pour garder un son poitriné, ouvre (voyelle plus ouverte ou bouche plus ouverte) pour que R1 reste sur H2.`
-        : `H2 a dépassé R1 : c'est le passage. Pour un mix léger, ferme la voyelle d'un cran ou referme un peu la bouche.`);
-    } else out.push(`H1 au-dessus de R1 : ouvre (voyelle ou bouche) pour que R1 suive la note.`);
-  } else if (!s.reliable) out.push(`Note aiguë : R1 n'est pas mesurable ici, fie-toi à l'harmonique le plus fort (H${s.strongest}).`);
-  const r1nearH1 = s.F1 && s.reliable && Math.abs(s.F1 - s.f0) / s.f0 < 0.4; // R1 sur H1 : H1 renforcé par la voyelle, pas par le souffle
-  if (s.ring > -18) out.push(`Beaucoup d'énergie entre 2 et 4 kHz : son brillant, du twang ou un bon « anneau ».`);
-  if (s.h1h2 != null && !r1nearH1){
-    if (s.h1h2 > 8) out.push(`H1 très au-dessus de H2 (${s.h1h2} dB) : son léger, peut-être soufflé.`);
-    else if (s.h1h2 < -8 && intent !== 'belt') out.push(`H2 domine nettement H1 : accolement fort, vérifie que ça ne serre pas.`);
-  }
-  if (s.drift > 40) out.push(`La note dérive de ${s.drift} cents : vérifie la justesse ou le soutien.`);
-  return out.join(' ');
-}
-
 /* ================== dessin ================== */
 const cv = $('cv'), g = cv.getContext('2d');
-const FMIN = 60, FMAX = 5000, W = cv.width, Hh = cv.height, AX = 34;
+const FMIN = 60, FMAX = 8000, W = cv.width, Hh = cv.height, AX = 34;
 const yOf = f => Hh - 18 - (Math.log(f / FMIN) / Math.log(FMAX / FMIN)) * (Hh - 26);
 function colour(v){ // v de 0 à 1 : sombre → violet → orange → jaune
   const s = [[0, 0, 6], [60, 20, 110], [180, 50, 120], [245, 130, 50], [252, 230, 120]];
@@ -283,7 +286,7 @@ function colour(v){ // v de 0 à 1 : sombre → violet → orange → jaune
 function axes(){
   g.fillStyle = '#000'; g.fillRect(0, 0, AX, Hh);
   g.font = '11px system-ui'; g.fillStyle = '#a8a4c8'; g.strokeStyle = 'rgba(255,255,255,.08)';
-  for (const f of [100, 200, 300, 500, 1000, 2000, 3000, 4000]){ const y = yOf(f); g.fillText(f >= 1000 ? f / 1000 + 'k' : f, 2, y + 4); g.beginPath(); g.moveTo(AX, y); g.lineTo(W, y); g.stroke(); }
+  for (const f of [100, 200, 300, 500, 1000, 2000, 3000, 4000, 6000, 8000]){ const y = yOf(f); g.fillText(f >= 1000 ? f / 1000 + 'k' : f, 2, y + 4); g.beginPath(); g.moveTo(AX, y); g.lineTo(W, y); g.stroke(); }
 }
 function drawAnalysis(A, segs){
   const n = A.frames.length, colW = (W - AX) / Math.max(n, 1), img = g.createImageData(1, Hh);
@@ -310,33 +313,17 @@ function drawAnalysis(A, segs){
   g.font = '700 12px system-ui';
   segs.forEach((s, j) => { const x = AX + (s.t0 / HOP) * colW; g.fillStyle = 'rgba(216,180,106,.95)'; g.fillRect(x, 0, 1, 14); g.fillText(`${j + 1}. ${s.note}`, x + 3, 12); });
   g.fillStyle = '#a8a4c8'; g.font = '11px system-ui'; g.fillText(`${A.dur.toFixed(1)} s`, W - 40, Hh - 4);
+  band();
 }
-function renderSegs(segs){
-  const box = $('segs'); box.innerHTML = '';
-  if (!segs.length){ box.innerHTML = '<p class="warn">Aucune note tenue détectée. Chante plus près du micro, au moins une demi-seconde par note.</p>'; return; }
-  const fem = $('sexe').value === 'f';
-  segs.forEach((s, j) => {
-    const v = s.F1 && s.F2 && s.reliable ? vowelOf(s.F1, s.F2, fem) : null;
-    const bars = s.Hrel.map((r, h) => r == null ? '' : `<span class="k${h + 1}" style="height:${Math.max(4, 100 + r * 2.5)}%"><b>H${h + 1}</b></span>`).join('');
-    const d = document.createElement('div'); d.className = 'seg';
-    d.innerHTML = `<h3>${j + 1}. ${esc(s.note)} <span style="font-size:14px;color:var(--muted)">${Math.round(s.f0)} Hz</span></h3>
-      <div class="meta">à ${s.t0.toFixed(1)} s · ${s.dur.toFixed(1)} s</div>
-      <div class="hb" aria-label="Force relative des harmoniques">${bars}</div>
-      <dl style="margin-top:18px">
-        <dt>Le plus fort</dt><dd>H${s.strongest}</dd>
-        <dt>H1 − H2</dt><dd>${s.h1h2 == null ? '–' : s.h1h2 + ' dB'}</dd>
-        <dt>R1 / R2</dt><dd>${s.reliable ? (s.F1 ? `${s.F1} / ${s.F2} Hz` : '–') : '<span class="warn">non fiable (note aiguë)</span>'}</dd>
-        <dt>Voyelle</dt><dd>${v ? '≈ [' + v + ']' : '–'}</dd>
-        <dt>Brillance</dt><dd>${s.ring} dB <span style="color:var(--muted)">(2–4 kHz)</span></dd>
-        <dt>Vibrato</dt><dd>${s.vibExt > 15 ? `${s.vibRate} Hz, ±${s.vibExt} cents` : 'peu ou pas'}</dd>
-      </dl>
-      <p class="hint">${esc(hint(s))}</p>`;
-    box.appendChild(d);
-  });
+function band(){
+  if (!zone.hi) return;
+  const y1 = yOf(Math.min(zone.hi, FMAX)), y0 = yOf(Math.max(zone.lo, FMIN));
+  g.fillStyle = 'rgba(0,0,0,.62)'; g.fillRect(AX, 0, W - AX, y1); g.fillRect(AX, y0, W - AX, Hh - y0);
+  g.fillStyle = 'rgba(216,180,106,.95)'; g.fillRect(AX, y1 - 1, W - AX, 2); g.fillRect(AX, y0 - 1, W - AX, 2);
 }
-
 /* ================== enregistrement ================== */
-let ac = null, stream = null, proc = null, src = null, chunks = [], recSR = 48000, liveRaf = 0, lastSig = null, lastA = null, lastSegs = [], t0 = 0, analyser = null;
+let ac = null, stream = null, proc = null, src = null, chunks = [], recSR = 48000, liveRaf = 0, t0 = 0, analyser = null;
+const slots = {me: null, model: null}; let cur = 'me', zone = {lo: 2500, hi: 4000}, playing = [];
 const MAXS = 15;
 async function startRec(){
   try {
@@ -353,7 +340,7 @@ async function startRec(){
   proc.onaudioprocess = e => { chunks.push(new Float32Array(e.inputBuffer.getChannelData(0))); if (chunks.length * 4096 / recSR > MAXS) stopRec(); };
   analyser = ac.createAnalyser(); analyser.fftSize = 8192; analyser.smoothingTimeConstant = 0;
   src.connect(analyser); src.connect(proc); const mute = ac.createGain(); mute.gain.value = 0; proc.connect(mute); mute.connect(ac.destination);
-  $('bRec').disabled = true; $('bStop').disabled = false; $('bPlay').disabled = true; $('askBox').hidden = true; $('segs').innerHTML = '';
+  $('bRec').disabled = true; $('bStop').disabled = false; $('bPlay').disabled = true; stopAll(); setTab('me');
   t0 = performance.now(); live(); status('Enregistrement… chante !');
 }
 function live(){
@@ -381,25 +368,31 @@ function stopRec(){
   stream.getTracks().forEach(t => t.stop()); proc = null; analyser = null;
   const len = chunks.reduce((s, c) => s + c.length, 0), sig = new Float32Array(len); let o = 0; for (const c of chunks){ sig.set(c, o); o += c.length; }
   $('bRec').disabled = false; $('bStop').disabled = true;
-  process(sig, recSR);
+  process(sig, recSR, 'me');
 }
-function process(sig, sr){
-  lastSig = {sig, sr}; $('bPlay').disabled = false; $('bDl').disabled = false;
+function process(sig, sr, slot){
   status('Analyse…');
   setTimeout(() => {
-    lastA = analyse(sig, sr); lastSegs = segments(lastA);
-    drawAnalysis(lastA, lastSegs); renderSegs(lastSegs);
-    $('askBox').hidden = !lastSegs.length; $('answer').textContent = ''; $('bCopy').disabled = !lastSegs.length;
-    status(`Analyse terminée : ${lastSegs.length} note${lastSegs.length > 1 ? 's' : ''} tenue${lastSegs.length > 1 ? 's' : ''} sur ${lastA.dur.toFixed(1)} s.`);
+    const A = analyse(sig, sr), segs = segments(A);
+    slots[slot] = {sig, sr, A, segs};
+    if (slot === 'model'){ $('tModel').disabled = false; $('fSrc').value = 'model'; } else $('fSrc').value = 'me';
+    setTab(slot); refresh();
+    status(`${slot === 'model' ? 'Modèle chargé' : 'Prise enregistrée'} : ${A.dur.toFixed(1)} s, ${segs.length} note${segs.length > 1 ? 's' : ''} tenue${segs.length > 1 ? 's' : ''}.`);
   }, 30);
 }
+function setTab(slot){ cur = slot; $('tMe').setAttribute('aria-pressed', slot === 'me'); $('tModel').setAttribute('aria-pressed', slot === 'model'); }
+function refresh(){
+  const S = slots[cur];
+  $('bPlay').disabled = !S; $('bDl').disabled = !slots.me;
+  $('fPlay').disabled = $('f3').disabled = !slots[$('fSrc').value];
+  if (S) drawAnalysis(S.A, S.segs); else { g.fillStyle = '#000'; g.fillRect(0, 0, W, Hh); axes(); band(); }
+}
+$('tMe').onclick = () => { setTab('me'); refresh(); };
+$('tModel').onclick = () => { setTab('model'); refresh(); };
+$('fSrc').onchange = refresh;
 $('bRec').onclick = startRec;
 $('bStop').onclick = stopRec;
-$('bPlay').onclick = () => {
-  if (!lastSig) return; ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume();
-  const b = ac.createBuffer(1, lastSig.sig.length, lastSig.sr); b.copyToChannel(lastSig.sig, 0);
-  const s = ac.createBufferSource(); s.buffer = b; s.connect(ac.destination); s.start();
-};
+$('bPlay').onclick = () => { const S = slots[cur]; if (S) play(S, {lo: 0, hi: 0}, 1, false); };
 $('fIn').onchange = async e => {
   const file = e.target.files[0]; if (!file) return;
   try {
@@ -407,12 +400,11 @@ $('fIn').onchange = async e => {
     const buf = await ac.decodeAudioData(await file.arrayBuffer());
     let sig = buf.getChannelData(0); const max = Math.min(sig.length, MAXS * buf.sampleRate);
     if (buf.length > max) status('Fichier coupé aux 15 premières secondes.');
-    process(new Float32Array(sig.subarray(0, max)), buf.sampleRate);
+    process(new Float32Array(sig.subarray(0, max)), buf.sampleRate, 'model');
   } catch (err) { status('Impossible de lire ce fichier audio.'); }
 };
-['sexe', 'intent'].forEach(id => $(id).onchange = () => { if (lastSegs.length) renderSegs(lastSegs); });
 
-/* ================== exporter : fichier WAV et mesures à coller dans Claude ================== */
+/* ================== exporter : fichier WAV ================== */
 function wav(sig, sr){
   const n = sig.length, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
   w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
@@ -421,54 +413,47 @@ function wav(sig, sr){
   return new Blob([b], {type: 'audio/wav'});
 }
 $('bDl').onclick = () => {
-  if (!lastSig) return;
+  const S = slots.me; if (!S) return;
   const a = document.createElement('a'), d = new Date();
-  a.href = URL.createObjectURL(wav(lastSig.sig, lastSig.sr));
+  a.href = URL.createObjectURL(wav(S.sig, S.sr));
   a.download = `labo-voix-${d.toISOString().slice(0, 16).replace(/[:T]/g, '-')}.wav`;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 };
-function measuresText(){
-  const fem = $('sexe').value === 'f';
-  return `Labo voix · voix ${fem ? 'femme' : 'homme'} · intention : ${$('intent').selectedOptions[0].text}` + ($('ctx').value.trim() ? ` · ${$('ctx').value.trim()}` : '') + '\n' +
-    lastSegs.map((s, j) => `${j + 1}. ${s.note} (${Math.round(s.f0)} Hz, ${s.dur.toFixed(1)} s) · harmoniques dB rel. ${s.Hrel.map(x => x == null ? '–' : x).join(' / ')} · plus fort H${s.strongest} · H1−H2 ${s.h1h2} dB · R1/R2 ${s.reliable ? s.F1 + '/' + s.F2 + ' Hz' : 'non fiable'}${s.reliable && s.F1 && s.F2 ? ' ≈ [' + vowelOf(s.F1, s.F2, fem) + ']' : ''} · brillance ${s.ring} dB · vibrato ${s.vibRate} Hz ±${s.vibExt} c · dérive ${s.drift} c`).join('\n');
+/* ================== écoute filtrée ================== */
+function stopAll(){ playing.forEach(n => { try { n.stop(); } catch (e) {} }); playing = []; }
+function play(S, z, times, loop){
+  ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); stopAll();
+  const b = ac.createBuffer(1, S.sig.length, S.sr); b.copyToChannel(S.sig, 0);
+  const nyq = ac.sampleRate / 2 - 100, gap = 0.7;
+  for (let k = 0; k < times; k++){
+    const s = ac.createBufferSource(); s.buffer = b; s.loop = loop;
+    let node = s;
+    if (z.hi){
+      for (const [type, f] of [['highpass', z.lo], ['highpass', z.lo], ['lowpass', z.hi], ['lowpass', z.hi]]){
+        const bq = ac.createBiquadFilter(); bq.type = type; bq.frequency.value = Math.min(Math.max(f, 20), nyq); bq.Q.value = 0.707; node.connect(bq); node = bq;
+      }
+      const gn = ac.createGain(); gn.gain.value = z.lo >= 2500 ? 4 : z.lo >= 800 ? 2 : 1.3; node.connect(gn); node = gn;
+    }
+    node.connect(ac.destination);
+    s.start(ac.currentTime + k * (b.duration + gap)); playing.push(s);
+  }
+  status(z.hi ? `Écoute de ${fmt(z.lo)} à ${fmt(z.hi)} Hz${times > 1 ? ', trois fois' : ''}${loop ? ', en boucle' : ''}.` : 'Écoute du son complet.');
 }
-$('bCopy').onclick = async () => {
-  try { await navigator.clipboard.writeText(measuresText()); status('Mesures copiées : colle-les dans ta conversation avec Claude (avec le fichier WAV si tu veux).'); }
-  catch (e) { status('Copie impossible ici : sélectionne le texte des cartes à la main.'); }
-};
-
-/* ================== demander à Claude ================== */
-let sample = null;
-if (window.claude && window.claude.use) window.claude.use('sample').then(s => { sample = s; }).catch(() => {});
-// Hors de Claude (sur le site), le bouton d'analyse devient : copier les mesures et envoyer le fichier dans la conversation
-setTimeout(() => { if (!sample){ $('bAsk').textContent = 'Copier les mesures pour Claude'; $('askBox').querySelector('div').textContent = 'Sur le site, je ne peux pas répondre dans la page : copie les mesures (et télécharge le fichier WAV), puis envoie-les-moi dans ta conversation avec Claude.'; } }, 1500);
-$('bAsk').onclick = async () => {
-  const ans = $('answer');
-  if (!sample){ $('bCopy').click(); ans.textContent = 'Mesures copiées. Colle-les dans ta conversation avec Claude, avec le fichier WAV (bouton « Enregistrement (WAV) ») pour une analyse complète.'; return; }
-  const fem = $('sexe').value === 'f', intent = $('intent').selectedOptions[0].text;
-  const data = lastSegs.map((s, j) => ({note: j + 1, nom: s.note, f0_Hz: Math.round(s.f0), duree_s: +s.dur.toFixed(2), harmoniques_dB_relatifs: s.Hrel, plus_fort: 'H' + s.strongest, H1_moins_H2_dB: s.h1h2,
-    R1_Hz: s.reliable ? s.F1 : null, R2_Hz: s.reliable ? s.F2 : null, voyelle_estimee: s.F1 && s.F2 && s.reliable ? vowelOf(s.F1, s.F2, fem) : null, R_fiable: s.reliable,
-    brillance_2_4kHz_dB: s.ring, vibrato_Hz: s.vibRate, vibrato_cents: s.vibExt, derive_cents: s.drift, piste_locale: hint(s)}));
-  const prompt = `Tu aides Roderick, coach vocal et chanteur (jazz, gospel, comédie musicale), à analyser SA propre voix chantée. Sa méthode : modification des voyelles selon le croisement des harmoniques et de R1 (H2 sous R1 = stable ; H2 au-dessus de R1 en restant sous H1 = passage, où l'on ferme d'un cran pour un mix léger ou l'on ouvre pour le belt ; H1 au-dessus de R1 = ouvrir), ouverture ou fermeture de la bouche comme second levier, twang (énergie vers 2 à 4 kHz), sources Kayes et Le Chanteur Moderne.
-Voix : ${fem ? 'femme' : 'homme'}. Intention : ${intent}. Ce qu'il dit : ${$('ctx').value.trim() || '(rien)'}.
-Mesures par note tenue (calculées dans le navigateur ; R1/R2 par LPC, non fiables au-dessus de 350 Hz ; harmoniques en dB relatifs au plus fort) :
-${JSON.stringify(data)}
-L'image jointe est le spectrogramme (fréquences en échelle logarithmique ; blanc = H1, orange = H2, vert = R1, bleu = R2).
-Réponds en français, en le tutoyant, sans titre, en 120 à 220 mots :
-1) ce que montre le spectre, note par note quand c'est utile (chiffres à l'appui) ;
-2) l'hypothèse la plus probable sur ce qui se passe ;
-3) un ou deux réglages concrets à essayer (voyelle, bouche, twang, souffle) ;
-4) une phrase sur la limite de la mesure si elle compte ici.
-Reste prudent : ce sont des pistes à vérifier à l'oreille, pas un diagnostic.`;
-  const opts = {onText: ({text}) => { ans.textContent = text; }, modelTier: 'default'};
-  try {
-    if (sample.limits && (await sample.limits()).images){ const blob = await new Promise(r => cv.toBlob(r, 'image/png')); if (blob) opts.images = [blob]; }
-  } catch (e) {}
-  $('bAsk').disabled = true; ans.textContent = 'Analyse en cours…';
-  try { const r = await sample(prompt, opts); ans.textContent = r.text; }
-  catch (e) { ans.textContent = e && e.code === 'rate_limited' ? 'Trop de demandes pour l\'instant, réessaie dans un moment.' : e && e.code === 'not_granted' ? 'Demande refusée : autorise la page à interroger Claude, puis réessaie.' : 'La demande n\'a pas abouti. Réessaie plus tard.'; }
-  finally { $('bAsk').disabled = false; }
-};
+const fmt = f => Math.round(f).toLocaleString('fr-BE');
+function setZone(lo, hi, btn){
+  zone = {lo, hi};
+  document.querySelectorAll('.zones button').forEach(b => b.setAttribute('aria-pressed', b === btn));
+  if (hi){ $('lo').value = lo; $('hi').value = Math.min(hi, 12000); $('rOut').textContent = `${fmt(lo)} – ${fmt(hi)} Hz`; } else $('rOut').textContent = 'son complet';
+  refresh();
+}
+document.querySelectorAll('.zones button').forEach(b => b.onclick = () => setZone(+b.dataset.lo, +b.dataset.hi, b));
+['lo', 'hi'].forEach(id => $(id).oninput = () => {
+  let lo = +$('lo').value, hi = +$('hi').value; if (hi <= lo + 50){ if (id === 'lo') hi = lo + 50; else lo = hi - 50; $('lo').value = lo; $('hi').value = hi; }
+  setZone(lo, hi, null);
+});
+$('fPlay').onclick = () => { const S = slots[$('fSrc').value]; if (S) play(S, zone, 1, $('fLoop').checked); };
+$('f3').onclick = () => { const S = slots[$('fSrc').value]; if (S) play(S, zone, 3, false); };
+$('fStop').onclick = () => { stopAll(); status('Arrêté.'); };
 g.fillStyle = '#000'; g.fillRect(0, 0, W, Hh); axes();
 }
 </script>

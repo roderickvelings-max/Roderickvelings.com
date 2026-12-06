@@ -418,9 +418,10 @@ figure.fig svg { max-width: 520px; margin-inline: auto; }
 .night .avis blockquote { color: var(--ink); }
 .night .avis figcaption { border-top-color: var(--line); color: var(--lapis); }
 
-.avalider { border: 1px dashed var(--gold); border-radius: 16px; padding: 4px 22px 8px; margin: 2.2em 0; }
-.avalider::before { content: "À valider · ajout du stage"; display: block; margin-top: 14px; font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--gold); }
-.avalider h2 { margin-top: 0.4em; }
+.avalider { border: 1px solid var(--gold); border-radius: 16px; padding: 18px 22px 10px; margin: 2.2em 0; background: rgba(255, 255, 255, .8); }
+.avalider { position: relative; }
+.avalider::after { content: ""; position: absolute; top: 14px; right: 16px; width: 64px; height: 28px; background: url("img/scarabee-loupe.svg") no-repeat center / contain; pointer-events: none; }
+.avalider h2 { margin-top: 0.2em; padding-right: 72px; }
 
 /* Schémas interactifs du larynx */
 .lx { --soft: #c4777a; --bonec: #e6dcc3; }
@@ -809,7 +810,6 @@ footer .wrap.foot-home > :first-child { margin-bottom: 6px; }
 .jazz .fig text.m { font-family: "Oswald", sans-serif; letter-spacing: .06em; }
 .jazz .fig .ctrl button { border-radius: 0; }
 .jazz .avalider { border-radius: 0; }
-.jazz .avalider::before { font-family: var(--f-display); letter-spacing: .18em; }
 
 /* Appel final et pied de page */
 .jazz .cta { background: #0d0d0d; border-top: 1px solid #1d1d1d; }
@@ -957,7 +957,6 @@ body:has(.jazz) { background: #050505; }
 .jazz main > section.sec:nth-of-type(even):not(.dates-sec) a, .jazz .post a { text-decoration-color: #9c7020; }
 .jazz main > section.sec:nth-of-type(even):not(.dates-sec) .mail, .jazz .post .mail { color: #8a6318; }
 .jazz main > section.sec:nth-of-type(even):not(.dates-sec) .avalider, .jazz .post .avalider { border-color: #9c7020; }
-.jazz main > section.sec:nth-of-type(even):not(.dates-sec) .avalider::before, .jazz .post .avalider::before { color: #9c7020; }
 /* Appel final : toujours sur l'indigo, pour bien finir chaque page */
 .jazz main > section.cta { background: var(--indigo) !important; }
 .jazz main > section.cta p { color: #d9d6ef; }
