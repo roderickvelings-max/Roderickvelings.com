@@ -48,6 +48,14 @@
 
 <style>
 @font-face{font-family:"Noto Music RV";src:url("/fonts/noto-music.woff2") format("woff2");font-display:swap}
+.tt-wrap{overflow-x:auto;margin:1.2em 0 1.8em;border:1px solid #d3d6e2;border-radius:12px;background:#fff;-webkit-overflow-scrolling:touch}
+.tt{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+.tt caption{text-align:left;padding:10px 12px 4px;font-size:13px;color:#4a4f6a}
+.tt th,.tt td{padding:7px 10px;border-top:1px solid #e6e7ee;text-align:left;white-space:nowrap}
+.tt thead th{font-size:12px;color:#4a4f6a;font-weight:600;border-top:0;background:#f6f4ee}
+.tt tbody th{position:sticky;left:0;background:#fff;font-weight:700;color:#151344}
+.tt tbody tr:nth-child(9) th,.tt tbody tr:nth-child(9) td{border-top:2px solid #d8b46a}
+.tt td.ch{font-variant-numeric:tabular-nums;color:#2c2f4a}
 .kg{background:#fff;border:1px solid #d3d6e2;border-radius:16px;padding:18px;margin:1.6em 0}
 .kg-tabs,.kg-opts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .kg button{font:inherit;font-size:14px;cursor:pointer;border:1px solid #c9cbd8;background:#fff;color:#151344;border-radius:8px;padding:8px 12px}
@@ -66,7 +74,20 @@
 .kg-sc{display:flex;justify-content:center;gap:18px;font-size:13px;color:#4a4f6a;margin-top:6px}
 .kg svg.staff{width:100%;max-width:300px;height:auto}
 .kg-ch svg.staff{max-width:200px}
-@media (max-width:520px){.kg-ch{grid-template-columns:1fr}}
+.kg-ch.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.kg-ch .full{grid-column:1/-1;text-align:center}
+.kg-gl{font-size:13px;color:#4a4f6a;margin:2px 0 6px}
+.kg-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.kg-grid.nums{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:6px}
+#gT{grid-template-columns:1fr 1fr}
+.kg-grid button{padding:9px 2px;font-size:15px;min-height:42px}
+.kg-grid button.ok{background:#1c8f63;color:#fff;border-color:#1c8f63}
+.kg-grid button.ko{background:#b3412e;color:#fff;border-color:#b3412e}
+.kg button.go{background:#d8b46a;border-color:#d8b46a;color:#111;font-weight:700;padding:10px 26px}
+.kg-q .sub{font-size:14px;color:#4a4f6a;text-align:center}
+#kgQt{color:#b3412e;font-weight:700}
+@media (max-width:620px){.kg-ch.two{grid-template-columns:1fr}}
+@media (max-width:520px){.kg-ch:not(.two){grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.kg *{transition:none!important}}
 </style>
 <p class="lede">Trois dièses à la clé : on est dans quelle tonalité ? Et pour chanter en mi♭ majeur, combien de bémols ? Deux astuces suffisent. Ensuite, on s'entraîne en jouant.</p>
@@ -112,6 +133,9 @@
   <li><strong>Lire une grille</strong> et savoir d'un coup d'œil où l'on est, avant même la première note.</li>
   <li><strong>Chanter en do mobile</strong> : une fois la tonique trouvée, on l'appelle « do » et toute la mélodie se lit pareil, quelle que soit la tonalité.</li>
 </ul>
+<h2>Le grand tableau</h2>
+<p>Tout au même endroit : l'armure, les altérations dans l'ordre où on les écrit, la tonalité majeure, sa relative mineure, et le II-V-I de chacune. Les lignes suivent le cycle des quintes : chaque dièse en plus fait monter d'une quinte, chaque bémol en plus fait descendre d'une quinte.</p>
+<div class="tt-wrap" id="tableau"><table class="tt"><caption>Les 15 tonalités en un coup d'œil</caption><thead><tr><th scope="col">Armure</th><th scope="col">Altérations, dans l'ordre</th><th scope="col">Majeur</th><th scope="col">Relative mineure</th><th scope="col">II-V-I majeur</th><th scope="col">II-V-I mineur</th></tr></thead><tbody><tr><th scope="row">rien</th><td>–</td><td><strong>Do majeur</strong></td><td><strong>la mineur</strong></td><td class="ch">Dm7 · G7 · Cmaj7</td><td class="ch">Bm7♭5 · E7 · Am6</td></tr><tr><th scope="row">1 ♯</th><td>fa♯</td><td><strong>Sol majeur</strong></td><td><strong>mi mineur</strong></td><td class="ch">Am7 · D7 · Gmaj7</td><td class="ch">F♯m7♭5 · B7 · Em6</td></tr><tr><th scope="row">2 ♯</th><td>fa♯, do♯</td><td><strong>Ré majeur</strong></td><td><strong>si mineur</strong></td><td class="ch">Em7 · A7 · Dmaj7</td><td class="ch">C♯m7♭5 · F♯7 · Bm6</td></tr><tr><th scope="row">3 ♯</th><td>fa♯, do♯, sol♯</td><td><strong>La majeur</strong></td><td><strong>fa♯ mineur</strong></td><td class="ch">Bm7 · E7 · Amaj7</td><td class="ch">G♯m7♭5 · C♯7 · F♯m6</td></tr><tr><th scope="row">4 ♯</th><td>fa♯, do♯, sol♯, ré♯</td><td><strong>Mi majeur</strong></td><td><strong>do♯ mineur</strong></td><td class="ch">F♯m7 · B7 · Emaj7</td><td class="ch">D♯m7♭5 · G♯7 · C♯m6</td></tr><tr><th scope="row">5 ♯</th><td>fa♯, do♯, sol♯, ré♯, la♯</td><td><strong>Si majeur</strong></td><td><strong>sol♯ mineur</strong></td><td class="ch">C♯m7 · F♯7 · Bmaj7</td><td class="ch">A♯m7♭5 · D♯7 · G♯m6</td></tr><tr><th scope="row">6 ♯</th><td>fa♯, do♯, sol♯, ré♯, la♯, mi♯</td><td><strong>Fa♯ majeur</strong></td><td><strong>ré♯ mineur</strong></td><td class="ch">G♯m7 · C♯7 · F♯maj7</td><td class="ch">E♯m7♭5 · A♯7 · D♯m6</td></tr><tr><th scope="row">7 ♯</th><td>fa♯, do♯, sol♯, ré♯, la♯, mi♯, si♯</td><td><strong>Do♯ majeur</strong></td><td><strong>la♯ mineur</strong></td><td class="ch">D♯m7 · G♯7 · C♯maj7</td><td class="ch">B♯m7♭5 · E♯7 · A♯m6</td></tr><tr><th scope="row">1 ♭</th><td>si♭</td><td><strong>Fa majeur</strong></td><td><strong>ré mineur</strong></td><td class="ch">Gm7 · C7 · Fmaj7</td><td class="ch">Em7♭5 · A7 · Dm6</td></tr><tr><th scope="row">2 ♭</th><td>si♭, mi♭</td><td><strong>Si♭ majeur</strong></td><td><strong>sol mineur</strong></td><td class="ch">Cm7 · F7 · B♭maj7</td><td class="ch">Am7♭5 · D7 · Gm6</td></tr><tr><th scope="row">3 ♭</th><td>si♭, mi♭, la♭</td><td><strong>Mi♭ majeur</strong></td><td><strong>do mineur</strong></td><td class="ch">Fm7 · B♭7 · E♭maj7</td><td class="ch">Dm7♭5 · G7 · Cm6</td></tr><tr><th scope="row">4 ♭</th><td>si♭, mi♭, la♭, ré♭</td><td><strong>La♭ majeur</strong></td><td><strong>fa mineur</strong></td><td class="ch">B♭m7 · E♭7 · A♭maj7</td><td class="ch">Gm7♭5 · C7 · Fm6</td></tr><tr><th scope="row">5 ♭</th><td>si♭, mi♭, la♭, ré♭, sol♭</td><td><strong>Ré♭ majeur</strong></td><td><strong>si♭ mineur</strong></td><td class="ch">E♭m7 · A♭7 · D♭maj7</td><td class="ch">Cm7♭5 · F7 · B♭m6</td></tr><tr><th scope="row">6 ♭</th><td>si♭, mi♭, la♭, ré♭, sol♭, do♭</td><td><strong>Sol♭ majeur</strong></td><td><strong>mi♭ mineur</strong></td><td class="ch">A♭m7 · D♭7 · G♭maj7</td><td class="ch">Fm7♭5 · B♭7 · E♭m6</td></tr><tr><th scope="row">7 ♭</th><td>si♭, mi♭, la♭, ré♭, sol♭, do♭, fa♭</td><td><strong>Do♭ majeur</strong></td><td><strong>la♭ mineur</strong></td><td class="ch">D♭m7 · G♭7 · C♭maj7</td><td class="ch">B♭m7♭5 · E♭7 · A♭m6</td></tr></tbody></table></div>
 <h2>À toi de jouer</h2>
 <div class="kg" id="kg">
   <div class="kg-tabs" role="group" aria-label="Jeu">
@@ -119,14 +143,16 @@
     <button type="button" data-g="t" aria-pressed="false">Tonalité → armure</button>
   </div>
   <div class="kg-opts">
-    <span>Clé</span><button type="button" data-clef="g" aria-pressed="true">de sol</button><button type="button" data-clef="f" aria-pressed="false">de fa</button>
-    <span style="margin-left:10px">Tonalités</span><button type="button" data-mode="maj" aria-pressed="true">majeures</button><button type="button" data-mode="min" aria-pressed="false">mineures</button><button type="button" data-mode="mix" aria-pressed="false">les deux</button>
+    <span>Niveau</span><button type="button" data-lvl="1" aria-pressed="false">1 · quatre choix</button><button type="button" data-lvl="2" aria-pressed="true">2 · sans filet</button><button type="button" data-lvl="3" aria-pressed="false">3 · contre la montre</button>
+  </div>
+  <div class="kg-opts">
+    <span>Clé</span><button type="button" data-clef="g" aria-pressed="true">de sol</button><button type="button" data-clef="f" aria-pressed="false">de fa</button><button type="button" data-clef="x" aria-pressed="false">au hasard</button>
     <span style="margin-left:10px"></span><button type="button" id="kgRush" aria-pressed="false">Chrono 60 s</button>
   </div>
   <div class="kg-q" id="kgQ" aria-live="polite"></div>
   <div class="kg-ch" id="kgCh"></div>
   <div class="kg-fb" id="kgFb" aria-live="polite"></div>
-  <div class="kg-sc"><span>Score <b id="kgS">0</b></span><span>Série <b id="kgSt">0</b></span><span>Record <b id="kgB">0</b></span><span id="kgT"></span></div>
+  <div class="kg-sc"><span>Score <b id="kgS">0</b></span><span>Série <b id="kgSt">0</b></span><span>Record <b id="kgB">0</b></span><span id="kgT"></span><span id="kgQt"></span></div>
 </div>
 <script>
 (function(){
@@ -134,10 +160,13 @@ var SH=['fa♯','do♯','sol♯','ré♯','la♯','mi♯','si♯'], FL=['si♭',
 var K=[{n:0,t:'',M:'Do',m:'la'}];
 [['Sol','mi'],['Ré','si'],['La','fa♯'],['Mi','do♯'],['Si','sol♯'],['Fa♯','ré♯'],['Do♯','la♯']].forEach(function(p,i){K.push({n:i+1,t:'s',M:p[0],m:p[1]})});
 [['Fa','ré'],['Si♭','sol'],['Mi♭','do'],['La♭','fa'],['Ré♭','si♭'],['Sol♭','mi♭'],['Do♭','la♭']].forEach(function(p,i){K.push({n:i+1,t:'f',M:p[0],m:p[1]})});
+// grilles en ordre chromatique (pas en ordre du cycle : il faut vraiment savoir)
+var MAJ=['Do','Do♯','Ré♭','Ré','Mi♭','Mi','Fa','Fa♯','Sol♭','Sol','La♭','La','Si♭','Si','Do♭'];
+var MIN=['do','do♯','ré','ré♯','mi♭','mi','fa','fa♯','sol','sol♯','la♭','la','la♯','si♭','si'];
 var POS={g:{s:['F5','C5','G5','D5','A4','E5','B4'],f:['B4','E5','A4','D5','G4','C5','F4'],top:38},f:{s:['F3','C3','G3','D3','A2','E3','B2'],f:['B2','E3','A2','D3','G2','C3','F2'],top:26}};
 var L='CDEFGAB';function d(n){return +n[1]*7+L.indexOf(n[0])}
-var st={g:'a',clef:'g',mode:'maj',score:0,streak:0,best:0,rush:false,t:0,timer:null,cur:null,lock:false};
-try{st.best=+localStorage.getItem('kg-best')||0}catch(e){}
+var st={g:'a',clef:'g',lvl:2,score:0,streak:0,best:0,rush:false,t:0,timer:null,qt:null,cur:null,lock:false,pick:{}};
+try{st.best=+localStorage.getItem('kg-best2')||0}catch(e){}
 var $=function(id){return document.getElementById(id)};
 function staff(k,clef,w){
   var x0=70,sp=14,top=24,h=6,ln='',acc='',P=POS[clef];
@@ -152,7 +181,8 @@ function staff(k,clef,w){
     :'<text x="10" y="'+(top+44)+'" font-family="\'Noto Music RV\',\'Noto Music\',\'Segoe UI Symbol\',\'Apple Symbols\',serif" font-size="50" fill="#151344">𝄢</text>';
   return '<svg class="staff" viewBox="0 0 '+w+' 96" role="img" aria-label="Armure : '+(k.n?k.n+(k.t==='s'?' dièse':' bémol')+(k.n>1?'s':''):'aucune altération')+'">'+ln+clefTxt+acc+'</svg>';
 }
-function nameOf(k,mm){return mm==='maj'?k.M+' majeur':mm==='min'?k.m+' mineur':k.M+' majeur / '+k.m+' mineur'}
+function both(k){return k.M+' majeur / '+k.m+' mineur'}
+function arm(k){return k.n?k.n+(k.t==='s'?' ♯':' ♭'):'rien à la clé'}
 function tip(k){
   var s;
   if(!k.n)s='Rien à la clé : Do majeur.';
@@ -163,46 +193,95 @@ function tip(k){
 }
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+// niveau 1 : 4 choix, voisins sur le cycle et enharmoniques pour piéger
 function others(k){
-  var near=K.filter(function(x){return x!==k&&(Math.abs(x.n-k.n)<=1||(x.n===k.n))});
+  var near=K.filter(function(x){return x!==k&&Math.abs(x.n-k.n)<=1});
   var out=shuffle(near).slice(0,3);
   while(out.length<3){var x=pick(K);if(x!==k&&out.indexOf(x)<0)out.push(x)}
   return shuffle(out.concat([k]));
 }
+function grid(id,list,label){
+  return '<div class="kg-gl">'+label+'</div><div class="kg-grid" id="'+id+'">'+list.map(function(n){return '<button type="button" data-v="'+n+'">'+n+'</button>'}).join('')+'</div>';
+}
+function clef(){return st.clef==='x'?pick(['g','f']):st.clef}
+function qtimer(){
+  clearInterval(st.qt);$('kgQt').textContent='';
+  if(st.lvl<3)return;
+  var t=st.g==='a'?8:12;$('kgQt').textContent=t+' s';
+  st.qt=setInterval(function(){t--;$('kgQt').textContent=t>0?t+' s':'';if(t<=0){clearInterval(st.qt);if(!st.lock)finish(false,'Trop tard ! ')}},1000);
+}
 function next(){
-  st.lock=false;$('kgFb').textContent='';
-  var k=pick(K),mm=st.mode==='mix'?(st.g==='a'?'mix':pick(['maj','min'])):st.mode;
-  var opts=others(k),ch=$('kgCh');st.cur={k:k,mm:mm,opts:opts};
-  if(st.g==='a'){
-    $('kgQ').innerHTML=staff(k,st.clef,300)+'<div class="ask">Quelle tonalité ?</div>';
-    ch.className='kg-ch';
-    ch.innerHTML=opts.map(function(o,i){return '<button type="button" data-i="'+i+'">'+nameOf(o,mm)+'</button>'}).join('');
+  st.lock=false;st.pick={};$('kgFb').textContent='';
+  var k=pick(K),c=clef(),ch=$('kgCh');st.cur={k:k};
+  if(st.lvl===1){
+    var opts=others(k);st.cur.opts=opts;
+    if(st.g==='a'){
+      $('kgQ').innerHTML=staff(k,c,300)+'<div class="ask">Majeur et relatif mineur ?</div>';
+      ch.className='kg-ch';ch.innerHTML=opts.map(function(o,i){return '<button type="button" data-i="'+i+'">'+both(o)+'</button>'}).join('');
+    }else{
+      $('kgQ').innerHTML='<div class="ask">'+both(k)+'</div><div class="sub">Quelle armure ?</div>';
+      ch.className='kg-ch staffs';ch.innerHTML=opts.map(function(o,i){return '<button type="button" data-i="'+i+'">'+staff(o,c,200)+'</button>'}).join('');
+    }
+    ch.querySelectorAll('button').forEach(function(b){b.onclick=function(){if(st.lock)return;var ok=opts[+b.dataset.i]===k;b.classList.add(ok?'ok':'ko');if(!ok)ch.querySelectorAll('button')[opts.indexOf(k)].classList.add('ok');finish(ok,'')}});
+  }else if(st.g==='a'){
+    $('kgQ').innerHTML=staff(k,c,300)+'<div class="ask">Donne la tonalité majeure et la mineure</div>';
+    ch.className='kg-ch two';ch.innerHTML='<div>'+grid('gM',MAJ,'Majeur')+'</div><div>'+grid('gm',MIN,'Mineur')+'</div>';
+    bindGrid('gM','M');bindGrid('gm','m');
   }else{
-    $('kgQ').innerHTML='<div class="ask">'+nameOf(k,mm)+'</div><div style="font-size:14px;color:#4a4f6a">Quelle armure ?</div>';
-    ch.className='kg-ch staffs';
-    ch.innerHTML=opts.map(function(o,i){return '<button type="button" data-i="'+i+'">'+staff(o,st.clef,200)+'</button>'}).join('');
+    var mm=pick(['M','m']);st.cur.ask=mm;
+    $('kgQ').innerHTML='<div class="ask">'+(mm==='M'?k.M+' majeur':k.m+' mineur')+'</div><div class="sub">Construis l\'armure et donne la relative '+(mm==='M'?'mineure':'majeure')+'</div><div id="kgPrev"></div>';
+    var nb='<div class="kg-gl">Altérations</div><div class="kg-grid nums" id="gN">'+[0,1,2,3,4,5,6,7].map(function(n){return '<button type="button" data-v="'+n+'">'+n+'</button>'}).join('')+'</div>'
+      +'<div class="kg-grid nums" id="gT"><button type="button" data-v="s">♯ dièses</button><button type="button" data-v="f">♭ bémols</button></div>';
+    ch.className='kg-ch two';ch.innerHTML='<div>'+nb+'</div><div>'+(mm==='M'?grid('gm',MIN,'Relative mineure'):grid('gM',MAJ,'Relative majeure'))+'</div><div class="full"><button type="button" class="go" id="kgGo">Valider</button></div>';
+    bindGrid('gN','n');bindGrid('gT','t');bindGrid(mm==='M'?'gm':'gM',mm==='M'?'m':'M');
+    $('kgGo').onclick=check;st.cur.c=c;preview();
   }
-  ch.querySelectorAll('button').forEach(function(b){b.onclick=function(){answer(b,opts[+b.dataset.i])}});
+  qtimer();
 }
-function answer(b,o){
-  if(st.lock)return;st.lock=true;
-  var ok=o===st.cur.k;
-  b.classList.add(ok?'ok':'ko');
-  if(!ok){var bs=$('kgCh').querySelectorAll('button');bs[st.cur.opts.indexOf(st.cur.k)].classList.add('ok');}
-  if(ok){st.score++;st.streak++;if(st.streak>st.best){st.best=st.streak;try{localStorage.setItem('kg-best',st.best)}catch(e){}}}else st.streak=0;
+function bindGrid(id,key){
+  $(id).querySelectorAll('button').forEach(function(b){b.onclick=function(){
+    if(st.lock)return;
+    $(id).querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    st.pick[key]=b.dataset.v;
+    if(st.g==='a'&&st.lvl>1){if(st.pick.M&&st.pick.m)check()}else preview();
+  }});
+}
+function preview(){
+  var p=$('kgPrev');if(!p)return;var n=+(st.pick.n||0),t=st.pick.t||'s';
+  p.innerHTML=staff({n:n,t:n?t:''},st.cur.c,300);
+}
+function mark(id,v,good){var g=$(id);if(!g)return;g.querySelectorAll('button').forEach(function(b){if(b.dataset.v===good)b.classList.add('ok');else if(b.dataset.v===v)b.classList.add('ko')})}
+function check(){
+  if(st.lock)return;var k=st.cur.k,p=st.pick,ok;
+  if(st.g==='a'){
+    ok=p.M===k.M&&p.m===k.m;mark('gM',p.M,k.M);mark('gm',p.m,k.m);
+  }else{
+    if(p.n===undefined){$('kgFb').textContent='Choisis d\'abord un nombre d\'altérations.';return}
+    var armOk=+p.n===k.n&&(k.n===0||p.t===k.t);
+    var rel=st.cur.ask==='M'?'m':'M',relOk=p[rel]===k[rel];
+    if(k.n&&!p.t){$('kgFb').textContent='Dièses ou bémols ?';return}
+    if(!p[rel]){$('kgFb').textContent='Il manque la relative.';return}
+    ok=armOk&&relOk;mark('gN',p.n,String(k.n));if(k.n)mark('gT',p.t,k.t);mark(rel==='m'?'gm':'gM',p[rel],k[rel]);
+  }
+  finish(ok,'');
+}
+function finish(ok,pre){
+  st.lock=true;clearInterval(st.qt);$('kgQt').textContent='';
+  var k=st.cur.k;
+  if(ok){st.score++;st.streak++;if(st.streak>st.best){st.best=st.streak;try{localStorage.setItem('kg-best2',st.best)}catch(e){}}}else st.streak=0;
   $('kgS').textContent=st.score;$('kgSt').textContent=st.streak;$('kgB').textContent=st.best;
-  $('kgFb').textContent=(ok?'Juste ! ':'C\'était '+nameOf(st.cur.k,st.cur.mm)+'. ')+tip(st.cur.k);
-  setTimeout(next,ok?(st.rush?600:1600):(st.rush?1400:3200));
+  $('kgFb').textContent=pre+(ok?'Juste ! ':'C\'était '+both(k)+', '+arm(k)+'. ')+tip(k);
+  setTimeout(next,ok?(st.rush?700:1800):(st.rush?1800:4000));
 }
-function grp(sel,key){document.querySelectorAll('#kg ['+sel+']').forEach(function(b){b.onclick=function(){document.querySelectorAll('#kg ['+sel+']').forEach(function(x){x.setAttribute('aria-pressed',x===b)});st[key]=b.getAttribute(sel);reset()}})}
+function grp(sel,key,num){document.querySelectorAll('#kg ['+sel+']').forEach(function(b){b.onclick=function(){document.querySelectorAll('#kg ['+sel+']').forEach(function(x){x.setAttribute('aria-pressed',x===b)});st[key]=num?+b.getAttribute(sel):b.getAttribute(sel);reset()}})}
 function reset(){st.score=0;st.streak=0;$('kgS').textContent=0;$('kgSt').textContent=0;next()}
-grp('data-g','g');grp('data-clef','clef');grp('data-mode','mode');
+grp('data-g','g');grp('data-clef','clef');grp('data-lvl','lvl',true);
 $('kgB').textContent=st.best;
 $('kgRush').onclick=function(){
   if(st.rush){clearInterval(st.timer);st.rush=false;this.setAttribute('aria-pressed',false);$('kgT').textContent='';return}
   st.rush=true;this.setAttribute('aria-pressed',true);st.t=60;reset();
   var self=this;$('kgT').textContent='60 s';
-  st.timer=setInterval(function(){st.t--;$('kgT').textContent=st.t+' s';if(st.t<=0){clearInterval(st.timer);st.rush=false;self.setAttribute('aria-pressed',false);st.lock=true;$('kgFb').textContent='Temps écoulé : '+st.score+' bonne'+(st.score>1?'s':'')+' réponse'+(st.score>1?'s':'')+' en 60 secondes.';$('kgT').textContent=''}},1000);
+  st.timer=setInterval(function(){st.t--;$('kgT').textContent=st.t+' s';if(st.t<=0){clearInterval(st.timer);clearInterval(st.qt);st.rush=false;self.setAttribute('aria-pressed',false);st.lock=true;$('kgFb').textContent='Temps écoulé : '+st.score+' bonne'+(st.score>1?'s':'')+' réponse'+(st.score>1?'s':'')+' en 60 secondes.';$('kgT').textContent=''}},1000);
 };
 // cycle des quintes
 var MA=['Do','Sol','Ré','La','Mi','Si','Fa♯/Sol♭','Ré♭','La♭','Mi♭','Si♭','Fa'],MI=['la','mi','si','fa♯','do♯','sol♯','ré♯/mi♭','si♭','fa','do','sol','ré'],AC=['','1♯','2♯','3♯','4♯','5♯','6♯/6♭','5♭','4♭','3♭','2♭','1♭'],g='';
@@ -216,9 +295,9 @@ next();
 </script>
 
     <section class="avalider">
-<h2>Ce que j'ai retenu du stage Le Chanteur Moderne</h2><p>Allan Wright défend le do mobile de Kodály : la tonique s'appelle toujours « do », et la mineure « la ». C'est accessible à tous, alors que le do fixe est très dur sans oreille absolue. Trouver la tonalité à partir de l'armure, c'est justement savoir où poser son « do ».</p><ul><li><strong>Le piano est « convenablement faux ».</strong> Un mi n'a pas la même place selon sa fonction : la sensible se chante un peu plus haut, la tierce un peu plus bas. La tonalité dit qui est qui.</li><li><strong>Comprendre l'harmonie au clavier, par les degrés</strong>, plus que lire des partitions : c'est ce qui sert le plus à un chanteur.</li></ul>
+<p>Allan Wright défend le do mobile de Kodály : la tonique s'appelle toujours « do », et la mineure « la ». C'est accessible à tous, alors que le do fixe est très dur sans oreille absolue. Trouver la tonalité à partir de l'armure, c'est justement savoir où poser son « do ».</p><ul><li><strong>Le piano est « convenablement faux ».</strong> Un mi n'a pas la même place selon sa fonction : la sensible se chante un peu plus haut, la tierce un peu plus bas. La tonalité dit qui est qui.</li><li><strong>Comprendre l'harmonie au clavier, par les degrés</strong>, plus que lire des partitions : c'est ce qui sert le plus à un chanteur.</li></ul>
 </section>
-    <div class="sources"><h2>Sources et lectures</h2><ul><li>Claude Abromont et Eugène de Montalembert, <em>Guide de la théorie de la musique</em>, Fayard, 2001.</li><li>Adolphe Danhauser, <em>Théorie de la musique</em>, Lemoine, 1872 (rééd. 1994).</li><li>Exercices de reconnaissance d'armures de musictheory.net, qui ont inspiré le jeu.</li><li>Allan Wright, fondateur de la technique Chanteur Moderne.</li></ul></div>
+    <div class="sources"><h2>Sources et lectures</h2><ul><li>Claude Abromont et Eugène de Montalembert, <em>Guide de la théorie de la musique</em>, Fayard, 2001.</li><li>Adolphe Danhauser, <em>Théorie de la musique</em>, Lemoine, 1872 (rééd. 1994).</li><li>Exercices de reconnaissance d'armures de musictheory.net, qui ont inspiré le jeu.</li><li>Allan Wright, stage Le Chanteur Moderne (cinq jours) : notes de Roderick Vélings.</li></ul></div>
     <p class="mt"><a class="more" href="/blog-arcade-des-modes">Article suivant : Jongler avec les modes →</a></p>
   </div>
 </article>

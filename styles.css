@@ -422,6 +422,8 @@ figure.fig svg { max-width: 520px; margin-inline: auto; }
 .avalider { position: relative; }
 .avalider::after { content: ""; position: absolute; top: 10px; right: 14px; width: 66px; height: 58px; background: url("img/scarabee-loupe.svg") no-repeat center / contain; pointer-events: none; }
 .avalider h2 { margin-top: 0.2em; padding-right: 72px; }
+.avalider > :first-child { padding-right: 72px; margin-top: .3em; }
+.avalider { min-height: 84px; }
 
 /* Schémas interactifs du larynx */
 .lx { --soft: #c4777a; --bonec: #e6dcc3; }
