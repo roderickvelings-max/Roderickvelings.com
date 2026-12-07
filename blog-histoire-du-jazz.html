@@ -582,7 +582,8 @@ const plusBlock=id=>{const v=(VISAGES[id]||[]).filter(x=>PHOTOS[x[1]]&&PLUS.has(
 const CHPHOTO={
  decor:[{plus:true,src:'/img/jazz/basie-jam-howard-theater.jpg',cap:'Jam session au Howard Theater, Washington : Count Basie au piano, Ray Bauduc à la batterie, Herschel Evans au ténor et Bob Haggart à la contrebasse (vers 1941 selon la bibliothèque).',url:'https://www.loc.gov/collections/jazz-photography-of-william-p-gottlieb/'},
   {plus:true,src:'/img/jazz/nat-king-cole-trio-zanzibar.jpg',cap:'Le trio de Nat King Cole au Zanzibar, New York, juillet 1946 : Wesley Prince à la contrebasse, Oscar Moore à la guitare, Nat King Cole au piano. La formule du trio : piano, guitare, contrebasse.',url:'https://www.loc.gov/collections/jazz-photography-of-william-p-gottlieb/'}],
- birddiz:{src:'/img/jazz/dizzy-big-band-downbeat.jpg',cap:'Le big band de Dizzy Gillespie au Downbeat, New York, entre 1946 et 1948, avec John Lewis, Cecil Payne, Miles Davis et Ray Brown.',url:'https://www.loc.gov/item/2023868685/'}
+ birddiz:[{src:'/img/jazz/dizzy-big-band-downbeat.jpg',cap:'Le big band de Dizzy Gillespie au Downbeat, New York, entre 1946 et 1948, avec John Lewis, Cecil Payne, Miles Davis et Ray Brown.',url:'https://www.loc.gov/item/2023868685/'},
+  {plus:true,src:'/img/jazz/dave-lambert-groupe-vocal.jpg',cap:'Un groupe vocal en séance, New York, janvier 1947 : Dave Lambert, Jerry Duane, Wayne Howard, Jerry Packer et Margaret Dale. Dave Lambert est un pionnier du chant bop ; il fondera plus tard le trio Lambert, Hendricks & Ross.',url:'https://www.loc.gov/collections/jazz-photography-of-william-p-gottlieb/'}]
 };
 const chFig=p=>`<figure class="chp"><img src="${p.src}" alt="${esc(p.cap)}" loading="lazy"><figcaption>${esc(p.cap)} <a href="${p.url}" target="_blank" rel="noopener">Photo : William P. Gottlieb, Library of Congress (domaine public)</a></figcaption></figure>`;
 const chPhoto=id=>[].concat(CHPHOTO[id]||[]).filter(p=>!p.plus).map(chFig).join('');
