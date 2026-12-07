@@ -262,6 +262,13 @@ section.dk[style]{background:transparent!important}
 .face .badge .med{width:36px;height:36px}
 .pp .cred{display:block;margin-top:10px;font-size:12px;line-height:1.35;color:var(--ink3);text-decoration:none}
 .pp .cred:hover{text-decoration:underline}
+.vis{grid-auto-columns:180px}
+.vi{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;border-top:5px solid var(--ch)}
+.vi img{width:100%;height:180px;object-fit:cover;object-position:50% 25%;display:block;filter:contrast(1.05)}
+.vi figcaption{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px}
+.vi b{font:400 17px var(--display);color:var(--ind)}
+.vi span{font-size:14px;color:var(--ink2);line-height:1.35}
+.vi .cred{font-size:11px;color:var(--ink3);text-decoration:none;margin-top:6px;line-height:1.3}
 </style>
 </head>
 <body>
@@ -515,10 +522,23 @@ const GOTT='https://www.loc.gov/collections/jazz-photography-of-william-p-gottli
 const PHOTOS={
  'Charlie Parker':{src:'/img/jazz/charlie-parker.jpg',cap:'New York, 1947'},
  'Dizzy Gillespie':{src:'/img/jazz/dizzy-gillespie.jpg',cap:'New York, vers 1947'},
- 'Thelonious Monk':{src:'/img/jazz/thelonious-monk.jpg',cap:'New York, 1947'}
+ 'Thelonious Monk':{src:'/img/jazz/thelonious-monk.jpg',cap:'New York, 1947'},
+ 'Art Tatum':{src:'/img/jazz/art-tatum.jpg',cap:'années 1940'}
 };
 const credit=p=>`<a class="cred" href="${GOTT}" target="_blank" rel="noopener">Photo : ${p.cap} · William P. Gottlieb, Library of Congress (domaine public)</a>`;
 const face=(name,id)=>{const p=PHOTOS[name];if(!p)return medal(name,id);return `<span class="face"><img src="${p.src}" alt="${esc(name)}, ${esc(p.cap)}" loading="lazy" width="96" height="96">${MED[name]?`<span class="badge">${medal(name,id)}</span>`:''}</span>`;};
+/* Les visages : tous les musiciens cités, par chapitre (une photo dès qu'on en a une libre de droits) */
+const VISAGES={
+ decor:[['1A','Lester Young','ténor · le modèle de Parker'],['1B','Art Tatum','piano · la virtuosité absolue'],['1C','Coleman Hawkins','ténor · ouvre la porte aux boppers'],['1D','Billie Holiday','chant'],['1E','Teddy Wilson','piano'],['1F','Fats Waller','piano, chant'],['1G','Benny Goodman','clarinette, chef'],['1H','Glenn Miller','trombone, chef'],['1I','John Kirby','contrebasse, chef']],
+ lieux:[['2A','Teddy Hill','gérant du Minton\'s'],['2B','Henry Minton','patron du Minton\'s'],['2C','John Hammond','producteur'],['2D','Jerry Newman','enregistre les jams'],['2E','Cootie Williams','trompette, chef'],['2F','Joe Guy','trompette'],['2G','Earl Hines','piano, chef'],['2H','Billy Eckstine','chant, chef'],['2I','Sarah Vaughan','chant'],['2J','Art Blakey','batterie']],
+ musique:[['3A','Max Roach','batterie'],['3B','Curley Russell','contrebasse']],
+ birddiz:[['4A','Miles Davis','trompette'],['4B','Chano Pozo','congas'],['4C','Mario Bauza','trompette, arrangeur']],
+ monk:[['5A','Charlie Rouse','ténor'],['5B','John Coltrane','ténor'],['5C','Sonny Rollins','ténor'],['5D','Randy Weston','piano'],['5E','Hall Overton','arrangeur']],
+ seconde:[['6B','Fats Navarro','trompette'],['6C','Leo Parker','baryton'],['6D','Cecil Payne','baryton']],
+ cool:[['7A','Gil Evans','arrangeur'],['7B','Gerry Mulligan','baryton, arrangeur'],['7C','Lee Konitz','alto'],['7D','Lennie Tristano','piano'],['7E','Warne Marsh','ténor']]
+};
+const visRow=id=>{const v=(VISAGES[id]||[]).filter(x=>PHOTOS[x[1]]);if(!v.length)return '';
+ return `<section class="blk lt" style="padding-top:6px"><div class="wrap">${rowh('Les visages','r-vis')}<div class="rail vis" id="r-vis">${v.map(([c,n,r])=>{const p=PHOTOS[n];return `<figure class="vi"><img src="${p.src}" alt="${esc(n)}, ${esc(p.cap)}" loading="lazy" width="180" height="180"><figcaption><b>${esc(n)}</b><span>${esc(r)}</span><a class="cred" href="${GOTT}" target="_blank" rel="noopener">${esc(p.cap)} · W. P. Gottlieb, Library of Congress</a></figcaption></figure>`}).join('')}</div></div></section>`;};
 function rowh(title,id){return `<div class="rowh"><h3>${title}</h3><div class="arr"><button class="nav" data-r="${id}" data-d="-1" aria-label="Précédent">‹</button><button class="nav" data-r="${id}" data-d="1" aria-label="Suivant">›</button></div></div>`;}
 const SPSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1ed760"/><path d="M6.5 9.2c3.8-1.1 8-.8 11.2 1M7.2 12.3c3.1-.9 6.5-.6 9.2.9M7.9 15.2c2.4-.6 4.9-.4 7 .7" fill="none" stroke="#0b0b0b" stroke-width="1.6" stroke-linecap="round"/></svg>';
 const lead=a=>a.replace(/ (Quartet|Trio|Sextet|Nonet|Orchestra)$| & his Orchestra$| \(solo\)$/,'');
@@ -547,6 +567,7 @@ function chapter(id){
  h+=`<section class="blk lt"><div class="wrap">${rowh("L'essentiel",'r-pts')}<div class="rail" id="r-pts">${pts.map(p=>`<div class="pt"><b>${esc(p[0])}${icons(p[0]+" "+p[1])}</b><span>${esc(p[1])}</span></div>`).join('')}</div></div></section>`;
  if(evs.length)h+=`<section class="blk lt" style="padding-top:6px"><div class="wrap">${rowh('Les dates','r-tl')}${tlRail(evs,'r-tl')}</div></section>`;
  if(pp.length)h+=`<section class="blk lt" style="padding-top:6px"><div class="wrap">${rowh('Qui','r-pp')}<div class="rail" id="r-pp">${pp.map(p=>`<div class="pp"><div class="pph">${face(p[0],id)}<div><b>${esc(p[0])}</b><small>${esc(p[1])}</small></div></div><ul>${p[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${PHOTOS[p[0]]?credit(PHOTOS[p[0]]):''}</div>`).join('')}</div></div></section>`;
+ h+=visRow(id);
  if(tr.length)h+=`<section class="blk dk"><div class="wrap">${rowh('À écouter','r-tr')}<a class="spot" href="https://open.spotify.com/playlist/0wQX8vZF5LlLGcoPt61CSx" target="_blank" rel="noopener">Toute la playlist sur Spotify</a><div class="rail" id="r-tr">${tr.map(trackCard).join('')}</div></div></section>`;
  h+=`<section class="blk lt"><div class="wrap"><div class="test" id="test"></div><div class="next">${i>0?`<button class="btn" id="prev">‹ ${esc(CHAPTERS[i-1][1])}</button>`:'<span></span>'}<button class="btn p" id="fin">${done.has(id)?'Suivant ›':"J'ai compris · suivant ›"}</button></div></div></section>`;
  $('main').innerHTML=h;
