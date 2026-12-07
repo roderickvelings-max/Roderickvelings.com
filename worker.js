@@ -80,6 +80,7 @@ export default {
       headers.set("Cache-Control", "no-cache");
       return new Response(res.body, { status: res.status, headers });
     }
+    if (url.pathname === "/blog-reglette-tonalites" || url.pathname === "/blog-reglette-tonalites.html") return Response.redirect(url.origin + "/blog-arcade-des-modes#reglette", 301);
     if (url.pathname === "/rouevoyelles" || url.pathname === "/rouevoyelles.html") return Response.redirect(url.origin + "/blog-roue-des-voyelles", 301);
     if (!isBlog(url.pathname)) return env.ASSETS.fetch(request);
     const token = await sha256(PASS_HASH + ":acces-blog-v2");  // changer le suffixe redemande le mot de passe à tout le monde
