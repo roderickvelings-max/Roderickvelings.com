@@ -560,7 +560,7 @@ const visRow=id=>{const v=(VISAGES[id]||[]).filter(x=>PHOTOS[x[1]]);if(!v.length
 /* Grandes photos de chapitre */
 const CHPHOTO={
  decor:[{src:'/img/jazz/basie-jam-howard-theater.jpg',cap:'Jam session au Howard Theater, Washington : Count Basie au piano, Ray Bauduc à la batterie, Herschel Evans au ténor et Bob Haggart à la contrebasse (vers 1941 selon la bibliothèque).',url:'https://www.loc.gov/collections/jazz-photography-of-william-p-gottlieb/'},
-  {src:'/img/jazz/nat-king-cole-trio-zanzibar.jpg',cap:'Le trio de Nat King Cole au Zanzibar, New York, juillet 1946 : Wesley Prince à la contrebasse, Oscar Moore à la guitare, Nat King Cole au piano. La formule piano, guitare, contrebasse, sans batterie.',url:'https://www.loc.gov/collections/jazz-photography-of-william-p-gottlieb/'}],
+  {src:'/img/jazz/nat-king-cole-trio-zanzibar.jpg',cap:'Le trio de Nat King Cole au Zanzibar, New York, juillet 1946 : Wesley Prince à la contrebasse, Oscar Moore à la guitare, Nat King Cole au piano. La formule du trio : piano, guitare, contrebasse.',url:'https://www.loc.gov/collections/jazz-photography-of-william-p-gottlieb/'}],
  birddiz:{src:'/img/jazz/dizzy-big-band-downbeat.jpg',cap:'Le big band de Dizzy Gillespie au Downbeat, New York, entre 1946 et 1948, avec John Lewis, Cecil Payne, Miles Davis et Ray Brown.',url:'https://www.loc.gov/item/2023868685/'}
 };
 const chPhoto=id=>{const L=[].concat(CHPHOTO[id]||[]);return L.map(p=>`<figure class="chp"><img src="${p.src}" alt="${esc(p.cap)}" loading="lazy"><figcaption>${esc(p.cap)} <a href="${p.url}" target="_blank" rel="noopener">Photo : William P. Gottlieb, Library of Congress (domaine public)</a></figcaption></figure>`).join('');};
