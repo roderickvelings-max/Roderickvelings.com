@@ -524,13 +524,14 @@ const PHOTOS={
  'Dizzy Gillespie':{src:'/img/jazz/dizzy-gillespie.jpg',cap:'New York, vers 1947'},
  'Thelonious Monk':{src:'/img/jazz/thelonious-monk.jpg',cap:'New York, 1947'},
  'Art Tatum':{src:'/img/jazz/art-tatum.jpg',cap:'années 1940'},
- 'Ella Fitzgerald':{src:'/img/jazz/ella-fitzgerald-dizzy.jpg',cap:'Downbeat, New York, sept. 1947'}
+ 'Ella Fitzgerald':{src:'/img/jazz/ella-fitzgerald-dizzy.jpg',cap:'Downbeat, New York, sept. 1947'},
+ 'Louis Armstrong':{src:'/img/jazz/louis-armstrong.jpg',cap:'New York, années 1940'}
 };
 const credit=p=>`<a class="cred" href="${GOTT}" target="_blank" rel="noopener">Photo : ${p.cap} · William P. Gottlieb, Library of Congress (domaine public)</a>`;
 const face=(name,id)=>{const p=PHOTOS[name];if(!p)return medal(name,id);return `<span class="face"><img src="${p.src}" alt="${esc(name)}, ${esc(p.cap)}" loading="lazy" width="96" height="96">${MED[name]?`<span class="badge">${medal(name,id)}</span>`:''}</span>`;};
 /* Les visages : tous les musiciens cités, par chapitre (une photo dès qu'on en a une libre de droits) */
 const VISAGES={
- decor:[['1A','Lester Young','ténor · le modèle de Parker'],['1B','Art Tatum','piano · la virtuosité absolue'],['1C','Coleman Hawkins','ténor · ouvre la porte aux boppers'],['1D','Billie Holiday','chant'],['1E','Teddy Wilson','piano'],['1F','Fats Waller','piano, chant'],['1G','Benny Goodman','clarinette, chef'],['1H','Glenn Miller','trombone, chef'],['1I','John Kirby','contrebasse, chef']],
+ decor:[['1A','Lester Young','ténor · le modèle de Parker'],['1B','Art Tatum','piano · la virtuosité absolue'],['1C','Coleman Hawkins','ténor · ouvre la porte aux boppers'],['1D','Billie Holiday','chant'],['1E','Teddy Wilson','piano'],['1F','Fats Waller','piano, chant'],['1G','Benny Goodman','clarinette, chef'],['1H','Glenn Miller','trombone, chef'],['1I','John Kirby','contrebasse, chef'],['1J','Louis Armstrong','trompette · la tradition face au bop']],
  lieux:[['2A','Teddy Hill','gérant du Minton\'s'],['2B','Henry Minton','patron du Minton\'s'],['2C','John Hammond','producteur'],['2D','Jerry Newman','enregistre les jams'],['2E','Cootie Williams','trompette, chef'],['2F','Joe Guy','trompette'],['2G','Earl Hines','piano, chef'],['2H','Billy Eckstine','chant, chef'],['2I','Sarah Vaughan','chant'],['2J','Art Blakey','batterie']],
  musique:[['3A','Max Roach','batterie'],['3B','Curley Russell','contrebasse']],
  birddiz:[['4D','Ella Fitzgerald','chant · le scat bop, ici avec Dizzy'],['4A','Miles Davis','trompette'],['4B','Chano Pozo','congas'],['4C','Mario Bauza','trompette, arrangeur']],
