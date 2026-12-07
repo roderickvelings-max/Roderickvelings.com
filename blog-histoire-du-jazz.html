@@ -552,13 +552,14 @@ const PHOTOS={
  'Lester Young':{src:'/img/jazz/lester-young.jpg',cap:'Famous Door, New York, septembre 1946'},
  'Buddy Clark':{src:'/img/jazz/buddy-clark.jpg',cap:'studio CBS, New York, entre 1946 et 1948'},
  'June Christy':{src:'/img/jazz/june-christy.jpg',cap:'avec Red Rodney, Club Troubadour, New York, septembre 1947'},
+ 'Doris Day':{src:'/img/jazz/doris-day.jpg',cap:'Aquarium, New York, juillet 1946'},
  'Nat King Cole':{src:'/img/jazz/nat-king-cole.jpg',cap:'New York, juin 1947'}
 };
 const credit=p=>`<a class="cred" href="${p.url||GOTT}" target="_blank" rel="noopener">Photo : ${p.cap} · William P. Gottlieb, Library of Congress (domaine public)</a>`;
 const face=(name,id)=>{const p=PHOTOS[name];if(!p)return medal(name,id);return `<span class="face"><img src="${p.src}" alt="${esc(name)}, ${esc(p.cap)}" loading="lazy" width="96" height="96">${MED[name]?`<span class="badge">${medal(name,id)}</span>`:''}</span>`;};
 /* Les visages : tous les musiciens cités, par chapitre (une photo dès qu'on en a une libre de droits) */
 const VISAGES={
- decor:[['1A','Lester Young','ténor · le modèle de Parker'],['1B','Art Tatum','piano · la virtuosité absolue'],['1C','Coleman Hawkins','ténor · ouvre la porte aux boppers'],['1D','Billie Holiday','chant'],['1E','Teddy Wilson','piano'],['1F','Fats Waller','piano, chant'],['1G','Benny Goodman','clarinette, chef'],['1H','Glenn Miller','trombone, chef'],['1I','John Kirby','contrebasse, chef'],['1J','Louis Armstrong','trompette · la tradition face au bop'],['1K','Nat King Cole','piano, chant · le trio piano, guitare, contrebasse'],['1L','Mildred Bailey','chant · une grande voix de l\'ère swing'],['1M','Benny Carter','alto, trompette, arrangeur · un maître de l\'ère swing'],['1N','Buddy Clark','chant · un crooner de la radio']],
+ decor:[['1A','Lester Young','ténor · le modèle de Parker'],['1B','Art Tatum','piano · la virtuosité absolue'],['1C','Coleman Hawkins','ténor · ouvre la porte aux boppers'],['1D','Billie Holiday','chant'],['1E','Teddy Wilson','piano'],['1F','Fats Waller','piano, chant'],['1G','Benny Goodman','clarinette, chef'],['1H','Glenn Miller','trombone, chef'],['1I','John Kirby','contrebasse, chef'],['1J','Louis Armstrong','trompette · la tradition face au bop'],['1K','Nat King Cole','piano, chant · le trio piano, guitare, contrebasse'],['1L','Mildred Bailey','chant · une grande voix de l\'ère swing'],['1M','Benny Carter','alto, trompette, arrangeur · un maître de l\'ère swing'],['1N','Buddy Clark','chant · un crooner de la radio'],['1O','Doris Day','chant · chanteuse de big band avant Hollywood']],
  lieux:[['2A','Teddy Hill','gérant du Minton\'s'],['2B','Henry Minton','patron du Minton\'s'],['2C','John Hammond','producteur'],['2D','Jerry Newman','enregistre les jams'],['2E','Cootie Williams','trompette, chef'],['2F','Joe Guy','trompette'],['2G','Earl Hines','piano, chef'],['2H','Billy Eckstine','chant, chef'],['2I','Sarah Vaughan','chant · la voix du bop, chez Hines puis Eckstine'],['2J','Art Blakey','batterie'],['2K','Cab Calloway','chant, chef · Dizzy passe par son orchestre'],['2L','Henry « Red » Allen','trompette · une vedette de l\'Onyx, sur la 52e Rue'],['2M','Roy Eldridge','trompette · le modèle de Dizzy, ici au Spotlite']],
  musique:[['3A','Max Roach','batterie'],['3B','Curley Russell','contrebasse']],
  birddiz:[['4D','Ella Fitzgerald','chant · le scat bop, ici avec Dizzy'],['4A','Miles Davis','trompette · le jeune trompettiste de Parker, puis le nonet'],['4B','Chano Pozo','congas'],['4C','Mario Bauza','trompette, arrangeur'],['4E','Erroll Garner','piano · joue avec Parker à Los Angeles en 1947']],
@@ -566,7 +567,7 @@ const VISAGES={
  seconde:[['6B','Fats Navarro','trompette'],['6C','Leo Parker','baryton'],['6D','Cecil Payne','baryton']],
  cool:[['7A','Gil Evans','arrangeur'],['7B','Gerry Mulligan','baryton, arrangeur'],['7C','Lee Konitz','alto'],['7D','Lennie Tristano','piano'],['7E','Warne Marsh','ténor'],['7F','June Christy','chant · la voix de l\'orchestre de Stan Kenton']]
 };
-const PLUS=new Set(['1J','1K','1L','1M','1N','2L','2M','4D','4E','7F']); /* hors programme : pas cités dans le cours */
+const PLUS=new Set(['1J','1K','1L','1M','1N','1O','2L','2M','4D','4E','7F']); /* hors programme : pas cités dans le cours */
 const visCard=([c,n,r])=>{const p=PHOTOS[n];return `<figure class="vi"><img src="${p.src}" alt="${esc(n)}, ${esc(p.cap)}" loading="lazy" width="180" height="180"><figcaption><b>${esc(n)}</b><span>${esc(r)}</span><a class="cred" href="${p.url||GOTT}" target="_blank" rel="noopener">${esc(p.cap)} · W. P. Gottlieb, Library of Congress</a></figcaption></figure>`};
 const visRow=id=>{const ess=(VISAGES[id]||[]).filter(x=>PHOTOS[x[1]]&&!PLUS.has(x[0]));
  if(!ess.length)return '';
