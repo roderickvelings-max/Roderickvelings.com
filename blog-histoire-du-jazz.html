@@ -532,7 +532,7 @@ const MED={
 };
 const medal=(name,id)=>MED[name]?`<svg class="med" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="color-mix(in srgb,${CHCOL[id]} 12%,#fff)" stroke="${CHCOL[id]}" stroke-width="3"/>${MED[name](CHCOL[id])}</svg>`:'';
 
-/* Photos libres de droits (collection Gottlieb, Library of Congress : domaine public) */
+/* Photos libres de droits : collection Gottlieb (Library of Congress, domaine public) ; autres sources libres via le champ by */
 const GOTT='https://www.loc.gov/collections/jazz-photography-of-william-p-gottlieb/';
 const PHOTOS={
  'Charlie Parker':{src:'/img/jazz/charlie-parker.jpg',cap:'Three Deuces, New York, août 1947',url:'https://www.loc.gov/item/2023868149/',anec:'Prise le soir de son retour sur la 52e Rue, après la Californie et Camarillo (légende de Down Beat, août 1947).'},
@@ -569,9 +569,10 @@ const PHOTOS={
  'Tadd Dameron':{src:'/img/jazz/tadd-dameron.jpg',cap:'New York, entre 1946 et 1948'},
  'Charlie Rouse':{src:'/img/jazz/charlie-rouse.jpg',cap:'avec Fats Navarro, New York, entre 1946 et 1948'},
  'Curley Russell':{src:'/img/jazz/curley-russell.jpg',cap:'à la contrebasse, Club 18, New York, nov. 1947'},
+ 'John Coltrane':{src:'/img/jazz/john-coltrane.jpg',cap:'à son arrivée aux Pays-Bas, octobre 1963',by:'Hugo van Gelderen / Anefo, Nationaal Archief (CC0)',url:'https://commons.wikimedia.org/wiki/File:John_Coltrane_1963.jpg'},
  'Nat King Cole':{src:'/img/jazz/nat-king-cole.jpg',cap:'New York, juin 1947'}
 };
-const credit=p=>`${p.anec?`<i class="anec">${esc(p.anec)}</i>`:''}<a class="cred" href="${p.url||GOTT}" target="_blank" rel="noopener">Photo : ${p.cap} · William P. Gottlieb, Library of Congress (domaine public)</a>`;
+const credit=p=>`${p.anec?`<i class="anec">${esc(p.anec)}</i>`:''}<a class="cred" href="${p.url||GOTT}" target="_blank" rel="noopener">Photo : ${p.cap} · ${p.by?esc(p.by):'William P. Gottlieb, Library of Congress (domaine public)'}</a>`;
 const face=(name,id)=>{const p=PHOTOS[name];if(!p)return medal(name,id);return `<span class="face"><img src="${p.src}" alt="${esc(name)}, ${esc(p.cap)}" loading="lazy" width="96" height="96">${MED[name]?`<span class="badge">${medal(name,id)}</span>`:''}</span>`;};
 /* Les visages : tous les musiciens cités, par chapitre (une photo dès qu'on en a une libre de droits) */
 const VISAGES={
@@ -579,12 +580,12 @@ const VISAGES={
  lieux:[['2A','Teddy Hill','gérant du Minton\'s'],['2B','Henry Minton','patron du Minton\'s'],['2C','John Hammond','producteur'],['2D','Jerry Newman','enregistre les jams'],['2E','Cootie Williams','trompette, chef · enregistre le premier thème de Monk et engage Bud Powell'],['2F','Joe Guy','trompette'],['2G','Earl Hines','piano, chef · son orchestre réunit Parker, Dizzy et Sarah Vaughan en 1943'],['2H','Billy Eckstine','chant, chef · son big band est le premier big band bop'],['2I','Sarah Vaughan','chant · la voix du bop, chez Hines puis Eckstine'],['2J','Art Blakey','batterie'],['2K','Cab Calloway','chant, chef · Dizzy passe par son orchestre'],['2L','Henry « Red » Allen','trompette · une vedette de l\'Onyx, sur la 52e Rue'],['2M','Roy Eldridge','trompette · le modèle de Dizzy, ici au Spotlite'],['2N','Ann Hathaway','chant · au Café Society, le club de Greenwich Village']],
  musique:[['3A','Max Roach','batterie · la grosse caisse qui souligne et relance (les « bombs »)'],['3B','Curley Russell','contrebasse · avec Parker, Bud Powell et Dameron']],
  birddiz:[['4D','Ella Fitzgerald','chant · le scat bop, ici avec Dizzy'],['4A','Miles Davis','trompette · le jeune trompettiste de Parker, puis le nonet'],['4B','Chano Pozo','congas'],['4C','Mario Bauza','trompette, arrangeur · le directeur musical de Machito'],['4E','Erroll Garner','piano · joue avec Parker à Los Angeles en 1947']],
- monk:[['5A','Charlie Rouse','ténor · le saxophoniste du quartet de Monk, d\'abord chez Dameron'],['5B','John Coltrane','ténor'],['5C','Sonny Rollins','ténor'],['5D','Randy Weston','piano'],['5E','Hall Overton','arrangeur']],
+ monk:[['5A','Charlie Rouse','ténor · le saxophoniste du quartet de Monk, d\'abord chez Dameron'],['5B','John Coltrane','ténor · avec Monk au Five Spot en 1957'],['5C','Sonny Rollins','ténor'],['5D','Randy Weston','piano'],['5E','Hall Overton','arrangeur']],
  seconde:[['6B','Fats Navarro','trompette · le partenaire de Dameron'],['6C','Leo Parker','baryton · le duo trombone–baryton avec J.J. Johnson'],['6D','Cecil Payne','baryton']],
  cool:[['7A','Gil Evans','arrangeur'],['7B','Gerry Mulligan','baryton, arrangeur'],['7C','Lee Konitz','alto'],['7D','Lennie Tristano','piano · le professeur, avec Lee Konitz et Warne Marsh'],['7E','Warne Marsh','ténor'],['7F','June Christy','chant · la voix de l\'orchestre de Stan Kenton']]
 };
 const PLUS=new Set(['1J','1K','1L','1M','1N','1O','2L','2M','2N','4D','4E','7F']); /* hors programme : pas cités dans le cours */
-const visCard=([c,n,r])=>{const p=PHOTOS[n];return `<figure class="vi"><img src="${p.src}" alt="${esc(n)}, ${esc(p.cap)}" loading="lazy" width="180" height="180"><figcaption><b>${esc(n)}</b><span>${esc(r)}</span>${p.anec?`<i class="anec">${esc(p.anec)}</i>`:''}<a class="cred" href="${p.url||GOTT}" target="_blank" rel="noopener">${esc(p.cap)} · W. P. Gottlieb, Library of Congress</a></figcaption></figure>`};
+const visCard=([c,n,r])=>{const p=PHOTOS[n];return `<figure class="vi"><img src="${p.src}" alt="${esc(n)}, ${esc(p.cap)}" loading="lazy" width="180" height="180"><figcaption><b>${esc(n)}</b><span>${esc(r)}</span>${p.anec?`<i class="anec">${esc(p.anec)}</i>`:''}<a class="cred" href="${p.url||GOTT}" target="_blank" rel="noopener">${esc(p.cap)} · ${p.by?esc(p.by):'W. P. Gottlieb, Library of Congress'}</a></figcaption></figure>`};
 const visRow=id=>{const ess=(VISAGES[id]||[]).filter(x=>PHOTOS[x[1]]&&!PLUS.has(x[0]));
  if(!ess.length)return '';
  return `<section class="blk lt" style="padding-top:6px"><div class="wrap">${rowh('Les visages : l\'essentiel','r-vis')}<div class="rail vis" id="r-vis">${ess.map(visCard).join('')}</div></div></section>`;};
@@ -602,7 +603,7 @@ const CHPHOTO={
   {src:'/img/jazz/machito-glen-island.jpg',cap:"Machito et ses Afro-Cubans au Glen Island Casino, New York, juillet 1947, avec la chanteuse Graciella Grillo et Mario Bauza, trompettiste et directeur musical de l'orchestre.",anec:"C'est Mario Bauza qui présente Chano Pozo à Dizzy Gillespie en 1947 : de cette rencontre naît Manteca.",url:'https://www.loc.gov/collections/jazz-photography-of-william-p-gottlieb/'},
   {plus:true,src:'/img/jazz/dave-lambert-groupe-vocal.jpg',cap:'Un groupe vocal en séance, New York, janvier 1947 : Dave Lambert, Jerry Duane, Wayne Howard, Jerry Packer et Margaret Dale. Dave Lambert est un pionnier du chant bop ; il fondera plus tard le trio Lambert, Hendricks & Ross.',url:'https://www.loc.gov/collections/jazz-photography-of-william-p-gottlieb/'}]
 };
-const chFig=p=>`<figure class="chp"><img src="${p.src}" alt="${esc(p.cap)}" loading="lazy"><figcaption>${esc(p.cap)}${p.anec?`<i class="anec">${esc(p.anec)}</i>`:''} <a href="${p.url}" target="_blank" rel="noopener">Photo : William P. Gottlieb, Library of Congress (domaine public)</a></figcaption></figure>`;
+const chFig=p=>`<figure class="chp"><img src="${p.src}" alt="${esc(p.cap)}" loading="lazy"><figcaption>${esc(p.cap)}${p.anec?`<i class="anec">${esc(p.anec)}</i>`:''} <a href="${p.url}" target="_blank" rel="noopener">Photo : ${p.by?esc(p.by):'Photo : William P. Gottlieb, Library of Congress (domaine public)'}</a></figcaption></figure>`;
 const chPhoto=id=>[].concat(CHPHOTO[id]||[]).filter(p=>!p.plus).map(chFig).join('');
 function rowh(title,id){return `<div class="rowh"><h3>${title}</h3><div class="arr"><button class="nav" data-r="${id}" data-d="-1" aria-label="Précédent">‹</button><button class="nav" data-r="${id}" data-d="1" aria-label="Suivant">›</button></div></div>`;}
 const SPSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1ed760"/><path d="M6.5 9.2c3.8-1.1 8-.8 11.2 1M7.2 12.3c3.1-.9 6.5-.6 9.2.9M7.9 15.2c2.4-.6 4.9-.4 7 .7" fill="none" stroke="#0b0b0b" stroke-width="1.6" stroke-linecap="round"/></svg>';
