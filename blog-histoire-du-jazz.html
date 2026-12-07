@@ -273,6 +273,15 @@ section.dk[style]{background:transparent!important}
 .chp img{width:100%;height:auto;max-height:540px;object-fit:cover;object-position:50% 30%;display:block;filter:contrast(1.04)}
 .chp figcaption{padding:10px 14px 12px;font-size:15px;color:var(--ink2);line-height:1.45}
 .chp figcaption a{display:block;font-size:12px;color:var(--ink3);text-decoration:none;margin-top:4px}
+.plus{background:#fff;border:1px dashed color-mix(in srgb,var(--ch) 55%,#fff);border-radius:12px;padding:14px 16px}
+.plus summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:2px}
+.plus summary::-webkit-details-marker{display:none}
+.plus summary b{font:400 19px var(--display);color:var(--ind)}
+.plus summary b::before{content:"+";display:inline-block;width:22px;height:22px;border-radius:50%;background:color-mix(in srgb,var(--ch) 15%,#fff);color:var(--ink);text-align:center;line-height:22px;margin-right:8px}
+.plus[open] summary b::before{content:"–"}
+.plus summary span{font-size:14px;color:var(--ink3)}
+.plus .rail{margin:12px -16px 0;padding-left:16px}
+.plus .chp{margin-top:14px}
 </style>
 </head>
 <body>
@@ -541,29 +550,38 @@ const PHOTOS={
  'Henry « Red » Allen':{src:'/img/jazz/henry-red-allen.jpg',cap:'Onyx, New York, mai 1946'},
  'Roy Eldridge':{src:'/img/jazz/roy-eldridge.jpg',cap:'Spotlite, New York, novembre 1946'},
  'Lester Young':{src:'/img/jazz/lester-young.jpg',cap:'Famous Door, New York, septembre 1946'},
+ 'Buddy Clark':{src:'/img/jazz/buddy-clark.jpg',cap:'studio CBS, New York, entre 1946 et 1948'},
+ 'June Christy':{src:'/img/jazz/june-christy.jpg',cap:'avec Red Rodney, Club Troubadour, New York, septembre 1947'},
  'Nat King Cole':{src:'/img/jazz/nat-king-cole.jpg',cap:'New York, juin 1947'}
 };
 const credit=p=>`<a class="cred" href="${p.url||GOTT}" target="_blank" rel="noopener">Photo : ${p.cap} · William P. Gottlieb, Library of Congress (domaine public)</a>`;
 const face=(name,id)=>{const p=PHOTOS[name];if(!p)return medal(name,id);return `<span class="face"><img src="${p.src}" alt="${esc(name)}, ${esc(p.cap)}" loading="lazy" width="96" height="96">${MED[name]?`<span class="badge">${medal(name,id)}</span>`:''}</span>`;};
 /* Les visages : tous les musiciens cités, par chapitre (une photo dès qu'on en a une libre de droits) */
 const VISAGES={
- decor:[['1A','Lester Young','ténor · le modèle de Parker'],['1B','Art Tatum','piano · la virtuosité absolue'],['1C','Coleman Hawkins','ténor · ouvre la porte aux boppers'],['1D','Billie Holiday','chant'],['1E','Teddy Wilson','piano'],['1F','Fats Waller','piano, chant'],['1G','Benny Goodman','clarinette, chef'],['1H','Glenn Miller','trombone, chef'],['1I','John Kirby','contrebasse, chef'],['1J','Louis Armstrong','trompette · la tradition face au bop'],['1K','Nat King Cole','piano, chant · le trio piano, guitare, contrebasse'],['1L','Mildred Bailey','chant · une grande voix de l\'ère swing'],['1M','Benny Carter','alto, trompette, arrangeur · un maître de l\'ère swing']],
+ decor:[['1A','Lester Young','ténor · le modèle de Parker'],['1B','Art Tatum','piano · la virtuosité absolue'],['1C','Coleman Hawkins','ténor · ouvre la porte aux boppers'],['1D','Billie Holiday','chant'],['1E','Teddy Wilson','piano'],['1F','Fats Waller','piano, chant'],['1G','Benny Goodman','clarinette, chef'],['1H','Glenn Miller','trombone, chef'],['1I','John Kirby','contrebasse, chef'],['1J','Louis Armstrong','trompette · la tradition face au bop'],['1K','Nat King Cole','piano, chant · le trio piano, guitare, contrebasse'],['1L','Mildred Bailey','chant · une grande voix de l\'ère swing'],['1M','Benny Carter','alto, trompette, arrangeur · un maître de l\'ère swing'],['1N','Buddy Clark','chant · un crooner de la radio']],
  lieux:[['2A','Teddy Hill','gérant du Minton\'s'],['2B','Henry Minton','patron du Minton\'s'],['2C','John Hammond','producteur'],['2D','Jerry Newman','enregistre les jams'],['2E','Cootie Williams','trompette, chef'],['2F','Joe Guy','trompette'],['2G','Earl Hines','piano, chef'],['2H','Billy Eckstine','chant, chef'],['2I','Sarah Vaughan','chant · la voix du bop, chez Hines puis Eckstine'],['2J','Art Blakey','batterie'],['2K','Cab Calloway','chant, chef · Dizzy passe par son orchestre'],['2L','Henry « Red » Allen','trompette · une vedette de l\'Onyx, sur la 52e Rue'],['2M','Roy Eldridge','trompette · le modèle de Dizzy, ici au Spotlite']],
  musique:[['3A','Max Roach','batterie'],['3B','Curley Russell','contrebasse']],
  birddiz:[['4D','Ella Fitzgerald','chant · le scat bop, ici avec Dizzy'],['4A','Miles Davis','trompette · le jeune trompettiste de Parker, puis le nonet'],['4B','Chano Pozo','congas'],['4C','Mario Bauza','trompette, arrangeur'],['4E','Erroll Garner','piano · joue avec Parker à Los Angeles en 1947']],
  monk:[['5A','Charlie Rouse','ténor'],['5B','John Coltrane','ténor'],['5C','Sonny Rollins','ténor'],['5D','Randy Weston','piano'],['5E','Hall Overton','arrangeur']],
  seconde:[['6B','Fats Navarro','trompette'],['6C','Leo Parker','baryton'],['6D','Cecil Payne','baryton']],
- cool:[['7A','Gil Evans','arrangeur'],['7B','Gerry Mulligan','baryton, arrangeur'],['7C','Lee Konitz','alto'],['7D','Lennie Tristano','piano'],['7E','Warne Marsh','ténor']]
+ cool:[['7A','Gil Evans','arrangeur'],['7B','Gerry Mulligan','baryton, arrangeur'],['7C','Lee Konitz','alto'],['7D','Lennie Tristano','piano'],['7E','Warne Marsh','ténor'],['7F','June Christy','chant · la voix de l\'orchestre de Stan Kenton']]
 };
-const visRow=id=>{const v=(VISAGES[id]||[]).filter(x=>PHOTOS[x[1]]);if(!v.length)return '';
- return `<section class="blk lt" style="padding-top:6px"><div class="wrap">${rowh('Les visages','r-vis')}<div class="rail vis" id="r-vis">${v.map(([c,n,r])=>{const p=PHOTOS[n];return `<figure class="vi"><img src="${p.src}" alt="${esc(n)}, ${esc(p.cap)}" loading="lazy" width="180" height="180"><figcaption><b>${esc(n)}</b><span>${esc(r)}</span><a class="cred" href="${p.url||GOTT}" target="_blank" rel="noopener">${esc(p.cap)} · W. P. Gottlieb, Library of Congress</a></figcaption></figure>`}).join('')}</div></div></section>`;};
+const PLUS=new Set(['1J','1K','1L','1M','1N','2L','2M','4D','4E','7F']); /* hors programme : pas cités dans le cours */
+const visCard=([c,n,r])=>{const p=PHOTOS[n];return `<figure class="vi"><img src="${p.src}" alt="${esc(n)}, ${esc(p.cap)}" loading="lazy" width="180" height="180"><figcaption><b>${esc(n)}</b><span>${esc(r)}</span><a class="cred" href="${p.url||GOTT}" target="_blank" rel="noopener">${esc(p.cap)} · W. P. Gottlieb, Library of Congress</a></figcaption></figure>`};
+const visRow=id=>{const ess=(VISAGES[id]||[]).filter(x=>PHOTOS[x[1]]&&!PLUS.has(x[0]));
+ if(!ess.length)return '';
+ return `<section class="blk lt" style="padding-top:6px"><div class="wrap">${rowh('Les visages : l\'essentiel','r-vis')}<div class="rail vis" id="r-vis">${ess.map(visCard).join('')}</div></div></section>`;};
+const plusBlock=id=>{const v=(VISAGES[id]||[]).filter(x=>PHOTOS[x[1]]&&PLUS.has(x[0]));const ph=[].concat(CHPHOTO[id]||[]).filter(p=>p.plus);
+ if(!v.length&&!ph.length)return '';
+ return `<section class="blk lt" style="padding-top:6px"><div class="wrap"><details class="plus"><summary><b>Tu veux en savoir plus ?</b><span>Hors programme : des musiciens et des photos qui ne sont pas dans le cours, pour le plaisir et le contexte.</span></summary>${v.length?`<div class="rail vis">${v.map(visCard).join('')}</div>`:''}${ph.map(chFig).join('')}</details></div></section>`;};
 /* Grandes photos de chapitre */
 const CHPHOTO={
- decor:[{src:'/img/jazz/basie-jam-howard-theater.jpg',cap:'Jam session au Howard Theater, Washington : Count Basie au piano, Ray Bauduc à la batterie, Herschel Evans au ténor et Bob Haggart à la contrebasse (vers 1941 selon la bibliothèque).',url:'https://www.loc.gov/collections/jazz-photography-of-william-p-gottlieb/'},
-  {src:'/img/jazz/nat-king-cole-trio-zanzibar.jpg',cap:'Le trio de Nat King Cole au Zanzibar, New York, juillet 1946 : Wesley Prince à la contrebasse, Oscar Moore à la guitare, Nat King Cole au piano. La formule du trio : piano, guitare, contrebasse.',url:'https://www.loc.gov/collections/jazz-photography-of-william-p-gottlieb/'}],
+ decor:[{plus:true,src:'/img/jazz/basie-jam-howard-theater.jpg',cap:'Jam session au Howard Theater, Washington : Count Basie au piano, Ray Bauduc à la batterie, Herschel Evans au ténor et Bob Haggart à la contrebasse (vers 1941 selon la bibliothèque).',url:'https://www.loc.gov/collections/jazz-photography-of-william-p-gottlieb/'},
+  {plus:true,src:'/img/jazz/nat-king-cole-trio-zanzibar.jpg',cap:'Le trio de Nat King Cole au Zanzibar, New York, juillet 1946 : Wesley Prince à la contrebasse, Oscar Moore à la guitare, Nat King Cole au piano. La formule du trio : piano, guitare, contrebasse.',url:'https://www.loc.gov/collections/jazz-photography-of-william-p-gottlieb/'}],
  birddiz:{src:'/img/jazz/dizzy-big-band-downbeat.jpg',cap:'Le big band de Dizzy Gillespie au Downbeat, New York, entre 1946 et 1948, avec John Lewis, Cecil Payne, Miles Davis et Ray Brown.',url:'https://www.loc.gov/item/2023868685/'}
 };
-const chPhoto=id=>{const L=[].concat(CHPHOTO[id]||[]);return L.map(p=>`<figure class="chp"><img src="${p.src}" alt="${esc(p.cap)}" loading="lazy"><figcaption>${esc(p.cap)} <a href="${p.url}" target="_blank" rel="noopener">Photo : William P. Gottlieb, Library of Congress (domaine public)</a></figcaption></figure>`).join('');};
+const chFig=p=>`<figure class="chp"><img src="${p.src}" alt="${esc(p.cap)}" loading="lazy"><figcaption>${esc(p.cap)} <a href="${p.url}" target="_blank" rel="noopener">Photo : William P. Gottlieb, Library of Congress (domaine public)</a></figcaption></figure>`;
+const chPhoto=id=>[].concat(CHPHOTO[id]||[]).filter(p=>!p.plus).map(chFig).join('');
 function rowh(title,id){return `<div class="rowh"><h3>${title}</h3><div class="arr"><button class="nav" data-r="${id}" data-d="-1" aria-label="Précédent">‹</button><button class="nav" data-r="${id}" data-d="1" aria-label="Suivant">›</button></div></div>`;}
 const SPSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1ed760"/><path d="M6.5 9.2c3.8-1.1 8-.8 11.2 1M7.2 12.3c3.1-.9 6.5-.6 9.2.9M7.9 15.2c2.4-.6 4.9-.4 7 .7" fill="none" stroke="#0b0b0b" stroke-width="1.6" stroke-linecap="round"/></svg>';
 const lead=a=>a.replace(/ (Quartet|Trio|Sextet|Nonet|Orchestra)$| & his Orchestra$| \(solo\)$/,'');
@@ -593,7 +611,8 @@ function chapter(id){
  if(evs.length)h+=`<section class="blk lt" style="padding-top:6px"><div class="wrap">${rowh('Les dates','r-tl')}${tlRail(evs,'r-tl')}</div></section>`;
  if(pp.length)h+=`<section class="blk lt" style="padding-top:6px"><div class="wrap">${rowh('Qui','r-pp')}<div class="rail" id="r-pp">${pp.map(p=>`<div class="pp"><div class="pph">${face(p[0],id)}<div><b>${esc(p[0])}</b><small>${esc(p[1])}</small></div></div><ul>${p[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${PHOTOS[p[0]]?credit(PHOTOS[p[0]]):''}</div>`).join('')}</div></div></section>`;
  h+=visRow(id);
- if(CHPHOTO[id])h+=`<section class="blk lt" style="padding-top:6px"><div class="wrap">${chPhoto(id)}</div></section>`;
+ {const cp=chPhoto(id);if(cp)h+=`<section class="blk lt" style="padding-top:6px"><div class="wrap">${cp}</div></section>`;}
+ h+=plusBlock(id);
  if(tr.length)h+=`<section class="blk dk"><div class="wrap">${rowh('À écouter','r-tr')}<a class="spot" href="https://open.spotify.com/playlist/0wQX8vZF5LlLGcoPt61CSx" target="_blank" rel="noopener">Toute la playlist sur Spotify</a><div class="rail" id="r-tr">${tr.map(trackCard).join('')}</div></div></section>`;
  h+=`<section class="blk lt"><div class="wrap"><div class="test" id="test"></div><div class="next">${i>0?`<button class="btn" id="prev">‹ ${esc(CHAPTERS[i-1][1])}</button>`:'<span></span>'}<button class="btn p" id="fin">${done.has(id)?'Suivant ›':"J'ai compris · suivant ›"}</button></div></div></section>`;
  $('main').innerHTML=h;
