@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /partitions-jazz
 
 Sitemap: https://roderickvelings.com/sitemap.xml
-Disallow: /partitions-jazz
