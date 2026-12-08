@@ -1065,3 +1065,15 @@ body[data-blog-tab="voix"] .doors, body[data-blog-tab="musique"] .doors, body[da
 .lib[data-tab="tout"] .lib-rows { display: none; }
 .lib[data-tab="tout"] .lib-toc { display: block; }
 .lib[data-tab="voix"] .part-h, .lib[data-tab="musique"] .part-h, .lib[data-tab="voix"] .toc-part-h, .lib[data-tab="musique"] .toc-part-h { display: none; }
+
+/* Tons chauds à la place du bleu-gris (déc. 2026) : sections claires ivoire, bandeau des trois portes et avis en beige */
+.jazz main > section.sec:nth-of-type(even):not(.dates-sec), .jazz .post, .jazz.home main > section.dates-sec { background: #f7f2e8 !important; --line: #e3d7bf; }
+.jazz main > section.sec .avis-band .avis-set figure.card.avis { background: #efe4cf !important; border-color: #c9a35a !important; }
+.jazz main > section.jz-band { background: #efe4cf !important; border-block: 1px solid #d9c59a; }
+.jz-band .jz-door { border-top-color: #b08a3e; }
+.jz-band .jz-door h3 { color: #1f1a10; }
+.jz-band .jz-door p { color: #4a3f2c; }
+.jz-band .jz-door .go { color: #7a5612; border-color: #b08a3e; }
+.jz-band .jz-door .go.primary { background: #c9a35a; color: #111; border-color: #c9a35a; }
+.jz-band .jz-door:hover h3 { color: #7a5612; }
+.jz-band .jz-door:hover .go { background: #c9a35a; color: #111; }
