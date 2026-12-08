@@ -69,10 +69,52 @@ async function louisNotes(request, env, url) {
   return json(data);
 }
 
+
+// Partitions du cours d'histoire du jazz : page cachée et ses images, mot de passe à part (« Jazz »).
+const JAZZ_HASH = "c301f75ab52fa076c827231e613bbc976e26b2c1f7ddd01a319b2832b8ecdf9a";
+const JAZZ_COOKIE = "jazz_acces";
+function isJazz(path) {
+  return path === "/partitions-jazz" || path === "/partitions-jazz/" || path === "/partitions-jazz.html" || path.startsWith("/partitions-jazz/");
+}
+function jazzLogin(error) {
+  const msg = error ? '<p class="err">Ce n\'est pas le bon mot de passe. Réessaie.</p>' : "";
+  const html = `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Partitions réservées · Roderick Vélings</title><link rel="icon" href="/favicon.svg">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1b1a22;color:#f7f2e8;font:19px/1.55 Karla,system-ui,sans-serif}
+main{width:min(92vw,520px);box-sizing:border-box;background:#f7f2e8;color:#1b1a22;border-radius:20px;padding:clamp(28px,6vw,48px)}
+h1{margin:0 0 12px;font:500 2rem/1.15 Georgia,serif}p{margin:0 0 24px;color:#4a4652}
+label{display:block;font-weight:700;margin-bottom:8px}input{width:100%;box-sizing:border-box;padding:15px 16px;border:1px solid #cdbf9f;border-radius:12px;font:inherit}
+button{margin-top:18px;width:100%;padding:15px;border:0;border-radius:999px;background:#8a6a1c;color:#fff;font:700 1.1rem Karla,system-ui,sans-serif;cursor:pointer}
+.err{color:#b4553a;font-weight:700}a{color:#7a5a12}</style></head>
+<body><main><h1>Partitions réservées</h1><p>Les partitions du cours d'histoire du jazz sont protégées. Entre le mot de passe.</p>${msg}
+<form method="post"><label for="mdp">Mot de passe</label><input id="mdp" name="motdepasse" type="password" autocomplete="current-password" required autofocus>
+<button type="submit">Entrer</button></form><p style="margin:18px 0 0;font-size:.9rem"><a href="/blog-histoire-du-jazz">Retour à l'histoire du jazz</a></p></main></body></html>`;
+  return new Response(html, { status: 401, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" } });
+}
+async function jazzGate(request, env, url) {
+  const token = await sha256(JAZZ_HASH + ":acces-jazz-v1");
+  if (request.method === "POST") {
+    const form = await request.formData();
+    const pass = String(form.get("motdepasse") || "").trim().toLowerCase();
+    if ((await sha256(pass)) === JAZZ_HASH) {
+      return new Response(null, { status: 303, headers: { Location: url.pathname, "Set-Cookie": `${JAZZ_COOKIE}=${token}; Path=/; Max-Age=7776000; HttpOnly; Secure; SameSite=Lax` } });
+    }
+    return jazzLogin(true);
+  }
+  const cookies = (request.headers.get("Cookie") || "").split(/;\s*/);
+  if (!cookies.includes(`${JAZZ_COOKIE}=${token}`)) return jazzLogin(false);
+  const res = await env.ASSETS.fetch(request);
+  const headers = new Headers(res.headers);
+  headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+  headers.set("Cache-Control", "private, no-store");
+  return new Response(res.body, { status: res.status, headers });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === LOUIS_API) return louisNotes(request, env, url);
+    if (isJazz(url.pathname)) return jazzGate(request, env, url);
     if (LOUIS_PAGE.has(url.pathname)) {
       const res = await env.ASSETS.fetch(request);
       const headers = new Headers(res.headers);
