@@ -1077,3 +1077,18 @@ body[data-blog-tab="voix"] .doors, body[data-blog-tab="musique"] .doors, body[da
 .jz-band .jz-door .go.primary { background: #c9a35a; color: #111; border-color: #c9a35a; }
 .jz-band .jz-door:hover h3 { color: #7a5612; }
 .jz-band .jz-door:hover .go { background: #c9a35a; color: #111; }
+/* Bandeaux du bas : plus d'indigo, beige et or */
+.jazz main > section.cta { background: #efe4cf !important; border-top: 1px solid #d9c59a; }
+.jazz main > section.cta .stars { display: none; }
+.jazz main > section.cta, .jazz main > section.cta h2, .jazz main > section.cta p { color: #1f1a10; }
+.jazz main > section.cta .eyebrow { color: #7a5612; }
+.jazz main > section.cta .mail, .jazz main > section.cta .muted { color: #5a4c33; }
+.jazz main > section.cta a:not(.btn) { color: #7a5612; }
+.jazz main > section.cta .btn.primary { background: #c9a35a; border-color: #c9a35a; color: #111; }
+.jazz main > section.cta .btn:not(.primary) { color: #1f1a10; border-color: #b08a3e; }
+.jazz main > section.bloom-band { background: #efe4cf !important; color: #1f1a10; }
+.jazz main > section.bloom-band h2, .jazz main > section.bloom-band h3 { color: #1f1a10; }
+.jazz main > section.bloom-band p { color: #4a3f2c; }
+.jazz main > section.bloom-band .muted { color: #5a4c33; }
+.jazz main > section.bloom-band .eyebrow { color: #7a5612; }
+.jazz .ig-card { background: #0c0c0c; border: 1.5px solid #d8b46a; }
