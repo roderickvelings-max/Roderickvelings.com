@@ -8,8 +8,8 @@ async function sha256(text) {
 }
 
 // Pages du blog libres, sans mot de passe : la liste des articles (visible par les moteurs de recherche)
-// et le carnet d'histoire du jazz, partageable. Les articles restent protégés.
-const BLOG_PUBLIC = new Set(["/blog", "/blog/", "/blog.html", "/blog-histoire-du-jazz", "/blog-histoire-du-jazz/", "/blog-histoire-du-jazz.html"]);
+// et toute la partie Musique (histoire du jazz, modes, cycle des quintes, tonalités). Les articles sur la voix restent protégés.
+const BLOG_PUBLIC = new Set(["/blog", "/blog/", "/blog.html", "/blog-histoire-du-jazz", "/blog-histoire-du-jazz/", "/blog-histoire-du-jazz.html", "/blog-arcade-des-modes", "/blog-arcade-des-modes/", "/blog-arcade-des-modes.html", "/blog-cycle-des-quintes", "/blog-cycle-des-quintes/", "/blog-cycle-des-quintes.html", "/blog-tonalites", "/blog-tonalites/", "/blog-tonalites.html"]);
 
 function isBlog(path) {
   if (BLOG_PUBLIC.has(path)) return false;
