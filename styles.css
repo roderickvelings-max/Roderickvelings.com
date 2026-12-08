@@ -1092,3 +1092,8 @@ body[data-blog-tab="voix"] .doors, body[data-blog-tab="musique"] .doors, body[da
 .jazz main > section.bloom-band .muted { color: #5a4c33; }
 .jazz main > section.bloom-band .eyebrow { color: #7a5612; }
 .jazz .ig-card { background: #0c0c0c; border: 1.5px solid #d8b46a; }
+.jazz main > section.bloom-band .card { background: #0c0c0c !important; border: 1.5px solid #d8b46a !important; border-radius: 0; }
+.jazz main > section.bloom-band .card h3 { color: #fff; }
+.jazz main > section.bloom-band .card p { color: #cfcfcf; }
+.jazz main > section.bloom-band .card .tag { color: #d8b46a; }
+.jazz main > section.sec:nth-of-type(even):not(.dates-sec) .btn:not(.primary), .jazz main > section.sec:nth-of-type(even):not(.dates-sec) a.more { color: #7a5612; border-color: #b08a3e; }
