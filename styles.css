@@ -966,7 +966,7 @@ body:has(.jazz) { background: #050505; }
 .jazz main > section.cta { background: var(--indigo) !important; }
 .jazz main > section.cta p { color: #d9d6ef; }
 /* Avis : cases noires cerclées d'or, sur n'importe quel fond */
-.jazz main > section.sec .avis-band .avis-set figure.card.avis { background: var(--indigo) !important; border: 1.5px solid #d8b46a !important; border-radius: 0; }
+.jazz main > section.sec .avis-band .avis-set figure.card.avis { background: #0c0c0c !important; border: 1.5px solid #d8b46a !important; border-radius: 0; }
 .jazz .avis-set .card.avis blockquote { color: #f2f2f2 !important; }
 .jazz .avis-set .card.avis figcaption { color: #d8b46a !important; }
 /* Dates : cases noires cerclées d'or, comme les avis, sur les fonds clairs */
