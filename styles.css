@@ -966,9 +966,9 @@ body:has(.jazz) { background: #050505; }
 .jazz main > section.cta { background: var(--indigo) !important; }
 .jazz main > section.cta p { color: #d9d6ef; }
 /* Avis : cases noires cerclées d'or, sur n'importe quel fond */
-.jazz main > section.sec .avis-band .avis-set figure.card.avis { background: #0c0c0c !important; border: 1.5px solid #d8b46a !important; border-radius: 0; }
-.jazz .avis-set .card.avis blockquote { color: #f2f2f2 !important; }
-.jazz .avis-set .card.avis figcaption { color: #d8b46a !important; }
+.jazz main > section.sec .avis-band .avis-set figure.card.avis { background: #f4ecdc !important; border: 1.5px solid #c9a35a !important; border-radius: 0; }
+.jazz .avis-set .card.avis blockquote { color: #2a2213 !important; }
+.jazz .avis-set .card.avis figcaption { color: #8a621a !important; }
 /* Dates : cases noires cerclées d'or, comme les avis, sur les fonds clairs */
 .jazz main > section.sec:nth-of-type(even):not(.dates-sec) .gigs { border-top: 0; display: grid; gap: 12px; }
 .jazz main > section.sec:nth-of-type(even):not(.dates-sec) .gig { background: #0b0b0b; border: 1.5px solid #d8b46a; padding: 18px 22px; }
@@ -978,7 +978,7 @@ body:has(.jazz) { background: #050505; }
 .jazz main > section.sec:nth-of-type(even):not(.dates-sec) .gig .t span { color: #a9a9a9; }
 .jazz main > section.sec:nth-of-type(even):not(.dates-sec) .gig .w { color: #d8b46a; border-color: #d8b46a; }
 .jazz main > section.sec:nth-of-type(even):not(.dates-sec) .gig.past { opacity: .72; }
-.jazz main > section.sec .avis-band .avis-set figure.card.avis blockquote { color: #f2f2f2 !important; }
+.jazz main > section.sec .avis-band .avis-set figure.card.avis blockquote { color: #2a2213 !important; }
 
 /* Accueil : les prochaines dates retrouvent la présentation de la maquette, sur le bleu */
 .jazz.home main > section.dates-sec { background: var(--indigo) !important; }
