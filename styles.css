@@ -1097,3 +1097,5 @@ body[data-blog-tab="voix"] .doors, body[data-blog-tab="musique"] .doors, body[da
 .jazz main > section.bloom-band .card p { color: #cfcfcf; }
 .jazz main > section.bloom-band .card .tag { color: #d8b46a; }
 .jazz main > section.sec:nth-of-type(even):not(.dates-sec) .btn:not(.primary), .jazz main > section.sec:nth-of-type(even):not(.dates-sec) a.more { color: #7a5612; border-color: #b08a3e; }
+.jazz main > section.sec:nth-of-type(even):not(.dates-sec) .soc-tt .btn { color: #7a5612 !important; border-color: #b08a3e !important; }
+.jazz main > section.sec:nth-of-type(even):not(.dates-sec) .soc-tt .btn:hover { background: #c9a35a !important; color: #111 !important; }
