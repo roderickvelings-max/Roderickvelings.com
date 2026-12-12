@@ -69,21 +69,21 @@ canvas{display:block;width:100%;height:auto}
     <label class="file">Ouvrir un modèle (fichier audio)<input type="file" id="fIn" accept="audio/*"></label>
     <span class="tabs">Afficher <button type="button" id="tMe" aria-pressed="true">Ma prise</button><button type="button" id="tModel" aria-pressed="false" disabled>Modèle</button></span>
   </div>
-  <div id="status">Prêt. Maximum 15 secondes par prise : une voyelle tenue, une petite gamme ou une phrase. Un modèle (un chanteur que tu veux imiter, ou ta meilleure prise) s'ouvre avec le bouton « Ouvrir un modèle ».</div>
+  <div id="status">Prêt. Maximum 15 secondes par prise : une voyelle tenue, une petite gamme ou une phrase. Un modèle (un chanteur que tu veux imiter, ou ta meilleure prise) s’ouvre avec le bouton « Ouvrir un modèle ».</div>
 
   <div class="cv"><canvas id="cv" width="1000" height="360" aria-label="Spectrogramme"></canvas></div>
   <div class="legend">
     <span><i style="background:var(--h1)"></i>H1, la note</span>
-    <span><i style="background:var(--h2)"></i>H2, l'octave</span>
+    <span><i style="background:var(--h2)"></i>H2, l’octave</span>
     <span><i style="background:#c9c5e8"></i>H3 à H8</span>
     <span><i style="background:var(--r1)"></i>R1 estimé</span>
     <span><i style="background:var(--r2)"></i>R2 estimé</span>
-    <span>Fond : énergie du son, du sombre au jaune. Échelle des fréquences logarithmique.</span>
+    <span>Fond : énergie du son, du sombre au jaune. Échelle des fréquences logarithmique.</span>
   </div>
 
   <section class="fl" aria-labelledby="flh">
     <h2 id="flh">Écoute filtrée</h2>
-    <p class="sub" style="margin:0">La voix suit ce que l'oreille sait entendre. Isole une zone du son, écoute-la seule, puis cherche-la dans ta propre voix. Au casque, c'est bien mieux.</p>
+    <p class="sub" style="margin:0">La voix suit ce que l’oreille sait entendre. Isole une zone du son, écoute-la seule, puis cherche-la dans ta propre voix. Au casque, c’est bien mieux.</p>
     <div class="zones" role="group" aria-label="Zones du son">
       <button type="button" data-lo="250" data-hi="1000">Sous la voyelle<small>250 – 1 000 Hz</small></button>
       <button type="button" data-lo="800" data-hi="2500">Clarté de la voyelle<small>800 – 2 500 Hz</small></button>
@@ -100,14 +100,14 @@ canvas{display:block;width:100%;height:auto}
       <span class="opt">Source <select id="fSrc"><option value="me">ma prise</option><option value="model">le modèle</option></select></span>
     </div>
     <ol class="steps">
-      <li>Ouvre un modèle : un chanteur dont tu aimes le son, ou ta meilleure prise d'un bon jour.</li>
+      <li>Ouvre un modèle : un chanteur dont tu aimes le son, ou ta meilleure prise d’un bon jour.</li>
       <li>Choisis une zone et écoute-la seule, trois fois.</li>
       <li>Chante avec elle trois fois dans une paille, puis trois fois sans.</li>
       <li>Enregistre-toi, et écoute la même zone dans ta prise. Compare, puis recommence.</li>
     </ol>
   </section>
 
-  <p class="note">Repères : l'estimation de R1 et R2 devient peu fiable quand la note dépasse environ 350 Hz (harmoniques trop espacés), elle est alors signalée. Les mesures dépendent aussi du micro et de la pièce. La zone choisie s'affiche en doré sur le spectrogramme. Méthode d'écoute filtrée inspirée de VoiceScienceWorks (« Filtered Listening and Vocal Regions »).</p>
+  <p class="note">Repères : l’estimation de R1 et R2 devient peu fiable quand la note dépasse environ 350 Hz (harmoniques trop espacés), elle est alors signalée. Les mesures dépendent aussi du micro et de la pièce. La zone choisie s’affiche en doré sur le spectrogramme. Méthode d’écoute filtrée inspirée de VoiceScienceWorks (« Filtered Listening and Vocal Regions »).</p>
 </div>
 
 <script>
