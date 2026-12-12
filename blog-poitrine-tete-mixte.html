@@ -38,109 +38,110 @@
 <section class="night page-hero">
   <canvas class="stars" aria-hidden="true"></canvas>
   <div class="wrap narrow">
-    <p class="crumbs"><a href="/blog">Blog</a> · Registres · 6 min de lecture</p>
-    <h1>Poitrine, tête, mixte : deux mécanismes, pas trois voix</h1>
-    <p class="lede">Votre voix « décroche » toujours au même endroit ? C'est normal, et ça se travaille.</p>
+    <p class="crumbs"><a href="/blog">Blog</a>, Registres, 6 min de lecture</p>
+    <h1>Poitrine, tête, mixte : deux mécanismes, pas trois voix</h1>
+    <p class="lede">Ta voix « décroche » toujours au même endroit ? C’est normal, et ça se travaille.</p>
   </div>
 </section>
 <article class="post">
   <div class="wrap narrow">
     
-<p class="lede">« Voix de poitrine » et « voix de tête » sont des noms de sensations. Dans le larynx, il se passe quelque chose de plus simple : les cordes vocales vibrent selon <strong>deux mécanismes</strong> principaux, que les chercheurs appellent M1 et M2.</p>
+<p class="lede">« Voix de poitrine » et « voix de tête » sont des noms de sensations. Dans le larynx, il se passe quelque chose de plus simple : les cordes vocales vibrent selon <strong>deux mécanismes</strong> principaux, que les chercheurs appellent M1 et M2.</p>
 <p class="key">La voix ne monte pas dans la tête. Ce sont les cordes qui changent de façon de vibrer.</p>
 
-<figure class="fig">
+<figure class="fig" id="fig-registres">
 <svg viewBox="0 0 400 270" role="img" aria-label="Coupe des cordes vocales en mécanisme 1 et en mécanisme 2, et étendue de chaque mécanisme">
   <g id="reg-m1">
     <path d="M70 30 H170 Q196 30 196 56 V104 Q196 130 170 130 H70 Z" class="f-em" opacity="0.85"/>
     <path d="M330 30 H230 Q204 30 204 56 V104 Q204 130 230 130 H330 Z" class="f-em" opacity="0.85"/>
     <line x1="200" y1="40" x2="200" y2="120" class="d-gold" stroke-width="3" stroke-linecap="round"/>
-    <text x="200" y="152" text-anchor="middle" class="m d-muted">cordes épaisses · grande surface de contact</text>
+    <text x="200" y="152" text-anchor="middle" class="m d-muted">cordes épaisses, grande surface de contact</text>
   </g>
   <g id="reg-m2">
     <path d="M70 62 H150 Q198 70 198 80 Q198 90 150 98 H70 Z" class="f-lap" opacity="0.85"/>
     <path d="M330 62 H250 Q202 70 202 80 Q202 90 250 98 H330 Z" class="f-lap" opacity="0.85"/>
     <line x1="200" y1="74" x2="200" y2="86" class="d-gold" stroke-width="3" stroke-linecap="round"/>
-    <text x="200" y="152" text-anchor="middle" class="m d-muted">cordes étirées et fines · contact bref, sur le bord</text>
+    <text x="200" y="152" text-anchor="middle" class="m d-muted">cordes étirées et fines, contact bref, sur le bord</text>
   </g>
   <rect x="40" y="186" width="210" height="16" rx="8" class="f-em" opacity="0.8"/>
   <rect x="150" y="212" width="210" height="16" rx="8" class="f-lap" opacity="0.8"/>
   <rect x="150" y="178" width="100" height="58" rx="6" fill="none" class="d-gold" stroke-width="1.5" stroke-dasharray="4 4"/>
-  <text x="46" y="180" class="m f-em">M1 · poitrine</text>
-  <text x="354" y="246" text-anchor="end" class="m f-lap">M2 · tête</text>
-  <text x="200" y="258" text-anchor="middle" class="m f-gold">zone commune : ici, on choisit</text>
+  <text x="46" y="180" class="m f-em">M1, poitrine</text>
+  <text x="354" y="246" text-anchor="end" class="m f-lap">M2, tête</text>
+  <text x="200" y="258" text-anchor="middle" class="m f-gold">zone commune : ici, on choisit</text>
   <text x="40" y="258" class="m d-muted">grave</text>
   <text x="360" y="180" text-anchor="end" class="m d-muted">aigu</text>
 </svg>
 <div class="ctrl" data-toggle-group data-out="reg-out">
-  <button type="button" data-show="reg-m1" data-text="M1 : le muscle de la corde est actif, la vibration engage toute l'épaisseur. Son plein, riche en harmoniques : la voix de poitrine.">Mécanisme 1</button>
+  <button type="button" data-show="reg-m1" data-text="M1 : le muscle de la corde est actif, la vibration engage toute l’épaisseur. Son plein, riche en harmoniques : la voix de poitrine.">Mécanisme 1</button>
   <button type="button" data-show="reg-m2" data-text="M2 : la corde est étirée, seul le bord vibre. Son plus léger, plus flûté : la voix de tête.">Mécanisme 2</button>
+  <button type="button" data-vibre aria-pressed="false">Faire vibrer (au ralenti)</button>
 </div>
 <p class="out" id="reg-out" aria-live="polite"></p>
-<figcaption>Vue en coupe, de face. Les deux mécanismes se recouvrent sur environ une octave : dans cette zone, la même note peut se chanter des deux façons.</figcaption>
+<figcaption>Vue en coupe, de face. L’animation est très ralentie : en réalité, les cordes vibrent des centaines de fois par seconde. Les deux mécanismes se recouvrent sur environ une octave : dans cette zone, la même note peut se chanter des deux façons.</figcaption>
 </figure>
 <h2>Le passage</h2>
-<p>Quand on monte en M1, les cordes sont de plus en plus tendues. Arrive un moment où le système bascule en M2 : c'est le « décrochage ». Chez beaucoup de voix, cette zone se situe autour de mi3–fa3 (le mi et le fa au-dessus du do du milieu du piano), chez les hommes comme chez les femmes. La bascule est brusque par nature, comme un interrupteur.</p>
-<h2>Et la voix mixte ?</h2>
-<p>Les mesures faites en laboratoire ne montrent pas un troisième mécanisme. Le mixte est un <strong>M1 allégé</strong> ou un <strong>M2 renforcé</strong>, avec des résonances ajustées pour que l'oreille n'entende plus la couture. On ne mélange pas deux voix : on habille l'une pour qu'elle ressemble à l'autre.</p>
+<p>Quand on monte en M1, les cordes sont de plus en plus tendues. Arrive un moment où le système bascule en M2 : c’est le « décrochage ». Chez beaucoup de voix, cette zone se situe autour de mi3–fa3 (le mi et le fa au-dessus du do du milieu du piano), chez les hommes comme chez les femmes. La bascule est brusque par nature, comme un interrupteur.</p>
+<h2>Et la voix mixte ?</h2>
+<p>Les mesures faites en laboratoire ne montrent pas un troisième mécanisme. Le mixte est un <strong>M1 allégé</strong> ou un <strong>M2 renforcé</strong>, avec des résonances ajustées pour que l’oreille n’entende plus la couture. On ne mélange pas deux voix : on habille l’une pour qu’elle ressemble à l’autre.</p>
 <ul>
-  <li>Monter en M1 sans crier : moins de volume, une voyelle un peu plus fermée, du twang.</li>
-  <li>Descendre en M2 sans s'éteindre : plus de fermeture des cordes, une couleur plus claire.</li>
+  <li>Monter en M1 sans crier : moins de volume, une voyelle un peu plus fermée, du twang.</li>
+  <li>Descendre en M2 sans s’éteindre : plus de fermeture des cordes, une couleur plus claire.</li>
 </ul>
 <h2>Ce que les études récentes précisent</h2>
 <ul>
-  <li><strong>Au passage, moins de pression.</strong> Le chercheur Ingo Titze décrit une forme intermédiaire des cordes vocales, celle du mixte. C'est la plus économe, mais elle ne tient que si l'on pousse peu. Plus de souffle au passage, c'est plus de risque de bascule. Chanter dans une paille aide, parce que l'air qui résiste devant soulage les cordes.</li>
-  <li><strong>Le réglage fin, c'est l'épaisseur.</strong> Une revue de simulations en trois dimensions (Zhang, 2023) montre que l'épaisseur du bord des cordes qui se touche décide de la richesse du son. Garder un peu d'épaisseur en montant donne un aigu plein. Cette capacité s'entraîne.</li>
-  <li><strong>La bouche change aussi.</strong> À l'IRM, dix ténors chantant la même note ouvrent davantage la bouche et les lèvres en voix pleine qu'en falsetto. Le registre ne se joue pas seulement dans le larynx.</li>
-  <li><strong>L'oreille n'entend pas des cases.</strong> Seize experts ont classé une centaine de voyelles chantées : certaines n'étaient ni « poitrine » ni « tête ». Entre les deux, il y a un dégradé.</li>
+  <li><strong>Au passage, moins de pression.</strong> Le chercheur Ingo Titze décrit une forme intermédiaire des cordes vocales, celle du mixte. C’est la plus économe, mais elle ne tient que si l’on pousse peu. Plus de souffle au passage, c’est plus de risque de bascule. Chanter dans une paille aide, parce que l’air qui résiste devant soulage les cordes.</li>
+  <li><strong>Le réglage fin, c’est l’épaisseur.</strong> Une revue de simulations en trois dimensions (Zhang, 2023) montre que l’épaisseur du bord des cordes qui se touche décide de la richesse du son. Garder un peu d’épaisseur en montant donne un aigu plein. Cette capacité s’entraîne.</li>
+  <li><strong>La bouche change aussi.</strong> À l’IRM, dix ténors chantant la même note ouvrent davantage la bouche et les lèvres en voix pleine qu’en falsetto. Le registre ne se joue pas seulement dans le larynx.</li>
+  <li><strong>L’oreille n’entend pas des cases.</strong> Seize experts ont classé une centaine de voyelles chantées : certaines n’étaient ni « poitrine » ni « tête ». Entre les deux, il y a un dégradé.</li>
 </ul>
-<h2>Ce que ça change pour vous</h2>
+<h2>Ce que ça change pour toi</h2>
 <ul>
-  <li>Il n'y a pas de « vraie » et de « fausse » voix. Les deux mécanismes sont à vous.</li>
-  <li>Dans la zone commune, vous avez le choix. C'est un choix de style, pas une faute de technique.</li>
-  <li>Le passage se lisse en le traversant souvent, doucement, plutôt qu'en l'évitant.</li>
+  <li>Il n’y a pas de « vraie » et de « fausse » voix. Les deux mécanismes sont à toi.</li>
+  <li>Dans la zone commune, tu as le choix. C’est un choix de style, pas une faute de technique.</li>
+  <li>Le passage se lisse en le traversant souvent, doucement, plutôt qu’en l’évitant.</li>
 </ul>
 <div class="try"><h3>À essayer</h3>
-<p>Sur un « ou » très doux, faites une sirène lente du grave à l'aigu, puis redescendez. Laissez la voix décrocher où elle veut : repérez simplement l'endroit. Recommencez encore plus doucement. Le décrochage s'atténue quand le volume baisse. Refaites-la ensuite en soufflant dans une paille, puis sur « ng », puis sur la voyelle.</p></div>
+<p>Sur un « ou » très doux, fais une sirène lente du grave à l’aigu, puis redescends. Laisse la voix décrocher où elle veut : repère simplement l’endroit. Recommence encore plus doucement. Le décrochage s’atténue quand le volume baisse. Refais-la ensuite en soufflant dans une paille, puis sur « ng », puis sur la voyelle.</p></div>
 
     <h2>Deux muscles, un rapport</h2>
-<p>Dans le larynx, deux muscles se partagent la hauteur. Le crico-thyroïdien étire les cordes et les affine : il fait monter. Le thyro-aryténoïdien les raccourcit et les épaissit : il donne du poids et des harmoniques. Ils tirent en sens contraire, et chaque note est un rapport entre les deux. Des simulations (Lowell et Story, 2006) suggèrent que le décrochage vient d'un déséquilibre entre les deux : le rapport bascule d'un coup au lieu de glisser.</p>
-<p>On ne commande pas ces muscles un par un, et on n'en a pas besoin. On agit sur ce qui les règle : la voyelle, le volume, la hauteur, l'intention. C'est toute la ligne du Chanteur Moderne : créer les conditions, et laisser la voix répondre.</p>
-<h2>Trois stratégies que l'on entend</h2>
-<p>Le pédagogue Kenneth Bozeman décrit ce qui se passe côté résonance, selon l'endroit où tombe la première résonance de la bouche par rapport aux harmoniques de la note :</p>
+<p>Dans le larynx, deux muscles se partagent la hauteur. Le crico-thyroïdien étire les cordes et les affine : il fait monter. Le thyro-aryténoïdien les raccourcit et les épaissit : il donne du poids et des harmoniques. Ils tirent en sens contraire, et chaque note est un rapport entre les deux. Des simulations (Lowell et Story, 2006) suggèrent que le décrochage vient d’un déséquilibre entre les deux : le rapport bascule d’un coup au lieu de glisser.</p>
+<p>On ne commande pas ces muscles un par un, et on n’en a pas besoin. On agit sur ce qui les règle : la voyelle, le volume, la hauteur, l’intention. C’est toute la ligne du Chanteur Moderne : créer les conditions, et laisser la voix répondre.</p>
+<h2>Trois stratégies que l’on entend</h2>
+<p>Le pédagogue Kenneth Bozeman décrit ce qui se passe côté résonance, selon l’endroit où tombe la première résonance de la bouche par rapport aux harmoniques de la note :</p>
 <ul>
-  <li><strong>« Whoop »</strong> : la résonance suit la note elle-même. Son plus léger, plus flûté, du côté de la tête. C'est le « youhou » qu'on lance au loin.</li>
-  <li><strong>« Hey »</strong> : la résonance renforce un harmonique plus haut. Son plus plein, plus parlé, du côté de la poitrine. C'est le « hé, par ici ! ».</li>
-  <li><strong>Entre les deux</strong> : la résonance se place entre deux harmoniques. C'est un des visages du mixte.</li>
+  <li><strong>« Whoop »</strong> : la résonance suit la note elle-même. Son plus léger, plus flûté, du côté de la tête. C’est le « youhou » qu’on lance au loin.</li>
+  <li><strong>« Hey »</strong> : la résonance renforce un harmonique plus haut. Son plus plein, plus parlé, du côté de la poitrine. C’est le « hé, par ici ! ».</li>
+  <li><strong>Entre les deux</strong> : la résonance se place entre deux harmoniques. C’est un des visages du mixte.</li>
 </ul>
-<div class="try"><h3>À essayer encore : les trois oiseaux</h3>
-<p>Sur cinq notes qui montent et descendent, imitez un canard (« hey », plein et parlé), puis un pigeon (« whoop », doux et rond), puis une oie, quelque part entre les deux. Recommencez un demi-ton plus haut. Repérez la zone où le canard devient difficile : c'est là que l'oie devient utile.</p></div>
+<div class="try"><h3>À essayer encore : les trois oiseaux</h3>
+<p>Sur cinq notes qui montent et descendent, imite un canard (« hey », plein et parlé), puis un pigeon (« whoop », doux et rond), puis une oie, quelque part entre les deux. Recommence un demi-ton plus haut. Repère la zone où le canard devient difficile : c’est là que l’oie devient utile.</p></div>
 
     <section class="avalider">
-<p>Pour Allan Wright, le mixte n'est ni un registre ni un son : c'est une coordination, une façon de faire se relayer les deux mécanismes sans que ça décroche. Il propose une image : entre la poitrine et la tête, imaginez mille petites cases. Chaque note qui monte est un peu plus légère que la précédente, chaque note qui descend un peu plus « poitrinée ».</p><ul><li><strong>Tout le monde a la zone d'alerte.</strong> Autour de mi3–fa3, hommes et femmes. Chez l'homme, c'est déjà son aigu. Chez la femme, elle tombe en plein milieu de la voix. Beaucoup d'hommes se croient barytons parce qu'on ne les a jamais fait monter au-delà.</li><li><strong>Faire exister chaque registre d'abord.</strong> La voix est assez prévisible : une voyelle fermée (ou, i), pas trop fort, dans le médium-aigu fait apparaître la tête ; un « a » ou un « è » assez fort, plus bas, fait apparaître la poitrine. Avant de mixer, il faut savoir où l'on est.</li><li><strong>Choisir sa voyelle selon son « équipe ».</strong> Vous criez en montant ? Fermez un peu la voyelle. Vous décrochez trop tôt ? Gardez-la plus ouverte, exprès.</li><li><strong>Passer par la voix parlée.</strong> Sa règle d'expérience : si on ne peut pas parler une note, on ne peut pas la chanter en poitrine. Dire le texte, puis le chanter « en parlant », remet du poids côté tête et évite de crier côté poitrine.</li><li><strong>Le débat scientifique.</strong> Certaines études ne trouvent pas de troisième mécanisme dans le larynx. Allan Wright répond que d'autres mesures, faites sur des chanteurs de comédie musicale entraînés, montrent une quantité de muscle vocal qui augmente par paliers, de la tête pure à la poitrine pure en passant par la tête mixée et la poitrine mixée. Je n'ai pas encore retrouvé cette publication.</li></ul><p class="key">Tout devrait être un choix. On ne devrait jamais subir un son parce qu'on ne sait pas faire autrement.</p><div class="try"><h3>À essayer aussi</h3><ol><li>Au piano, notez jusqu'où va votre poitrine confortable, jusqu'où descend votre tête, et où elles se croisent. C'est dans ce recouvrement qu'on cherche le mixte.</li><li>Chantez « Au clair de la lune » en le disant presque, une fois en tête, une fois en poitrine. Quand ça ressemble à votre voix parlée, vous êtes au bon endroit.</li></ol></div>
+<p>Pour Allan Wright, le mixte n’est ni un registre ni un son : c’est une coordination, une façon de faire se relayer les deux mécanismes sans que ça décroche. Il propose une image : entre la poitrine et la tête, imagine mille petites cases. Chaque note qui monte est un peu plus légère que la précédente, chaque note qui descend un peu plus « poitrinée ».</p><ul><li><strong>Tout le monde a la zone d’alerte.</strong> Autour de mi3–fa3, hommes et femmes. Chez l’homme, c’est déjà son aigu. Chez la femme, elle tombe en plein milieu de la voix. Beaucoup d’hommes se croient barytons parce qu’on ne les a jamais fait monter au-delà.</li><li><strong>Faire exister chaque registre d’abord.</strong> La voix est assez prévisible : une voyelle fermée (ou, i), pas trop fort, dans le médium-aigu fait apparaître la tête ; un « a » ou un « è » assez fort, plus bas, fait apparaître la poitrine. Avant de mixer, il faut savoir où l’on est.</li><li><strong>Choisir sa voyelle selon son « équipe ».</strong> Tu cries en montant ? Ferme un peu la voyelle. Tu décroches trop tôt ? Garde-la plus ouverte, exprès.</li><li><strong>Passer par la voix parlée.</strong> Sa règle d’expérience : si on ne peut pas parler une note, on ne peut pas la chanter en poitrine. Dire le texte, puis le chanter « en parlant », remet du poids côté tête et évite de crier côté poitrine.</li><li><strong>Le débat scientifique.</strong> Certaines études ne trouvent pas de troisième mécanisme dans le larynx. Allan Wright répond que d’autres mesures, faites sur des chanteurs de comédie musicale entraînés, montrent une quantité de muscle vocal qui augmente par paliers, de la tête pure à la poitrine pure en passant par la tête mixée et la poitrine mixée. Je n’ai pas encore retrouvé cette publication.</li></ul><p class="key">Tout devrait être un choix. On ne devrait jamais subir un son parce qu’on ne sait pas faire autrement.</p><div class="try"><h3>À essayer aussi</h3><ol><li>Au piano, note jusqu’où va ta poitrine confortable, jusqu’où descend ta tête, et où elles se croisent. C’est dans ce recouvrement qu’on cherche le mixte.</li><li>Chante « Au clair de la lune » en le disant presque, une fois en tête, une fois en poitrine. Quand ça ressemble à ta voix parlée, tu es au bon endroit.</li></ol></div>
 </section>
-    <div class="sources"><h2>Sources et lectures</h2><ul><li>Bernard Roubeau, Nathalie Henrich et Michèle Castellengo, « Laryngeal vibratory mechanisms: the notion of vocal register revisited », <em>Journal of Voice</em>, 2009.</li><li>Michèle Castellengo, Bertrand Chuberre et Nathalie Henrich, « Is voix mixte, the vocal technique used to smoothe the transition across the two main laryngeal mechanisms, an independent mechanism? », ISMA, 2004.</li><li>Ingo Titze, « Bi-stable vocal fold adduction: a mechanism of modal-falsetto register shifts and mixed registration », <em>Journal of the Acoustical Society of America</em>, 2014.</li><li>Zhaoyan Zhang, « Vocal fold vertical thickness in human voice production and control: a review », <em>Journal of Voice</em>, 2023.</li><li>Matthias Echternach et coll., « Vocal tract area functions and formant frequencies in opera tenors' modal and falsetto registers », <em>Journal of the Acoustical Society of America</em>, 2011.</li><li>Nathalie Henrich Bernardoni, John Smith et Joe Wolfe, « Vocal tract resonances in singing: variation with laryngeal mechanism for male operatic singers in chest and falsetto registers », <em>Journal of the Acoustical Society of America</em>, 2014.</li><li>Gláucia Laís Salomão et Johan Sundberg, « Relation between perceived voice register and flow glottogram parameters in males », <em>Journal of the Acoustical Society of America</em>, 2008.</li><li>Soren Lowell et Brad Story, « Simulated effects of cricothyroid and thyroarytenoid muscle activation on adult-male vocal fold vibration », <em>Journal of the Acoustical Society of America</em>, 2006.</li><li>Kenneth Bozeman, <em>Practical Vocal Acoustics: Pedagogic Applications for Teachers and Singers</em>, Pendragon Press, 2013.</li><li>VoiceScienceWorks (voicescienceworks.org), fiches « Inside the Larynx » et « Acoustic Strategies ».</li><li>Allan Wright, stage Le Chanteur Moderne (cinq jours) : notes de Roderick Vélings.</li></ul></div>
-    <p class="mt"><a class="more" href="/blog-twang-projection">Article suivant : Le twang : être entendu sans forcer →</a></p>
+    <div class="sources"><h2>Sources et lectures</h2><ul><li>Bernard Roubeau, Nathalie Henrich et Michèle Castellengo, « Laryngeal vibratory mechanisms: the notion of vocal register revisited », <em>Journal of Voice</em>, 2009.</li><li>Michèle Castellengo, Bertrand Chuberre et Nathalie Henrich, « Is voix mixte, the vocal technique used to smoothe the transition across the two main laryngeal mechanisms, an independent mechanism? », ISMA, 2004.</li><li>Ingo Titze, « Bi-stable vocal fold adduction: a mechanism of modal-falsetto register shifts and mixed registration », <em>Journal of the Acoustical Society of America</em>, 2014.</li><li>Zhaoyan Zhang, « Vocal fold vertical thickness in human voice production and control: a review », <em>Journal of Voice</em>, 2023.</li><li>Matthias Echternach et coll., « Vocal tract area functions and formant frequencies in opera tenors' modal and falsetto registers », <em>Journal of the Acoustical Society of America</em>, 2011.</li><li>Nathalie Henrich Bernardoni, John Smith et Joe Wolfe, « Vocal tract resonances in singing: variation with laryngeal mechanism for male operatic singers in chest and falsetto registers », <em>Journal of the Acoustical Society of America</em>, 2014.</li><li>Gláucia Laís Salomão et Johan Sundberg, « Relation between perceived voice register and flow glottogram parameters in males », <em>Journal of the Acoustical Society of America</em>, 2008.</li><li>Soren Lowell et Brad Story, « Simulated effects of cricothyroid and thyroarytenoid muscle activation on adult-male vocal fold vibration », <em>Journal of the Acoustical Society of America</em>, 2006.</li><li>Kenneth Bozeman, <em>Practical Vocal Acoustics: Pedagogic Applications for Teachers and Singers</em>, Pendragon Press, 2013.</li><li>VoiceScienceWorks (voicescienceworks.org), fiches « Inside the Larynx » et « Acoustic Strategies ».</li><li>Allan Wright, stage Le Chanteur Moderne (cinq jours) : notes de Roderick Vélings.</li></ul></div>
+    <p class="mt"><a class="more" href="/blog-twang-projection">Article suivant : Le twang : être entendu sans forcer</a></p>
   </div>
 </article>
 <section class="night cta" id="contact">
   <canvas class="stars" aria-hidden="true"></canvas>
   <div class="wrap reveal">
     <p class="eyebrow">Contact</p>
-    <h2>Envie de le travailler sur ta voix ?</h2>
-    <p>Un article donne l'idée. Un cours te donne le retour, tout de suite, sur ton propre son.</p>
-    <div class="ctas"><a class="btn primary" href="/cours">Prendre un cours de chant <span class="arr" aria-hidden="true">→</span></a><a class="btn" href="/blog">Tous les articles <span class="arr" aria-hidden="true">→</span></a></div>
+    <h2>Envie de le travailler sur ta voix ?</h2>
+    <p>Un article donne l’idée. Un cours te donne le retour, tout de suite, sur ton propre son.</p>
+    <div class="ctas"><a class="btn primary" href="/cours">Prendre un cours de chant</a><a class="btn" href="/blog">Tous les articles</a></div>
     <p class="mail">roderickvelings@gmail.com</p>
   </div>
 </section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-home">
-    <span>© 2026 Roderick Vélings · Braives, Belgique</span>
+    <span>© 2026 Roderick Vélings, Braives, Belgique</span>
     <a href="https://www.instagram.com/roderickvelings/" rel="me noopener" target="_blank">Instagram @roderickvelings</a>
     <a href="https://www.tiktok.com/@roderick.sound" rel="me noopener" target="_blank">TikTok @roderick.sound</a>
     <a href="mailto:roderickvelings@gmail.com">roderickvelings@gmail.com</a>
-    <a href="/en" hreflang="en" lang="en">English</a><a class="tip-card" href="https://www.paypal.com/qrcodes/p2pqrc/3L9KYES9728DU" target="_blank" rel="noopener"><svg class="tirelire" viewBox="0 0 170 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Un disque vinyle qui sort de sa pochette, le petit scarabée sur l'étiquette dorée">
+    <a href="/en" hreflang="en" lang="en">English</a><a class="tip-card" href="https://www.paypal.com/qrcodes/p2pqrc/3L9KYES9728DU" target="_blank" rel="noopener"><svg class="tirelire" viewBox="0 0 170 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Un disque vinyle qui sort de sa pochette, le petit scarabée sur l’étiquette dorée">
   <defs>
     <linearGradient id="tlBeetle" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fd9a8"/><stop offset="0.45" stop-color="#1c8f63"/><stop offset="1" stop-color="#0a4231"/></linearGradient>
     <radialGradient id="tlVinyl" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#2a2a2a"/><stop offset="1" stop-color="#050505"/></radialGradient>
@@ -165,11 +166,11 @@
   <rect x="8" y="12" width="96" height="96" fill="#0c0c0c" stroke="#f3ead6" stroke-width="1.2"/>
   <rect x="15" y="19" width="82" height="82" fill="none" stroke="#d8b46a" stroke-width=".7" opacity=".8"/>
   <text x="56" y="62" text-anchor="middle" font-family="Cinzel, 'Times New Roman', serif" font-size="24" fill="#d8b46a" letter-spacing="2">RV</text>
-  <text x="56" y="80" text-anchor="middle" font-family="Oswald, 'Arial Narrow', sans-serif" font-size="8.5" fill="#f3ead6" letter-spacing="2.4">L'ALBUM</text>
-</svg><b>Soutiens mon album !</b><span>Un petit don sur PayPal</span></a>
+  <text x="56" y="80" text-anchor="middle" font-family="Oswald, 'Arial Narrow', sans-serif" font-size="8.5" fill="#f3ead6" letter-spacing="2.4">L’ALBUM</text>
+</svg><b>Soutiens mon album !</b><span>Un petit don sur PayPal</span></a>
   </div>
 </footer>
-<script src="/site.js" defer></script>
+<script src="/js/anime.min.js" defer></script><script src="/js/fig-anime.js" defer></script><script src="/site.js" defer></script>
 </div>
 </body>
 </html>
