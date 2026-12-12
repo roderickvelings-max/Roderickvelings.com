@@ -1105,7 +1105,8 @@ body[data-blog-tab="voix"] .doors, body[data-blog-tab="musique"] .doors, body[da
 .tip-card span { color: #7a5612; }
 
 /* Style sans gabarit (déc. 2026) : libellés en italique, pas de majuscules espacées, pas de fondus au défilement */
-.eyebrow, .night .eyebrow, .tag, .night .tag { font-family: var(--f-display); font-style: italic; text-transform: none; letter-spacing: 0; }
-.eyebrow { font-size: 1.08rem; }
-.tag { font-size: 0.98rem; }
-.js .reveal, .js .reveal.in { opacity: 1; transform: none; transition: none; }
+.eyebrow, .tag, .crumbs, .foot, .try h3, .door-n, .eb { font-family: var(--f-display) !important; font-style: italic !important; text-transform: none !important; letter-spacing: 0 !important; }
+.eyebrow { font-size: 1.08rem !important; }
+.tag, .foot, .door-n { font-size: 0.98rem !important; }
+.try h3 { font-size: 1.05rem !important; }
+.js .reveal, .js .reveal.in { opacity: 1 !important; transform: none !important; transition: none !important; }
